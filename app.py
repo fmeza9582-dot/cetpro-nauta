@@ -7,7 +7,7 @@ import csv
 import io
 from datetime import datetime
 from werkzeug.utils import secure_filename
-
+app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'cetpro-nauta-2026-cambiar-en-servidor')
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 
