@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plana Docente - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:#0A2A5E;color:white;padding:40px 20px;text-align:center}
+  .hero h1{font-size:30px;color:white}
+  .hero p{margin-top:10px;opacity:.9;font-size:15px;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+  .aviso{background:#FFF3CD;border:1px solid #FFE69C;border-radius:12px;padding:16px 20px;font-size:14px;line-height:1.6;color:#664D03;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .card{background:white;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:22px;cursor:pointer;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(10,42,94,.14);border-color:#0A4DA3}
+  .foto-grande{height:230px;background:#EAF2FF;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .foto-grande img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0}
+  .foto-placeholder{width:110px;height:110px;background:#0A2A5E;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;font-family:'Montserrat',sans-serif}
+  .card h3{font-size:17px;color:#0A2A5E;margin:18px 15px 5px;line-height:1.3}
+  .card .cargo{color:#3A7BD5;font-weight:700;font-size:12px;margin:0 15px;text-transform:uppercase;letter-spacing:.5px}
+  .card p{color:#4B5563;font-size:14px;line-height:1.6;margin:10px 18px 0}
+  .badge{display:inline-block;background:#EEF2FF;color:#0A2A5E;font-size:11px;font-weight:700;padding:6px 10px;border-radius:6px;margin-top:12px;letter-spacing:.5px}
+  .btn-ver{display:block;margin:16px 18px 0;background:#0A2A5E;color:white;padding:11px;border-radius:8px;font-weight:700;font-size:13px}
+  .vista-detalle{display:none}
+  .btn-volver{background:white;border:1px solid #E5E7EB;color:#0A2A5E;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:20px;font-family:'Inter',sans-serif}
+  .btn-volver:hover{background:#EEF2FF}
+  .detalle-header{background:white;border:1px solid #E5E7EB;border-radius:12px;padding:28px;text-align:center;margin-bottom:20px}
+  .detalle-header h2{font-size:26px;margin-bottom:8px}
+  .detalle-header p{color:#4B5563;font-size:15px;line-height:1.6;max-width:600px;margin:0 auto}
+  .grid-docentes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .grid-docentes.solo-1{grid-template-columns:380px;justify-content:center}
+  .grid-docentes.solo-2{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}
+  .grid-docentes.solo-2 .card-docente{max-width:370px;margin:0 auto;width:100%}
+  .card-docente{background:white;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:22px}
+  .card-docente .foto-grande{height:300px}
+  .card-docente h3{font-size:18px}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:28px 20px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:850px){.grid,.grid-docentes,.grid-docentes.solo-1,.grid-docentes.solo-2{grid-template-columns:1fr;max-width:none} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a class="btn-matricula" href="/matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional" class="activo">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero">
+  <h1 id="tituloHero">Plana Docente</h1>
+  <p id="textoHero">Conozca al equipo docente responsable de la formación técnico-productiva en cada programa de estudios del CETPRO Nauta. Seleccione un programa para visualizar a sus docentes.</p>
+</section>
+
+<div class="wrap">
+
+  <div id="vista-grid">
+    <div class="aviso"><b>Plana Docente 2026:</b> Conformada de acuerdo con el Cuadro de Horas vigente. Seleccione un programa de estudios para conocer a los docentes asignados.</div>
+    <div class="grid">
+      <div class="card" onclick="verPrograma('direccion')">
+        <div class="foto-grande"><img src="/static/directora.jpg" alt="Judith Valencia Flores" onerror="this.style.display='none'"><div class="foto-placeholder">JV</div></div>
+        <h3>Dirección</h3><p class="cargo">CETPRO Nauta</p><p>Liderazgo institucional, gestión pedagógica y acompañamiento docente.</p><span class="badge">DIRECTORA ENCARGADA</span><div class="btn-ver">Ver directora →</div>
+      </div>
+      <div class="card" onclick="verPrograma('plataformas')">
+        <div class="foto-grande"><div class="foto-placeholder">TI</div></div>
+        <h3>Plataformas y Servicios</h3><p class="cargo">Computación e Informática</p><p>Formación en ofimática, plataformas digitales y servicios informáticos.</p><span class="badge">3 DOCENTES</span><div class="btn-ver">Ver docentes (3) →</div>
+      </div>
+      <div class="card" onclick="verPrograma('peluqueria')">
+        <div class="foto-grande"><div class="foto-placeholder">PE</div></div>
+        <h3>Peluquería y Barbería</h3><p class="cargo">Peluquería y Barbería</p><p>Formación en corte, peinado, coloración, cuidado capilar y barbería.</p><span class="badge">1 DOCENTE</span><div class="btn-ver">Ver docente →</div>
+      </div>
+      <div class="card" onclick="verPrograma('panaderia')">
+        <div class="foto-grande"><div class="foto-placeholder">PA</div></div>
+        <h3>Panadería y Pastelería</h3><p class="cargo">Panadería y Pastelería</p><p>Elaboración de panes, pasteles, bocaditos y repostería regional.</p><span class="badge">2 DOCENTES</span><div class="btn-ver">Ver docentes (2) →</div>
+      </div>
+      <div class="card" onclick="verPrograma('corte')">
+        <div class="foto-grande"><div class="foto-placeholder">CO</div></div>
+        <h3>Corte y Ensamblaje</h3><p class="cargo">Corte y Ensamblaje</p><p>Patronaje, corte, confección y ensamblaje de prendas de vestir.</p><span class="badge">1 DOCENTE</span><div class="btn-ver">Ver docente →</div>
+      </div>
+      <div class="card" onclick="verPrograma('estampado')">
+        <div class="foto-grande"><div class="foto-placeholder">ES</div></div>
+        <h3>Estampado de Prendas</h3><p class="cargo">Estampado de Prendas de Vestir</p><p>Técnicas de estampado, sublimado y personalización de prendas.</p><span class="badge">1 DOCENTE</span><div class="btn-ver">Ver docente →</div>
+      </div>
+      <div class="card" onclick="verPrograma('mantenimiento')">
+        <div class="foto-grande"><div class="foto-placeholder">MA</div></div>
+        <h3>Mantenimiento</h3><p class="cargo">Mantenimiento Básico de Casas y Edificios</p><p>Carpintería, fabricación y tapizado, gasfitería, pintura y reparaciones menores.</p><span class="badge">1 DOCENTE</span><div class="btn-ver">Ver docente →</div>
+      </div>
+      <div class="card" onclick="verPrograma('mecanica')">
+        <div class="foto-grande"><img src="/static/filter-lozano.jpg" alt="Filter Lozano Angulo" onerror="this.style.display='none'"><div class="foto-placeholder">ME</div></div>
+        <h3>Mecánica de Motos</h3><p class="cargo">Mecánica de Motos y Vehículos Afines</p><p>Mantenimiento preventivo, reparación de motor, frenos, suspensión y sistema eléctrico de motocicletas.</p><span class="badge">1 DOCENTE</span><div class="btn-ver">Ver docente →</div>
+      </div>
+      <div class="card" onclick="verPrograma('apoyo')">
+        <div class="foto-grande"><div class="foto-placeholder">AA</div></div>
+        <h3>Apoyo Administrativo</h3><p class="cargo">Apoyo Administrativo</p><p>Atención al público, gestión documentaria, archivo y soporte administrativo.</p><span class="badge">PERSONAL ADMINISTRATIVO</span><div class="btn-ver">Ver personal →</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vista-detalle" class="vista-detalle">
+    <button class="btn-volver" onclick="volver()">← Volver a Plana Docente</button>
+    <div class="detalle-header">
+      <h2 id="tituloDetalle">Plataformas y Servicios</h2>
+      <p id="textoDetalle">Docentes de este programa.</p>
+    </div>
+    <div id="contenidoDetalle" class="grid-docentes"></div>
+    <div style="text-align:center;margin-top:22px"><button class="btn-volver" onclick="volver()">← Volver a Plana Docente</button></div>
+  </div>
+
+</div>
+
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  Teléfono: +51 931 077 268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+
+<script>
+var datos = {
+  direccion: { titulo: 'Dirección', texto: 'Dirección del CETPRO Nauta. Liderazgo institucional, gestión pedagógica y acompañamiento docente.', docentes: [
+    { ini:'JV', foto:'/static/directora.jpg', nombre:'Judith Valencia Flores', cargo:'Directora Encargada', desc:'Dirección, gestión institucional y supervisión pedagógica del CETPRO Nauta.', badge:'DIRECCIÓN' }
+  ]},
+  plataformas: { titulo: 'Plataformas y Servicios', texto: 'Docentes del programa de Plataformas y Servicios de Tecnologías de la Información. Formación en computación, ofimática y soporte técnico.', docentes: [
+    { ini:'KA', foto:'/static/docentes/kevin-amasifuen.jpg', nombre:'Kevin Junior Amasifuen Silvano', cargo:'Docente Nombrado', desc:'Plataformas y Servicios. Ofimática y plataformas digitales.', badge:'DOCENTE NOMBRADO' },
+    { ini:'EC', foto:'/static/docentes/esther-cerron.jpg', nombre:'Esther Judith Cerron Alava', cargo:'Docente Nombrada', desc:'Plataformas y Servicios. Ofimática y plataformas digitales.', badge:'DOCENTE NOMBRADA' },
+    { ini:'FS', foto:'/static/docentes/florencia-sandoval.jpg', nombre:'Florencia Adela Sandoval Canayo', cargo:'Docente Nombrada', desc:'Plataformas y Servicios. Ofimática y plataformas digitales.', badge:'DOCENTE NOMBRADA' }
+  ]},
+  peluqueria: { titulo: 'Peluquería y Barbería', texto: 'Docente del programa de Peluquería y Barbería.', docentes: [
+    { ini:'JC', foto:'/static/docentes/janina-calderon.jpg', nombre:'Janina Minelly Calderon Pizango', cargo:'Docente Nombrada', desc:'Peluquería y Barbería. Corte, peinado, coloración y barbería.', badge:'DOCENTE NOMBRADA' }
+  ]},
+  panaderia: { titulo: 'Panadería y Pastelería', texto: 'Docentes del programa de Panadería y Pastelería.', docentes: [
+    { ini:'MA', foto:'/static/docentes/marveli-acosta.jpg', nombre:'Marveli Acosta Tamani', cargo:'Docente Contratada', desc:'Panadería y Pastelería. Elaboración de panes, pasteles y repostería regional.', badge:'DOCENTE CONTRATADA' },
+    { ini:'AI', foto:'/static/docentes/alby-iru-yari.jpg', nombre:'Alby Iruyari Utia', cargo:'Docente Contratada', desc:'Panadería y Pastelería. Elaboración de panes, pasteles y repostería regional.', badge:'DOCENTE CONTRATADA' }
+  ]},
+  corte: { titulo: 'Corte y Ensamblaje', texto: 'Docente del programa de Corte y Ensamblaje.', docentes: [
+    { ini:'DM', foto:'/static/docentes/doylith-mori.jpg', nombre:'Doylith Mori Chavez', cargo:'Docente Nombrada', desc:'Corte y Ensamblaje. Patronaje, corte y confección de prendas de vestir.', badge:'DOCENTE NOMBRADA' }
+  ]},
+  estampado: { titulo: 'Estampado de Prendas de Vestir', texto: 'Docente del programa de Estampado de Prendas de Vestir.', docentes: [
+    { ini:'RS', foto:'/static/docentes/robert-soriano.jpg', nombre:'Robert Luis Soriano Rodriguez', cargo:'Docente Contratado', desc:'Estampado de Prendas. Técnicas de sublimado y personalización.', badge:'DOCENTE CONTRATADO' }
+  ]},
+  mantenimiento: { titulo: 'Mantenimiento Básico de Casas y Edificios', texto: 'Docente del programa de Mantenimiento Básico de Casas y Edificios.', docentes: [
+    { ini:'ER', foto:'/static/docentes/edward-rengifo.jpg', nombre:'Edward Javier Rengifo Flores', cargo:'Docente Nombrado', desc:'Mantenimiento Básico. Carpintería, fabricación y tapizado, gasfitería y pintura.', badge:'DOCENTE NOMBRADO' }
+  ]},
+  mecanica: { titulo: 'Mecánica de Motos y Vehículos Afines', texto: 'Docente del programa de Mecánica de Motos y Vehículos Afines.', docentes: [
+    { ini:'FL', foto:'/static/filter-lozano.jpg', nombre:'Filter Lozano Angulo', cargo:'Docente Contratado', desc:'Mecánica de Motos. Mantenimiento preventivo y reparación de motocicletas.', badge:'DOCENTE CONTRATADO' }
+  ]},
+  apoyo: { titulo: 'Apoyo Administrativo', texto: 'Personal administrativo del CETPRO Nauta.', docentes: [
+    { ini:'SA', foto:'/static/docentes/sait-ampudia.jpg', nombre:'Sait Ampudia Guerra', cargo:'Oficinista Contratada', desc:'Atención en Secretaría, gestión de trámites y apoyo administrativo.', badge:'OFICINISTA CONTRATADA' },
+    { ini:'CK', foto:'/static/docentes/carlos-kohn.jpg', nombre:'Carlos David Kohn Contreras', cargo:'Personal Adm. Nombrado', desc:'Apoyo administrativo del CETPRO Nauta.', badge:'PERSONAL ADM. NOMBRADO' },
+    { ini:'JS', foto:'/static/docentes/julia-sifuentes.jpg', nombre:'Julia Sifuentes Ramirez', cargo:'Personal Adm. Nombrada', desc:'Apoyo administrativo del CETPRO Nauta.', badge:'PERSONAL ADM. NOMBRADA' },
+    { ini:'NB', foto:'/static/docentes/nery-bardales.jpg', nombre:'Nery Teresa Bardales Davila', cargo:'Oficinista Contratada', desc:'Atención en Secretaría, gestión de trámites y apoyo administrativo.', badge:'OFICINISTA CONTRATADA' }
+  ]}
+};
+function verPrograma(id){
+  var d = datos[id];
+  document.getElementById('tituloDetalle').textContent = d.titulo;
+  document.getElementById('textoDetalle').textContent = d.texto;
+  document.getElementById('tituloHero').textContent = d.titulo;
+  document.getElementById('textoHero').textContent = d.texto;
+  var cont = document.getElementById('contenidoDetalle');
+  cont.className = 'grid-docentes';
+  if(d.docentes.length === 1) cont.classList.add('solo-1');
+  if(d.docentes.length === 2) cont.classList.add('solo-2');
+  var html = '';
+  d.docentes.forEach(function(doc){
+    html += '<div class="card-docente"><div class="foto-grande"><img src="'+doc.foto+'" alt="'+doc.nombre+'" onerror="this.style.display=\'none\'"><div class="foto-placeholder">'+doc.ini+'</div></div><h3>'+doc.nombre+'</h3><p class="cargo">'+doc.cargo+'</p><p>'+doc.desc+'</p><span class="badge">'+doc.badge+'</span></div>';
+  });
+  cont.innerHTML = html;
+  document.getElementById('vista-grid').style.display = 'none';
+  document.getElementById('vista-detalle').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function volver(){
+  document.getElementById('vista-detalle').style.display = 'none';
+  document.getElementById('vista-grid').style.display = 'block';
+  document.getElementById('tituloHero').textContent = 'Plana Docente';
+  document.getElementById('textoHero').textContent = 'Conozca al equipo docente responsable de la formación técnico-productiva en cada programa de estudios del CETPRO Nauta. Seleccione un programa para visualizar a sus docentes.';
+  window.scrollTo(0,0);
+}
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

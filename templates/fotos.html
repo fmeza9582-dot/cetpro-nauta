@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería de Fotos - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#FFFFFF;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .titulo-pagina{max-width:1200px;margin:0 auto;padding:40px 20px 10px;text-align:left}
+  .titulo-pagina h1{font-size:34px;color:#111827}
+  .titulo-pagina p{color:#6B7280;font-size:14px;margin-top:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:20px 20px 60px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:white;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #F3F4F6;transition:.2s;text-decoration:none;display:block}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.10)}
+  .foto-box{position:relative;padding:12px 12px 0}
+  .foto-box img{width:100%;height:230px;object-fit:cover;border-radius:18px;display:block;background:#EEF2FF}
+  .badge{position:absolute;left:24px;bottom:14px;background:#0A2A5E;color:white;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.3px}
+  .badge-destacado{background:#B45309}
+  .info{padding:18px 20px 24px}
+  .info h3{font-size:17px;line-height:1.35;color:#111827;font-weight:700}
+  .info p{font-size:13px;color:#6B7280;margin-top:8px;line-height:1.5}
+  .ver-mas{text-align:center;margin-top:30px;color:#9CA3AF;font-size:13px;font-style:italic}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a href="/matricula" class="btn-matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos" class="activo">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="titulo-pagina">
+  <h1>Galería de Fotos</h1>
+  <p>Mostrando 10 de 10 álbumes</p>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- 1 PLATAFORMAS = foto1.jpg -->
+    <a class="card" href="/galeria/album/plataformas">
+      <div class="foto-box"><img src="/static/foto1.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Plataformas y Servicios de TI"><span class="badge">12 FOTOS</span></div>
+      <div class="info"><h3>Plataformas y Servicios de la Tecnología de la Informática</h3><p>Estudiantes en práctica en laboratorio de cómputo, aprendiendo informática y tecnología.</p></div>
+    </a>
+
+    <!-- 2 PELUQUERIA = foto10.jpg - CORREGIDO: CORTE EN PLAZA 195 ANIVERSARIO NAUTA -->
+    <a class="card" href="/galeria/album/peluqueria">
+      <div class="foto-box"><img src="/static/foto10.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Peluquería y Barbería en práctica"><span class="badge">10 FOTOS</span></div>
+      <div class="info"><h3>Peluquería y Barbería en Práctica</h3><p>Corte de cabello en vivo por el 195° Aniversario de Nauta. Estudiantes y docentes del CETPRO Nauta realizando servicio de peluquería en la plaza, junto a la UGEL Loreto Nauta.</p></div>
+    </a>
+
+    <!-- 3 PANADERIA = galeria2.jpg - CORREGIDO: FOTO ROJA BANNER PROYECTO INNOVADOR -->
+    <a class="card" href="/galeria/album/panaderia">
+      <div class="foto-box"><img src="/static/galeria2.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Panadería y Pastelería"><span class="badge">7 FOTOS</span></div>
+      <div class="info"><h3>Panadería y Pastelería en Clase</h3><p>Proyecto Innovador Panadería y Pastelería del CETPRO Nauta. Estudiantes y docentes presentando proyecto en Concurso Regional. También prácticas de bizcocho y repostería en taller.</p></div>
+    </a>
+
+    <!-- 4 CORTE = galeria3.jpg - CORREGIDO: FOTO MORADA MESA DE ROPA -->
+    <a class="card" href="/galeria/album/corte">
+      <div class="foto-box"><img src="/static/galeria3.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Corte y Ensamblaje"><span class="badge">9 FOTOS</span></div>
+      <div class="info"><h3>Corte y Ensamblaje - Creatividad Textil</h3><p>Estudiantes en taller de costura, cortando y confeccionando prendas. Exposición de prendas confeccionadas y recicladas en Concurso Regional.</p></div>
+    </a>
+
+    <!-- 5 ESTAMPADO = foto8.jpg -->
+    <a class="card" href="/galeria/album/estampado">
+      <div class="foto-box"><img src="/static/foto8.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Estampado de Prendas"><span class="badge">8 FOTOS</span></div>
+      <div class="info"><h3>Estampado de Prendas de Vestir 2026</h3><p>Exposición de polos estampados: diseños Puma, Adidas, Snoopy y más. Trabajos de estudiantes 2026.</p></div>
+    </a>
+
+    <!-- 6 MANTENIMIENTO = foto5.jpg - CORREGIDO: FOTO NARANJA CHICO CON SIERRA, ANTES DECIA CARPINTERIA -->
+    <a class="card" href="/galeria/album/mantenimiento">
+      <div class="foto-box"><img src="/static/foto5.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Mantenimiento de Casas"><span class="badge">11 FOTOS</span></div>
+      <div class="info"><h3>Mantenimiento Básico de Casas y Edificios</h3><p>Estudiante en práctica de corte de madera con sierra ingletadora, elaborando marco de ventana. Prácticas de mantenimiento, electricidad y gasfitería básica.</p></div>
+    </a>
+
+    <!-- 7 MECANICA = foto11.jpg - CORREGIDO: CHICO ARREGLANDO MOTO -->
+    <a class="card" href="/galeria/album/mecanica">
+      <div class="foto-box"><img src="/static/foto11.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Mecánica de Motos"><span class="badge">11 FOTOS</span></div>
+      <div class="info"><h3>Taller de Mecánica de Motos</h3><p>Estudiante en práctica de diagnóstico y reparación de motos en el taller del CETPRO Nauta. Desmontaje y mantenimiento de motor.</p></div>
+    </a>
+
+    <!-- 8 APOYO - PENDIENTE FOTO REAL, SE QUITO FOTO REPETIDA DE PANADERIA -->
+    <a class="card" href="/galeria/album/apoyo">
+      <div class="foto-box"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="Apoyo Administrativo"><span class="badge">6 FOTOS</span></div>
+      <div class="info"><h3>Apoyo Administrativo en Acción</h3><p>Prácticas de oficina, atención al cliente y gestión documentaria. Foto pendiente de actualizar.</p></div>
+    </a>
+
+    <!-- 9 CONCURSO REGIONAL = foto4.jpg BANNER - INFO REAL UGEL -->
+    <a class="card" href="/galeria/album/concurso-regional">
+      <div class="foto-box"><img src="/static/foto4.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Concurso Regional"><span class="badge badge-destacado">II CONCURSO REGIONAL</span></div>
+      <div class="info"><h3>II Concurso Regional de Emprendimiento e Innovación Tecnológica - Etapa Regional Iquitos</h3><p>02 de Septiembre 2025: Directora y docentes del CETPRO Nauta reunidos con el Director de la UGEL Loreto Nauta para solicitar apoyo institucional. Etapa Regional el 26 de septiembre en Iquitos. Proyectos: Turcas con Harina de Papa Morada (Panadería) y Prendas Recicladas (Corte y Ensamblaje).</p></div>
+    </a>
+
+    <!-- 10 GRADUACION -->
+    <a class="card" href="/galeria/album/graduacion">
+      <div class="foto-box"><img src="/static/noticia-certificados.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Graduación Promoción 2025"><span class="badge">15 FOTOS</span></div>
+      <div class="info"><h3>Ceremonia de Graduación - Promoción 2025</h3><p>Entrega de certificados y celebración de nuestros egresados.</p></div>
+    </a>
+
+  </div>
+  <p class="ver-mas">Haz clic en cualquier álbum para ver todas sus fotos</p>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

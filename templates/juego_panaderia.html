@@ -1,0 +1,1343 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#321b25">
+<title>Horno Loco | Panadería</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root {
+    --orange: #ffae42;
+    --yellow: #ffdc82;
+    --pink: #ff668a;
+    --dark: #241624;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+/* PANTALLA DE CARGA */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #81462f, #241624 70%);
+    transition: opacity .5s, visibility .5s;
+}
+
+#loading.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-icon {
+    font-size: 75px;
+    animation: snakeSpin 1.2s linear infinite, snakeShrink 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #ffae42);
+}
+
+@keyframes snakeSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes snakeShrink {
+    from { scale: 1; }
+    to { scale: .65; }
+}
+
+.loading-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 25px;
+}
+
+.loading-subtitle {
+    color: #f4d4c0;
+    margin: 8px 0 25px;
+}
+
+.loading-bar {
+    width: min(280px, 75%);
+    height: 12px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffae42, #ff668a);
+    border-radius: 20px;
+    transition: width .12s linear;
+}
+
+.loading-percent {
+    margin-top: 12px;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+/* JUEGO */
+
+#game {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 10% 10%, #79412f 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #773a49 0%, transparent 35%),
+        #241624;
+}
+
+.header {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ffae42, #ff668a);
+    border-radius: 16px;
+    font-size: 25px;
+    box-shadow: 0 5px 20px #ffae4255;
+}
+
+.logo h1 {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: #f4d4c0;
+}
+
+.sound-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background: #ffffff18;
+    color: white;
+    font-size: 20px;
+}
+
+.stats {
+    width: 100%;
+    max-width: 620px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.stat {
+    padding: 12px 5px;
+    text-align: center;
+    background: #ffffff12;
+    border: 1px solid #ffffff16;
+    border-radius: 17px;
+}
+
+.stat span {
+    display: block;
+    font-size: 11px;
+    color: #f4d4c0;
+    font-weight: 800;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+#hearts {
+    color: #ff668a;
+    font-size: 17px;
+    letter-spacing: -2px;
+}
+
+/* NIVELES */
+
+.level-panel {
+    width: 100%;
+    max-width: 620px;
+    margin: 14px 0;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.level-name {
+    color: var(--yellow);
+}
+
+.level-bar {
+    height: 9px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.level-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffae42, #ff668a);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+/* ZONA DEL JUEGO */
+
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    flex: 1;
+    min-height: 390px;
+    max-height: 590px;
+    overflow: hidden;
+    border: 1px solid #ffffff25;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 50% 20%, #875039, transparent 65%),
+        linear-gradient(160deg, #543426, #2d1c2a);
+    box-shadow: 0 20px 60px #00000045;
+}
+
+.instruction {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffe6c5;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.oven {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 105px;
+    border: 9px solid #8e6554;
+    border-radius: 25px 25px 15px 15px;
+    background: linear-gradient(145deg, #3c2930, #170f19);
+    box-shadow: 0 10px 25px #0006;
+    z-index: 2;
+}
+
+.oven::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 3px solid #e28c52;
+    border-radius: 12px;
+    box-shadow: inset 0 0 25px #ff692c88;
+}
+
+.oven-window {
+    position: absolute;
+    inset: 22px 35px;
+    border-radius: 10px;
+    background: radial-gradient(circle, #ffb347, #a63f27 70%);
+    box-shadow: 0 0 20px #ff762b;
+    z-index: 1;
+}
+
+.oven-door {
+    position: absolute;
+    width: 140px;
+    height: 12px;
+    background: #d09b71;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+    border-radius: 0 0 10px 10px;
+}
+
+.oven-smoke {
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 23px;
+    opacity: .8;
+    animation: smoke 1.8s ease-in-out infinite;
+    z-index: 4;
+    pointer-events: none;
+}
+
+@keyframes smoke {
+    0% { transform: translate(-50%, 10px); opacity: .1; }
+    50% { opacity: .9; }
+    100% { transform: translate(-50%, -15px); opacity: .1; }
+}
+
+.oven-label {
+    position: absolute;
+    top: 180px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #ffcf9c;
+    letter-spacing: 3px;
+}
+
+.bread {
+    position: absolute;
+    width: 105px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff55;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #f6bd73, #bd6d3d);
+    box-shadow: 0 10px 25px #0005, inset 0 3px 10px #fff5;
+    z-index: 4;
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: breadAppear .3s ease-out;
+    transition: transform .15s, filter .15s;
+}
+
+.bread:active {
+    transform: scale(.9);
+}
+
+.bread-face {
+    font-size: 40px;
+    line-height: 1.1;
+    pointer-events: none;
+}
+
+.bread-name {
+    font-size: 11px;
+    font-weight: 900;
+    color: white;
+    margin-top: 3px;
+    text-shadow: 0 1px 3px #7a3c1d;
+    pointer-events: none;
+}
+
+.bread-timer {
+    position: absolute;
+    bottom: -8px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    border-radius: 20px;
+    background: #ffffff35;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bread-timer-fill {
+    height: 100%;
+    width: 100%;
+    background: #7dffad;
+    border-radius: 20px;
+}
+
+.bread.angry {
+    border-color: #ff4242;
+    background: linear-gradient(145deg, #ff5c38, #9b2525);
+    animation: angryShake .12s infinite;
+    box-shadow: 0 0 22px #ff2929aa;
+}
+
+.bread.angry .bread-face {
+    filter: drop-shadow(0 0 8px #ff2525);
+}
+
+@keyframes breadAppear {
+    from { opacity: 0; transform: scale(.3) rotate(-15deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes angryShake {
+    0% { transform: translateX(-2px) rotate(-2deg); }
+    50% { transform: translateX(2px) rotate(2deg); }
+    100% { transform: translateX(-2px) rotate(-2deg); }
+}
+
+.floating {
+    position: absolute;
+    z-index: 10;
+    font-size: 27px;
+    font-weight: 900;
+    color: #8affc2;
+    text-shadow: 0 2px 10px #000;
+    pointer-events: none;
+    animation: floatUp .8s forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-65px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.level-notice {
+    position: absolute;
+    z-index: 20;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.5);
+    opacity: 0;
+    padding: 17px 28px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffdc82, #ff9c56);
+    color: #542b26;
+    box-shadow: 0 10px 35px #0008;
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.level-notice.show {
+    animation: notice .9s ease forwards;
+}
+
+@keyframes notice {
+    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+}
+
+.combo-message {
+    position: absolute;
+    z-index: 12;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    color: #ffe37d;
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 3px 15px #000;
+    animation: comboPop .7s forwards;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes comboPop {
+    0% { opacity: 0; transform: translate(-50%, 20px) scale(.5); }
+    30% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -30px) scale(1); }
+}
+
+.bottom-info {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4px 0;
+    color: #f4d4c0;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bottom-info strong {
+    color: var(--yellow);
+}
+
+/* GAME OVER */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #1b101bd9;
+    backdrop-filter: blur(12px);
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 370px;
+    padding: 30px 24px;
+    border-radius: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #714432, #382332);
+    border: 1px solid #ffffff25;
+    box-shadow: 0 25px 70px #0008;
+    animation: modalIn .35s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.modal h2 {
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #f4d4c0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.final-score {
+    margin: 20px 0;
+    padding: 17px;
+    border-radius: 20px;
+    background: #ffffff12;
+}
+
+.final-score strong {
+    display: block;
+    font-size: 38px;
+    color: var(--yellow);
+}
+
+.final-score span {
+    font-size: 12px;
+    color: #f4d4c0;
+    font-weight: 800;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    margin-top: 10px;
+    color: #542b26;
+    font-size: 16px;
+    font-weight: 900;
+    background: linear-gradient(100deg, #ffdc82, #ff9c56);
+    box-shadow: 0 7px 20px #ffae4235;
+    transition: transform .2s;
+}
+
+.main-btn:active {
+    transform: scale(.96);
+}
+
+.secondary-btn {
+    background: #ffffff15;
+    color: white;
+    box-shadow: none;
+}
+
+@media(max-width: 420px) {
+    #game { padding: 13px; }
+    .logo h1 { font-size: 18px; }
+    .stat strong { font-size: 18px; }
+    .game-area { min-height: 380px; }
+    .bread { width: 94px; height: 83px; }
+    .bread-face { font-size: 36px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA DE CARGA -->
+
+<div id="loading">
+    <div class="loader-icon">🐍</div>
+    <div class="loading-title">HORNO LOCO</div>
+    <div class="loading-subtitle">Encendiendo los hornos...</div>
+
+    <div class="loading-bar">
+        <div class="loading-progress" id="loadingProgress"></div>
+    </div>
+
+    <div class="loading-percent" id="loadingPercent">0%</div>
+</div>
+
+<!-- JUEGO PRINCIPAL -->
+
+<main id="game">
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🥐</div>
+            <div>
+                <h1>HORNO LOCO</h1>
+                <small>¡Salva los panes antes de quemarlos!</small>
+            </div>
+        </div>
+
+        <button class="sound-btn" id="soundBtn">🔊</button>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat">
+            <span>⭐ PUNTOS</span>
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>❤️ VIDAS</span>
+            <strong id="hearts">❤️❤️❤️</strong>
+        </div>
+
+        <div class="stat">
+            <span>🏆 RÉCORD</span>
+            <strong id="record">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>⚡ NIVEL</span>
+            <strong id="level">1</strong>
+        </div>
+
+    </section>
+
+    <section class="level-panel">
+
+        <div class="level-info">
+            <span id="levelName" class="level-name">NORMAL</span>
+            <span id="levelTarget">0 / 10 puntos</span>
+        </div>
+
+        <div class="level-bar">
+            <div class="level-progress" id="levelProgress"></div>
+        </div>
+
+    </section>
+
+    <section class="game-area" id="gameArea">
+
+        <div class="instruction">
+            👆 ¡TOCA LOS PANES ANTES DE QUE SE QUEMEN!
+        </div>
+
+        <div class="oven">
+            <div class="oven-window"></div>
+            <div class="oven-door"></div>
+        </div>
+
+        <div class="oven-smoke">♨️</div>
+
+        <div class="oven-label">
+            HORNO INDUSTRIAL
+        </div>
+
+        <div class="level-notice" id="levelNotice">
+            ¡NIVEL NUEVO!
+        </div>
+
+    </section>
+
+    <div class="bottom-info">
+        <span>⚡ COMBO: <strong id="comboCount">x1</strong></span>
+        <span>🔥 ¡No dejes quemar los panes!</span>
+    </div>
+
+</main>
+
+<!-- GAME OVER -->
+
+<div class="overlay" id="gameOver">
+
+    <div class="modal">
+
+        <div class="modal-icon">🔥🥖</div>
+
+        <h2>¡HORNO CERRADO!</h2>
+
+        <p>
+            ¡Se quemaron demasiados panes!
+            El horno necesita otra oportunidad.
+        </p>
+
+        <div class="final-score">
+            <strong id="finalScore">0</strong>
+            <span>PUNTOS CONSEGUIDOS</span>
+        </div>
+
+        <p id="recordMessage">¡Inténtalo otra vez!</p>
+
+        <button class="main-btn" id="restartBtn">
+            🔄 JUGAR DE NUEVO
+        </button>
+
+        <button class="main-btn secondary-btn" id="courseBtn">
+            ← VOLVER AL CURSO
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    // CONFIGURACIÓN
+
+    const RECORD_KEY = "hornoLocoRecord";
+
+    const breadTypes = [
+        { name: "Croissant", face: "🥐" },
+        { name: "Pan", face: "🥖" },
+        { name: "Dona", face: "🍩" },
+        { name: "Panecillo", face: "🥯" },
+        { name: "Pastelito", face: "🧁" },
+        { name: "Galleta", face: "🍪" },
+        { name: "Pan dulce", face: "🍞" }
+    ];
+
+    const levelNames = [
+        "NORMAL",
+        "RÁPIDO",
+        "MUY RÁPIDO",
+        "¡LOQUÍSIMO!"
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    const gameArea = $("gameArea");
+
+    // VARIABLES
+
+    let score = 0;
+    let lives = 3;
+    let level = 1;
+    let combo = 1;
+    let record = Number(localStorage.getItem(RECORD_KEY)) || 0;
+
+    let activeBreads = [];
+
+    let spawnInterval = null;
+    let gameRunning = false;
+
+    let lastTouch = 0;
+    let spawnDelay = 1250;
+    let breadLifetime = 3800;
+
+    let soundEnabled = true;
+    let audioContext = null;
+
+    $("record").textContent = record;
+
+    // SONIDO
+
+    function playSound(frequency = 500, duration = 0.08) {
+
+        if (!soundEnabled) return;
+
+        try {
+
+            audioContext = audioContext || new (
+                window.AudioContext || window.webkitAudioContext
+            )();
+
+            if (audioContext.state === "suspended") {
+                audioContext.resume();
+            }
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.frequency.value = frequency;
+            oscillator.type = "sine";
+
+            gain.gain.setValueAtTime(
+                0.07,
+                audioContext.currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + duration
+            );
+
+            oscillator.start();
+            oscillator.stop(
+                audioContext.currentTime + duration
+            );
+
+        } catch (error) {
+            // El juego continúa sin sonido.
+        }
+    }
+
+    $("soundBtn").addEventListener("click", () => {
+
+        soundEnabled = !soundEnabled;
+
+        $("soundBtn").textContent =
+            soundEnabled ? "🔊" : "🔇";
+
+        if (soundEnabled) playSound(650);
+    });
+
+    // CARGA
+
+    function loadingScreen() {
+
+        let progress = 0;
+
+        const interval = setInterval(() => {
+
+            progress += Math.floor(Math.random() * 5) + 2;
+
+            if (progress >= 100) {
+
+                progress = 100;
+
+                clearInterval(interval);
+
+                $("loadingProgress").style.width = "100%";
+                $("loadingPercent").textContent = "100%";
+
+                setTimeout(() => {
+
+                    $("loading").classList.add("hide");
+
+                    startGame();
+
+                }, 450);
+
+                return;
+            }
+
+            $("loadingProgress").style.width = progress + "%";
+            $("loadingPercent").textContent = progress + "%";
+
+        }, 65);
+    }
+
+    // DIFICULTAD
+
+    function getLevelName() {
+
+        return levelNames[Math.min(level - 1, 3)];
+    }
+
+    function updateDifficulty() {
+
+        const previousLevel = level;
+
+        level = Math.floor(score / 10) + 1;
+
+        if (level !== previousLevel) {
+
+            showLevelNotice();
+
+            playSound(850, 0.2);
+        }
+
+        spawnDelay = Math.max(
+            380,
+            1250 - (level - 1) * 110
+        );
+
+        breadLifetime = Math.max(
+            1150,
+            3800 - (level - 1) * 260
+        );
+
+        $("level").textContent = level;
+
+        $("levelName").textContent = getLevelName();
+
+        const progress = score % 10;
+
+        $("levelProgress").style.width =
+            (progress * 10) + "%";
+
+        $("levelTarget").textContent =
+            progress + " / 10 puntos";
+
+        if (spawnInterval && gameRunning) {
+
+            clearInterval(spawnInterval);
+
+            spawnInterval = setInterval(
+                spawnBread,
+                spawnDelay
+            );
+        }
+    }
+
+    function showLevelNotice() {
+
+        const notice = $("levelNotice");
+
+        notice.textContent = "¡NIVEL NUEVO! ✨";
+
+        notice.classList.remove("show");
+
+        void notice.offsetWidth;
+
+        notice.classList.add("show");
+
+        setTimeout(() => {
+            notice.classList.remove("show");
+        }, 950);
+    }
+
+    // ESTADÍSTICAS
+
+    function updateStats() {
+
+        $("score").textContent = score;
+
+        $("hearts").textContent =
+            "❤️".repeat(lives) +
+            "🖤".repeat(3 - lives);
+
+        if (score > record) {
+
+            record = score;
+
+            localStorage.setItem(RECORD_KEY, record);
+        }
+
+        $("record").textContent = record;
+
+        $("comboCount").textContent = "x" + combo;
+
+        updateDifficulty();
+    }
+
+    // COMBO
+
+    function registerCombo() {
+
+        const now = Date.now();
+
+        if (now - lastTouch < 1300) {
+
+            combo = Math.min(combo + 1, 15);
+
+        } else {
+
+            combo = 1;
+        }
+
+        lastTouch = now;
+
+        return combo;
+    }
+
+    // CREAR PANES
+
+    function spawnBread() {
+
+        if (!gameRunning) return;
+
+        const data = breadTypes[
+            Math.floor(Math.random() * breadTypes.length)
+        ];
+
+        const bread = document.createElement("button");
+
+        bread.type = "button";
+        bread.className = "bread";
+
+        bread.setAttribute(
+            "aria-label",
+            "Tocar " + data.name
+        );
+
+        const face = document.createElement("div");
+
+        face.className = "bread-face";
+        face.textContent = data.face;
+
+        const name = document.createElement("div");
+
+        name.className = "bread-name";
+        name.textContent = data.name;
+
+        const timer = document.createElement("div");
+
+        timer.className = "bread-timer";
+
+        const timerFill = document.createElement("div");
+
+        timerFill.className = "bread-timer-fill";
+
+        timer.appendChild(timerFill);
+
+        bread.appendChild(face);
+        bread.appendChild(name);
+        bread.appendChild(timer);
+
+        const width = window.innerWidth <= 420 ? 94 : 105;
+
+        const maxX = Math.max(
+            0,
+            gameArea.clientWidth - width - 20
+        );
+
+        const x = 10 + Math.random() * maxX;
+
+        const maxY = Math.max(
+            200,
+            gameArea.clientHeight - 115
+        );
+
+        const y = 190 + Math.random() * Math.max(0, maxY - 190);
+
+        bread.style.left = x + "px";
+        bread.style.top = y + "px";
+
+        const breadData = {
+
+            element: bread,
+            face,
+            timerFill,
+
+            start: Date.now(),
+
+            lifetime: breadLifetime,
+
+            angry: false,
+            removed: false,
+
+            interval: null
+
+        };
+
+        activeBreads.push(breadData);
+
+        gameArea.appendChild(bread);
+
+        bread.addEventListener("pointerdown", event => {
+
+            event.preventDefault();
+
+            attendBread(breadData);
+        });
+
+        // TEMPORIZADOR INDIVIDUAL
+
+        breadData.interval = setInterval(() => {
+
+            if (!gameRunning || breadData.removed) return;
+
+            const elapsed = Date.now() - breadData.start;
+
+            const remaining = Math.max(
+                0,
+                1 - elapsed / breadData.lifetime
+            );
+
+            breadData.timerFill.style.width =
+                (remaining * 100) + "%";
+
+            if (remaining < 0.35 && !breadData.angry) {
+
+                breadData.angry = true;
+
+                bread.classList.add("angry");
+
+                face.textContent = "😡";
+
+                playSound(180, 0.08);
+            }
+
+            if (remaining <= 0) {
+
+                removeBread(breadData);
+
+                loseLife();
+            }
+
+        }, 50);
+    }
+
+    // ATENDER PAN
+
+    function attendBread(data) {
+
+        if (!gameRunning || data.removed) return;
+
+        const rect = data.element.getBoundingClientRect();
+
+        const areaRect = gameArea.getBoundingClientRect();
+
+        const x = rect.left - areaRect.left + rect.width / 2;
+
+        const y = rect.top - areaRect.top;
+
+        removeBread(data);
+
+        const currentCombo = registerCombo();
+
+        const points = Math.min(currentCombo, 5);
+
+        score += points;
+
+        showFloatingPoints(x, y, "+" + points);
+
+        if (currentCombo >= 3) {
+
+            showComboMessage("🔥 COMBO x" + currentCombo);
+        }
+
+        playSound(550 + currentCombo * 55, 0.1);
+
+        updateStats();
+    }
+
+    // ELIMINAR PAN
+
+    function removeBread(data) {
+
+        if (data.removed) return;
+
+        data.removed = true;
+
+        clearInterval(data.interval);
+
+        data.element.remove();
+
+        activeBreads = activeBreads.filter(
+            bread => bread !== data
+        );
+    }
+
+    // EFECTOS
+
+    function showFloatingPoints(x, y, text) {
+
+        const floating = document.createElement("div");
+
+        floating.className = "floating";
+
+        floating.textContent = text;
+
+        floating.style.left = x + "px";
+
+        floating.style.top = y + "px";
+
+        gameArea.appendChild(floating);
+
+        setTimeout(() => floating.remove(), 850);
+    }
+
+    function showComboMessage(text) {
+
+        const message = document.createElement("div");
+
+        message.className = "combo-message";
+
+        message.textContent = text;
+
+        gameArea.appendChild(message);
+
+        setTimeout(() => message.remove(), 750);
+    }
+
+    // PERDER VIDA
+
+    function loseLife() {
+
+        if (!gameRunning) return;
+
+        lives--;
+
+        combo = 1;
+
+        $("comboCount").textContent = "x1";
+
+        playSound(140, 0.2);
+
+        updateStats();
+
+        if (lives <= 0) {
+
+            endGame();
+        }
+    }
+
+    // INICIAR JUEGO
+
+    function startGame() {
+
+        if (spawnInterval) {
+            clearInterval(spawnInterval);
+        }
+
+        activeBreads.forEach(data => {
+
+            clearInterval(data.interval);
+
+            data.element.remove();
+        });
+
+        activeBreads = [];
+
+        score = 0;
+        lives = 3;
+        level = 1;
+        combo = 1;
+
+        lastTouch = 0;
+
+        spawnDelay = 1250;
+        breadLifetime = 3800;
+
+        gameRunning = true;
+
+        $("gameOver").classList.remove("active");
+
+        updateStats();
+
+        spawnInterval = setInterval(
+            spawnBread,
+            spawnDelay
+        );
+
+        // Primer pan
+
+        setTimeout(() => {
+
+            if (gameRunning) spawnBread();
+
+        }, 400);
+    }
+
+    // GAME OVER
+
+    function endGame() {
+
+        if (!gameRunning) return;
+
+        gameRunning = false;
+
+        clearInterval(spawnInterval);
+
+        activeBreads.forEach(data => {
+
+            clearInterval(data.interval);
+
+            data.element.remove();
+        });
+
+        activeBreads = [];
+
+        $("finalScore").textContent = score;
+
+        $("recordMessage").textContent =
+            score >= record
+                ? "🏆 ¡Has conseguido un nuevo récord!"
+                : "¡Puedes superar tu récord de " + record + " puntos!";
+
+        $("gameOver").classList.add("active");
+
+        playSound(180, 0.5);
+    }
+
+    // BOTONES
+
+    $("restartBtn").addEventListener("click", () => {
+
+        startGame();
+    });
+
+    $("courseBtn").addEventListener("click", () => {
+
+        window.location.href = "/";
+    });
+
+    // EVITAR MENÚ CONTEXTUAL
+
+    document.addEventListener("contextmenu", event => {
+
+        event.preventDefault();
+    });
+
+    // COMENZAR
+
+    loadingScreen();
+
+})();
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

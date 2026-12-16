@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paso 2 - Subir Documentos - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+h1,h2{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+.topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+.header-main .logo{display:flex;align-items:center;gap:15px}.header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap}.menu a{color:#1F2937;text-decoration:none}
+.hero{background:#0A2A5E;color:white;text-align:center;padding:42px 20px}.hero h1{font-size:32px;color:white}.hero p{margin-top:12px;opacity:.9;max-width:650px;margin-left:auto;margin-right:auto;line-height:1.6;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px}.card{background:white;border:1px solid #E5E7EB;border-radius:12px;padding:28px}
+.pasos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;text-align:center}.paso{border:1px solid #E5E7EB;border-radius:12px;padding:14px;background:#F9FAFB}.paso b{display:block;color:#0A2A5E;font-size:13px}.paso span{font-size:12px;color:#6B7280}.paso.activo{background:#EFF6FF;border-color:#0A2A5E}.paso.done{background:#ECFDF5}
+.alumno{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px;margin-bottom:20px;font-size:14px;line-height:1.6}
+.doc{border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:14px}.doc b{font-size:14px}.doc small{color:#6B7280;font-size:12px;display:block;margin:4px 0 10px}.doc input{width:100%;padding:12px;border:1px dashed #CBD5E1;border-radius:10px;background:#F8FAFC;cursor:pointer}
+.btn{width:100%;background:#0A2A5E;color:white;padding:15px;border:none;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}.btn:hover{background:#0A4DA3}
+.aviso{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px;font-size:13px;color:#92400E;margin-top:14px;text-align:center;line-height:1.6}
+footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:28px 20px;font-size:13px;line-height:1.7}footer b{color:white}
+@media(max-width:700px){.pasos{grid-template-columns:1fr}.topbar,.header-main{padding-left:16px;padding-right:16px}.menu{display:none}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main"><div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div><a class="btn-matricula" href="/matricula">Matrícula</a></div>
+<div class="menu"><a href="/">INICIO</a><a href="/cursos">PROGRAMAS DE ESTUDIO</a><a href="/noticias">NOTICIAS</a><a href="/matricula">ADMISIÓN</a><a href="/contacto">CONTACTO</a></div>
+<section class="hero"><h1>Paso 2 - Sube tus documentos</h1><p>Tómale foto con tu celular, que se vea clarito. Máximo 5MB por archivo. Ya falta poco para tu ficha.</p></section>
+<div class="wrap">
+<div class="pasos"><div class="paso done"><b>✓ PASO 1</b><span>Registro hecho</span></div><div class="paso activo"><b>PASO 2</b><span>Estás aquí - Documentos</span></div><div class="paso"><b>PASO 3</b><span>Ficha con QR</span></div></div>
+<div class="card">
+<div class="alumno">Hola <b>{{ alumno.nombre }}</b> 👋<br>DNI: <b>{{ alumno.dni }}</b> • Ficha: <b>{{ alumno.ficha }}</b><br>Programa: <b>{{ alumno.curso }}</b></div>
+<form method="POST" enctype="multipart/form-data">
+<div class="doc"><b>📸 Foto tamaño carnet *</b><small>De frente, fondo claro, sin lentes de sol.</small><input type="file" name="foto" accept="image/*" required></div>
+<div class="doc"><b>🪪 DNI - Foto adelante y atrás *</b><small>Que se vean bien los números, si sale borroso te van a pedir subirlo de nuevo.</small><input type="file" name="dni_archivo" accept="image/*,.pdf" required></div>
+<div class="doc"><b>📄 Constancia / Certificado de estudios</b><small>Opcional. Si no lo tienes, puedes traerlo a Secretaría.</small><input type="file" name="certificado" accept="image/*,.pdf"></div>
+<div class="doc"><b>👨‍👩‍👧 DNI del Apoderado</b><small>Solo si eres menor de 18 años.</small><input type="file" name="dni_apoderado" accept="image/*,.pdf"></div>
+<button class="btn" type="submit">Finalizar y Generar mi Ficha →</button>
+<div class="aviso">Al finalizar, tu expediente quedará como<br><b>✅ EXPEDIENTE REGISTRADO - Pendiente de verificación por Secretaría.</b><br>Secretaría lo revisará y te avisará por WhatsApp.</div>
+</form>
+</div></div>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe</footer>
+</body></html>

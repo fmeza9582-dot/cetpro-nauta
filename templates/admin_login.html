@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Dirección - CETPRO Nauta</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0A2A5E,#123a7d);margin:0;padding:20px;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{max-width:400px;width:100%;text-align:center;padding:32px 28px;background:white;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+  .logo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #0A2A5E;margin:0 auto 12px;display:block;background:white}
+  h1{color:#0A2A5E;margin:6px 0 4px;font-size:24px}
+  .sub{color:#64748b;margin:0 0 6px;font-size:14px}
+  .badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+  .error{background:#fee2e2;color:#991b1b;padding:11px;border-radius:10px;font-weight:700;font-size:14px;margin-bottom:14px}
+  input{padding:14px;width:100%;border-radius:12px;border:1px solid #cbd5e1;font-size:15px;outline:none;text-align:center}
+  input:focus{border-color:#0A2A5E;box-shadow:0 0 0 3px rgba(10,42,94,.12)}
+  button{background:#0A2A5E;color:white;padding:14px 24px;border:none;border-radius:12px;font-weight:800;width:100%;font-size:15px;cursor:pointer;margin-top:14px}
+  button:hover{background:#123a7d}
+  .footer{font-size:12px;color:#94a3b8;margin-top:16px}
+  .volver{display:inline-block;margin-top:10px;color:#0A2A5E;font-size:13px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="/static/logo.jpg" alt="Insignia CETPRO Nauta">
+  <h1>Panel Dirección</h1>
+  <p class="sub">CETPRO NAUTA • Nauta, Loreto</p>
+  <span class="badge">🔒 SOLO DIRECTORA / SECRETARÍA</span>
+
+  {% if error %}<p class="error">❌ {{ error }}</p>{% endif %}
+
+  <form method="POST">
+    <input type="password" name="clave" placeholder="🔑 Escribe tu clave de acceso" required autofocus>
+    <button type="submit">🔐 Entrar al Panel</button>
+  </form>
+
+  <p class="footer">CETPRO Nauta © 2026 • Panel interno</p>
+  <a class="volver" href="/">← Volver a la web</a>
+</div>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

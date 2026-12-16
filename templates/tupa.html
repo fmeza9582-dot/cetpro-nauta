@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUPA - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+h1,h2{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+.topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+.header-main .logo{display:flex;align-items:center;gap:15px}
+.header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+.menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+.menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+.dropdown{position:relative}
+.dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 4px 20px rgba(0,0,0,.12);border-radius:8px;min-width:280px;z-index:100;padding:8px 0}
+.dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;color:#333;white-space:normal}
+.dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+.dropdown:hover .dropdown-contenido{display:block}
+.hero{background:linear-gradient(to right,rgba(10,42,94,.95),rgba(10,42,94,.70)),url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200');background-size:cover;background-position:center;color:white;padding:60px 40px}
+.hero-inner{max-width:1100px;margin:0 auto}
+.hero small{color:#93C5FD;font-weight:700;font-size:12px;letter-spacing:1px}
+.hero h1{color:white;font-size:42px;margin:10px 0 12px}
+.hero p{max-width:620px;font-size:15px;line-height:1.6}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-top:22px}
+.pill i{width:10px;height:10px;background:#4ADE80;border-radius:50%;display:inline-block}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+.card{background:white;border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);overflow:hidden}
+.card-head{display:flex;align-items:center;gap:14px;padding:24px 28px;border-bottom:1px solid #F1F5F9}
+.card-head-icon{width:44px;height:44px;background:#0A2A5E;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.card-head h2{font-size:20px;color:#0A2A5E}
+.card-head h2 span{display:block;width:52px;height:3px;background:#2563EB;border-radius:2px;margin-top:6px}
+.card-body{padding:28px}
+.card-body p{font-size:14px;color:#64748B;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+th{background:#0A2A5E;color:white;padding:12px 14px;text-align:left}
+td{padding:12px 14px;border-bottom:1px solid #F1F5F9;vertical-align:top;line-height:1.5}
+tr:nth-child(even) td{background:#F8FAFC}
+.cat{background:#EFF6FF;color:#0A2A5E;font-weight:800;font-size:12px;letter-spacing:.5px}
+.badge{background:#DCFCE7;color:#166534;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.precio{font-weight:800;color:#0A2A5E;text-align:right;white-space:nowrap}
+.nota{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:16px 18px;font-size:13px;color:#92400E;line-height:1.6;margin-top:20px}
+.info2{background:white;border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);padding:24px 28px;display:flex;gap:12px;margin-top:24px}
+.info2-icon{width:28px;height:28px;background:#DBEAFE;color:#2563EB;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:14px}
+.info2 b{color:#0A2A5E;font-size:14px}
+.info2 p{font-size:13px;color:#64748B;line-height:1.7;margin-top:6px}
+.info2 a{color:#0A2A5E;font-weight:700;font-size:13px;text-decoration:none;margin-right:18px}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+footer b{color:white}
+@media(max-width:800px){.hero h1{font-size:30px} .menu{display:none} .hero,.topbar,.header-main{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main"><div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div><a href="/matricula" class="btn-matricula">Matrícula</a></div>
+<div class="menu"><a href="/">INICIO</a><a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a><div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div><div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div><a href="/noticias">NOTICIAS</a><a href="/nuestro-cetpro">NUESTRO CETPRO</a><div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div><div class="dropdown"><a href="/transparencia" class="activo">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div><div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div><a href="/contacto">CONTACTO</a></div>
+
+<section class="hero"><div class="hero-inner"><small>🏠 / TRANSPARENCIA / TUPA</small><h1>TUPA Institucional</h1><p>Texto Único de Procedimientos Administrativos del Ministerio de Educación. Conoce los trámites oficiales del CETPRO Nauta.</p><div class="pill"><i></i> TUPA MINEDU - D.S. N.° 014-2023-MINEDU</div></div></section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="card-head"><div class="card-head-icon">📋</div><h2>Principales Trámites TUPA - CETPRO<span></span></h2></div>
+    <div class="card-body">
+      <p>Los trámites administrativos del CETPRO Nauta se rigen a nivel nacional por el <b>Texto Único de Procedimientos Administrativos (TUPA) del Ministerio de Educación</b>, aprobado mediante <b>D.S. N.° 014-2023-MINEDU</b>, y se gestionan directamente en la institución o a través de la UGEL Loreto - Nauta.</p>
+      <table>
+        <tr><th colspan="2">TRÁMITES ESTANDARIZADOS PARA CETPRO</th></tr>
+        <tr><td colspan="2" class="cat">🎓 ACADÉMICOS</td></tr>
+        <tr><td>Matrícula</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td>Licencia de estudios</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td>Reincorporación</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td>Convalidación de módulos / estudios</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td colspan="2" class="cat">📄 DOCUMENTARIOS</td></tr>
+        <tr><td>Constancia de estudios</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td>Certificado modular o por programa de estudios</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td>Sílabos / Programación curricular</td><td><span class="badge">En CETPRO</span></td></tr>
+        <tr><td colspan="2" class="cat">🏆 TITULACIÓN</td></tr>
+        <tr><td>Emisión de Título - Auxiliar Técnico o Técnico</td><td><span class="badge">En CETPRO / UGEL</span></td></tr>
+        <tr><td>Duplicado de Título</td><td><span class="badge">En CETPRO / UGEL</span></td></tr>
+        <tr><td>Canje de Título</td><td><span class="badge">En CETPRO / UGEL</span></td></tr>
+        <tr><td>Rectificación de datos en Título / Certificado</td><td><span class="badge">En CETPRO / UGEL</span></td></tr>
+      </table>
+
+      <h2 style="font-size:18px;margin-top:32px">💰 Requisitos y Costos de Titulación - CETPRO Nauta</h2>
+      <p style="margin-top:8px">Costos vigentes para el trámite de titulación en la institución. Confirmar en Secretaría antes de realizar el pago.</p>
+      <table>
+        <tr><th style="width:40px">N°</th><th>REQUISITOS PARA TITULACIÓN</th><th style="text-align:right">COSTO</th></tr>
+        <tr><td>01</td><td>Constancia de No Adeudo</td><td class="precio">S/ 10.00</td></tr>
+        <tr><td>02</td><td>Juego de copias de Certificados Visados</td><td class="precio">S/ 10.00</td></tr>
+        <tr><td>03</td><td>Certificado Modular (4)</td><td class="precio">S/ 50.00</td></tr>
+        <tr><td>04</td><td>Certificado de Estudio (2)</td><td class="precio">S/ 20.00</td></tr>
+        <tr><td>05</td><td>Constancia de Egresado</td><td class="precio">S/ 10.00</td></tr>
+        <tr><td>06</td><td>Resolución de Expedito</td><td class="precio">S/ 10.00</td></tr>
+        <tr><td>07</td><td><b>Para Título Auxiliar Técnico</b></td><td class="precio">S/ 200.00</td></tr>
+        <tr><td>08</td><td><b>Para Título Técnico</b></td><td class="precio">S/ 250.00</td></tr>
+      </table>
+
+      <div class="nota">⚠️ <b>Importante:</b> Los requisitos, costos y plazos exactos de cada trámite están establecidos en el TUPA del MINEDU (D.S. N.° 014-2023-MINEDU). No se cobra ningún monto fuera de lo establecido. Consulta el costo vigente en Secretaría antes de realizar el pago en el Banco de la Nación.</div>
+    </div>
+  </div>
+
+  <div class="info2"><div class="info2-icon">i</div><div><b>¿Dónde y cómo realizar tu trámite en Nauta?</b><p><b>1. CETPRO Nauta:</b> Calle Manuel Pacaya N.° 626, Nauta - Para gestiones internas mediante Formato Único de Trámite (FUT).<br><b>2. UGEL Loreto - Nauta:</b> Para visaciones y gestiones externas, a través de su Mesa de Partes.<br><b>3. Plataforma digital:</b> Requisitos y costos detallados en el TUPA del MINEDU (D.S. N.° 014-2023-MINEDU).</p><div style="margin-top:12px"><a href="https://www.gob.pe/minedu" target="_blank">↗ Ver TUPA en Portal MINEDU</a><a href="/contacto">📍 Consultar en Secretaría</a></div></div></div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

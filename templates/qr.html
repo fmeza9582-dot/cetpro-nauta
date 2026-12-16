@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Código QR - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header{background:white;padding:15px 40px;display:flex;align-items:center;gap:15px}
+  .header img{width:60px;height:60px;border-radius:8px;object-fit:cover}
+  .wrap{max-width:600px;margin:30px auto;padding:0 20px}
+  .card{background:white;border-radius:16px;padding:35px 30px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.08);border-top:6px solid #C9A227}
+  .card h1{font-family:'Montserrat';color:#0A2A5E;font-size:26px}
+  .card .sub{color:#6B7280;font-size:14px;margin:8px 0 20px}
+  .qr-marco{background:#F8FAFC;border:2px dashed #C9A227;border-radius:16px;padding:20px;display:inline-block}
+  .qr-marco img{width:250px;display:block}
+  .qr-error{display:none;font-size:13px;color:#DC2626;line-height:1.6;max-width:250px}
+  .pasos{text-align:left;background:#F2F4F7;border-radius:12px;padding:18px;margin:22px 0;font-size:14px;line-height:1.9;color:#374151}
+  .pasos b{color:#0A2A5E}
+  .btn{background:#0A2A5E;color:white;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;display:inline-block;margin:5px}
+  .btn-dorado{background:#C9A227;color:#0A2A5E}
+  .link-muestra{font-size:12px;color:#0A2A5E;background:#EFF6FF;padding:8px 12px;border-radius:8px;margin-top:12px;word-break:break-all;display:inline-block;max-width:100%}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:20px;font-size:13px;line-height:1.7;margin-top:30px}
+  footer b{color:white}
+  @media print{ .no-print, .topbar, .header{display:none} body{background:white} .wrap{margin:0;max-width:100%} .card{box-shadow:none} }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Admisión 2026 - Nauta, Loreto</div><div>informes@cetpronauta.edu.pe</div></div>
+
+<div class="header">
+  <img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta">
+  <div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:22px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div></div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h1>Visita Nuestra Página Web</h1>
+    <p class="sub">Escanea el código QR con la cámara de tu celular y conoce nuestros programas de estudio.</p>
+    
+    <div class="qr-marco">
+      <img id="qr-img" src="" alt="QR CETPRO Nauta">
+      <div class="qr-error" id="qr-error">⚠️ No se pudo cargar el código QR.<br>Escribe el enlace de abajo en tu celular.</div>
+    </div>
+    <br>
+    <span class="link-muestra" id="link-texto">Cargando enlace...</span>
+
+    <div class="pasos">
+      <b>¿Cómo escanear?</b><br>
+      1. Abre la cámara de tu celular<br>
+      2. Apunta al código QR<br>
+      3. Toca el enlace que aparece en pantalla
+    </div>
+
+    <p style="font-size:14px;color:#374151;line-height:1.6;"><b>Calle Manuel Pacaya N.° 626, Nauta</b><br>Tel: +51 931 077 268 | Lunes a Viernes 8:00 a.m. - 1:00 p.m.</p>
+
+    <div class="no-print" style="margin-top:20px;">
+      <a class="btn" href="javascript:window.print()">🖨️ Imprimir QR</a>
+      <a class="btn btn-dorado" href="/">Volver a Inicio</a>
+    </div>
+  </div>
+</div>
+
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú | © 2026 CETPRO Nauta - MINEDU</footer>
+
+<script>
+  // === CAMBIA ESTO POR TU DOMINIO REAL CUANDO LO PUBLIQUES ===
+  // Si tu pagina esta en Render, pon: https://cetpro-nauta.onrender.com/
+  // Si esta en otro lado, pon ese link. NO dejes 127.0.0.1
+  var URL_CETPRO = "https://cetpronauta.edu.pe/";
+
+  // Si estas en tu compu probando (localhost), usa tu dominio igual,
+  // para que el QR si sirva en el celular
+  if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
+    // sigue usando URL_CETPRO de arriba, no localhost
+  } else {
+    URL_CETPRO = window.location.origin + "/";
+  }
+
+  var qrImg = document.getElementById('qr-img');
+  var qrError = document.getElementById('qr-error');
+  var linkTexto = document.getElementById('link-texto');
+
+  linkTexto.textContent = URL_CETPRO;
+
+  // Intento 1: api.qrserver
+  var qrUrl1 = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" + encodeURIComponent(URL_CETPRO);
+  // Intento 2: si falla el primero, usa quickchart
+  var qrUrl2 = "https://quickchart.io/qr?size=300&margin=10&text=" + encodeURIComponent(URL_CETPRO);
+
+  qrImg.onerror = function(){
+    if (qrImg.src !== qrUrl2) {
+      qrImg.src = qrUrl2;
+    } else {
+      qrImg.style.display = 'none';
+      qrError.style.display = 'block';
+    }
+  };
+  qrImg.src = qrUrl1;
+</script>
+
+</body>
+</html>

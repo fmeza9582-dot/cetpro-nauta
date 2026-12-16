@@ -1,0 +1,1184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oficina Loca | Juego</title>
+
+<style>
+:root {
+    --bg: #101426;
+    --panel: #1a2340;
+    --primary: #ffc45c;
+    --secondary: #ff8a65;
+    --danger: #ff5578;
+    --success: #54e2a0;
+    --text: #f5f5ff;
+    --muted: #a6b0ca;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 10%, #46351f 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #38244a 0, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-x: hidden;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 900;
+    transition: transform .15s, filter .15s;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.app {
+    width: 100%;
+    max-width: 510px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 10px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, #ffc45c, #ff826a);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    box-shadow: 0 8px 30px #ffc45c35;
+}
+
+.header h1 {
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 950;
+    letter-spacing: -1px;
+}
+
+.header h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    background: #1a2340e8;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.stat small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .6px;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font-size: 19px;
+    font-weight: 950;
+}
+
+#score { color: var(--primary); }
+#level { color: #c1a3ff; }
+#record { color: #ffd66e; }
+#lives {
+    color: #ff7794;
+    letter-spacing: 1px;
+    font-size: 15px;
+}
+
+.game-panel {
+    background: linear-gradient(160deg, #252b48, #171d35);
+    border: 1px solid #ffffff18;
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 20px 55px #0007;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+#levelName { color: var(--primary); }
+
+.progress-track {
+    height: 7px;
+    background: #303754;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #ffc45c, #ff826a);
+    transition: width .25s;
+}
+
+.arena {
+    position: relative;
+    height: min(59vh, 510px);
+    min-height: 350px;
+    background:
+        linear-gradient(#ffffff09 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff09 1px, transparent 1px),
+        radial-gradient(ellipse at center, #36334c, #171d35 85%);
+    background-size: 32px 32px, 32px 32px, auto;
+    border: 1px solid #665b76;
+    border-radius: 17px;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.arena::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, #ffc45c08, transparent 70%, #ff557812);
+}
+
+.arena-top {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    pointer-events: none;
+    font-size: 10px;
+    font-weight: 900;
+    color: #c7b9a0;
+    letter-spacing: 1px;
+}
+
+.desk {
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 39px;
+    filter: drop-shadow(0 0 15px #ffc45c60);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.danger-line {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, #ff5578, transparent);
+    box-shadow: 0 0 18px #ff5578;
+    opacity: .8;
+}
+
+.paper {
+    position: absolute;
+    width: 73px;
+    height: 84px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #fff4d9, #e9d7b5);
+    border: 2px solid #cba96f;
+    box-shadow: 0 7px 15px #0005;
+    color: #443b35;
+    cursor: pointer;
+    user-select: none;
+    z-index: 4;
+    animation: paperAppear .2s ease-out;
+    touch-action: manipulation;
+}
+
+.paper .emoji {
+    font-size: 29px;
+    line-height: 1;
+}
+
+.paper .name {
+    font-size: 8px;
+    font-weight: 950;
+    margin-top: 5px;
+    letter-spacing: .2px;
+    text-align: center;
+}
+
+.paper .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 65%;
+    margin-top: 5px;
+}
+
+.paper .lines i {
+    display: block;
+    height: 2px;
+    border-radius: 3px;
+    background: #9f927c;
+}
+
+.paper.warning {
+    border-color: #ff5578;
+    box-shadow: 0 0 20px #ff557866;
+    animation: shake .3s infinite;
+    background: #ffe0dc;
+}
+
+.paper.special {
+    border-color: #ffc45c;
+    background: linear-gradient(145deg, #fff1bd, #f2d38c);
+    box-shadow: 0 0 20px #ffc45c70;
+}
+
+@keyframes paperAppear {
+    from { transform: scale(.3) rotate(-12deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-3px) rotate(-3deg); }
+    75% { transform: translateX(3px) rotate(3deg); }
+}
+
+.floating {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    font-weight: 950;
+    font-size: 23px;
+    color: #5effbd;
+    text-shadow: 0 2px 10px #000;
+    animation: floatUp .8s forwards;
+}
+
+.floating.bad { color: #ff6687; }
+
+@keyframes floatUp {
+    from { opacity: 1; transform: translateY(0) scale(.8); }
+    to { opacity: 0; transform: translateY(-55px) scale(1.3); }
+}
+
+.combo {
+    text-align: center;
+    height: 25px;
+    margin-top: 8px;
+    color: #ffd66e;
+    font-weight: 950;
+    font-size: 14px;
+    text-shadow: 0 0 12px #ffd66e50;
+}
+
+.message {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 17px;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.main-btn {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 13px;
+    color: #27180a;
+    background: linear-gradient(135deg, #ffd36f, #ff916d);
+    font-size: 14px;
+    box-shadow: 0 7px 18px #ffc45c25;
+}
+
+.secondary-btn {
+    padding: 14px 15px;
+    border-radius: 13px;
+    background: #343b58;
+    color: #f1efff;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 13px;
+    color: #8990a8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PANTALLAS */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border-radius: 24px;
+    background: #101426f2;
+    backdrop-filter: blur(9px);
+}
+
+.overlay.hidden { display: none; }
+
+.modal {
+    width: 100%;
+    max-width: 370px;
+    text-align: center;
+    padding: 25px 19px;
+    border-radius: 23px;
+    border: 1px solid #ffffff20;
+    background: linear-gradient(150deg, #35334e, #1c213a);
+    box-shadow: 0 20px 55px #0008;
+}
+
+.modal-icon {
+    font-size: 58px;
+    margin-bottom: 10px;
+}
+
+.modal h2 {
+    font-size: 27px;
+    font-weight: 950;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #c0c1d1;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.modal .main-btn {
+    width: 100%;
+    margin-top: 7px;
+}
+
+.tips {
+    background: #ffffff09;
+    border: 1px solid #ffffff10;
+    border-radius: 13px;
+    padding: 12px;
+    text-align: left;
+    margin: 14px 0;
+    font-size: 12px;
+    color: #e4dfed;
+    line-height: 1.8;
+}
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101426;
+    transition: opacity .5s;
+}
+
+.loading-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    width: min(330px, 85%);
+    text-align: center;
+}
+
+.loading-snake {
+    font-size: 55px;
+    display: inline-block;
+    animation: snakeSpin 1.2s linear infinite, snakeShrink 1.2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 16px #ffc45c);
+}
+
+@keyframes snakeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes snakeShrink {
+    from { scale: 1; }
+    to { scale: .65; }
+}
+
+.loading-content h2 {
+    margin: 15px 0 7px;
+    font-size: 23px;
+}
+
+.loading-content p {
+    color: #b0acc1;
+    font-size: 12px;
+}
+
+.loading-track {
+    width: 100%;
+    height: 9px;
+    background: #34334c;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 23px;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffc45c, #ff826a);
+    border-radius: 20px;
+    transition: width .12s;
+}
+
+.loading-percent {
+    margin-top: 9px;
+    color: #ffd36f;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.level-toast {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    top: 43%;
+    transform: translate(-50%, -50%) scale(.7);
+    padding: 15px 23px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffd36f, #ff826a);
+    color: #27180a;
+    font-size: 20px;
+    font-weight: 950;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.level-toast.show {
+    animation: toastShow 1.5s ease forwards;
+}
+
+@keyframes toastShow {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+}
+
+@media (max-width: 390px) {
+    body { padding: 10px; }
+    .arena { min-height: 330px; }
+    .stat { padding: 8px 3px; }
+    .stat strong { font-size: 16px; }
+    .paper { width: 66px; height: 78px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-snake">🐍</div>
+        <h2>Preparando la oficina...</h2>
+        <p>Organizando documentos y sellos</p>
+        <div class="loading-track">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+        <div class="loading-percent" id="loadingPercent">0%</div>
+    </div>
+</div>
+
+<div class="app">
+
+    <header class="header">
+        <div class="logo">📋</div>
+        <h1>OFICINA <span>LOCA</span></h1>
+        <p class="subtitle">¡Sella todos los documentos antes de que se acumulen!</p>
+    </header>
+
+    <div class="stats">
+        <div class="stat">
+            <small>Puntos</small>
+            <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+            <small>Nivel</small>
+            <strong id="level">1</strong>
+        </div>
+        <div class="stat">
+            <small>Vidas</small>
+            <strong id="lives">❤️❤️❤️</strong>
+        </div>
+        <div class="stat">
+            <small>Récord</small>
+            <strong id="record">0</strong>
+        </div>
+    </div>
+
+    <main class="game-panel">
+
+        <div class="level-info">
+            <span id="levelName">🟢 NORMAL</span>
+            <span id="nextLevel">Próximo nivel: 10 pts</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="levelProgress"></div>
+        </div>
+
+        <div class="arena" id="arena">
+
+            <div class="arena-top">
+                <span>📑 DOCUMENTOS PENDIENTES</span>
+                <span id="paperCount">PAPELES: 0</span>
+            </div>
+
+            <div class="desk">🗄️</div>
+            <div class="danger-line"></div>
+
+            <div class="level-toast" id="levelToast">
+                ¡NIVEL NUEVO!
+            </div>
+
+            <div class="overlay" id="startOverlay">
+                <div class="modal">
+                    <div class="modal-icon">📋</div>
+                    <h2>¡Oficina Loca!</h2>
+                    <p>Los documentos están cayendo por todas partes. ¡Tócalos para sellarlos antes de que lleguen al fondo!</p>
+
+                    <div class="tips">
+                        📄 Toca cada documento para sellarlo.<br>
+                        🔴 No dejes que lleguen al fondo.<br>
+                        ⭐ Cada documento suma puntos.<br>
+                        🔥 Haz combos para conseguir bonificaciones.<br>
+                        ❤️ Tienes 3 vidas.<br>
+                        ⚡ Cada 10 puntos subes de nivel.
+                    </div>
+
+                    <button class="main-btn" id="startBtn">¡COMENZAR!</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="gameOverOverlay">
+                <div class="modal">
+                    <div class="modal-icon">📚</div>
+                    <h2>¡OFICINA COLAPSADA!</h2>
+                    <p>Los documentos se acumularon y ya no pudiste mantener el orden.</p>
+
+                    <div class="tips">
+                        🏆 Puntuación: <strong id="finalScore">0</strong><br>
+                        🚀 Nivel alcanzado: <strong id="finalLevel">1</strong><br>
+                        ⭐ Mejor récord: <strong id="finalRecord">0</strong>
+                    </div>
+
+                    <button class="main-btn" id="restartBtn">🔄 JUGAR DE NUEVO</button>
+                    <button class="secondary-btn" style="width:100%;margin-top:9px" id="courseBtn">← VOLVER AL CURSO</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="combo" id="combo"></div>
+        <div class="message" id="message">Prepárate para organizar la oficina.</div>
+
+        <div class="actions">
+            <button class="main-btn" id="pauseBtn">⏸ PAUSAR</button>
+            <button class="secondary-btn" id="exitBtn">← SALIR</button>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Mantén la oficina en orden y demuestra tus reflejos.<br>
+        ¡No dejes que los documentos se acumulen!
+    </footer>
+
+</div>
+
+<script>
+/* ================================
+   CONFIGURACIÓN DEL JUEGO
+================================ */
+
+const arena = document.getElementById("arena");
+
+const scoreEl = document.getElementById("score");
+const levelEl = document.getElementById("level");
+const livesEl = document.getElementById("lives");
+const recordEl = document.getElementById("record");
+const levelNameEl = document.getElementById("levelName");
+const nextLevelEl = document.getElementById("nextLevel");
+const levelProgressEl = document.getElementById("levelProgress");
+const paperCountEl = document.getElementById("paperCount");
+const comboEl = document.getElementById("combo");
+const messageEl = document.getElementById("message");
+
+const startOverlay = document.getElementById("startOverlay");
+const gameOverOverlay = document.getElementById("gameOverOverlay");
+const levelToast = document.getElementById("levelToast");
+
+let score = 0;
+let level = 1;
+let lives = 3;
+let record = Number(localStorage.getItem("oficinaLocaRecord")) || 0;
+
+let combo = 0;
+let activePapers = [];
+let gameRunning = false;
+let paused = false;
+let gameEnded = false;
+
+let animationFrame = null;
+let lastTime = 0;
+let spawnElapsed = 0;
+let paperId = 0;
+
+const paperTypes = [
+    { emoji: "📄", name: "INFORME", points: 1 },
+    { emoji: "📝", name: "SOLICITUD", points: 1 },
+    { emoji: "📑", name: "ARCHIVO", points: 1 },
+    { emoji: "📃", name: "REPORTE", points: 1 },
+    { emoji: "📜", name: "CONTRATO", points: 2 },
+    { emoji: "📁", name: "EXPEDIENTE", points: 2 }
+];
+
+recordEl.textContent = record;
+
+/* ================================
+   CARGA INICIAL
+================================ */
+
+let load = 0;
+
+const loadingInterval = setInterval(() => {
+    load += Math.floor(Math.random() * 7) + 3;
+
+    if (load >= 100) {
+        load = 100;
+        clearInterval(loadingInterval);
+
+        setTimeout(() => {
+            document.getElementById("loadingScreen").classList.add("hide");
+        }, 350);
+    }
+
+    document.getElementById("loadingProgress").style.width = load + "%";
+    document.getElementById("loadingPercent").textContent = load + "%";
+}, 90);
+
+/* ================================
+   DIFICULTAD
+================================ */
+
+function getLevelName() {
+    if (level <= 2) return "🟢 NORMAL";
+    if (level <= 4) return "🟡 RÁPIDO";
+    if (level <= 6) return "🟠 MUY RÁPIDO";
+    return "🔴 ¡LOQUÍSIMO!";
+}
+
+function getSpawnDelay() {
+    return Math.max(350, 1250 - (level - 1) * 105);
+}
+
+function getPaperSpeed() {
+    return 45 + (level - 1) * 10;
+}
+
+function getPaperDuration() {
+    return Math.max(2500, 6200 - (level - 1) * 330);
+}
+
+function updateLevelDisplay() {
+    levelEl.textContent = level;
+    levelNameEl.textContent = getLevelName();
+
+    const pointsInLevel = score % 10;
+    const progress = pointsInLevel * 10;
+
+    levelProgressEl.style.width = progress + "%";
+
+    const remaining = 10 - pointsInLevel;
+    nextLevelEl.textContent = "Próximo nivel: " + remaining + " pts";
+}
+
+/* ================================
+   INTERFAZ
+================================ */
+
+function updateStats() {
+    scoreEl.textContent = score;
+
+    livesEl.textContent =
+        "❤️".repeat(Math.max(0, lives)) +
+        "🖤".repeat(Math.max(0, 3 - lives));
+
+    recordEl.textContent = record;
+    paperCountEl.textContent = "PAPELES: " + activePapers.length;
+
+    updateLevelDisplay();
+}
+
+function setMessage(text) {
+    messageEl.textContent = text;
+}
+
+function showFloating(x, y, text, bad = false) {
+    const item = document.createElement("div");
+
+    item.className = "floating" + (bad ? " bad" : "");
+    item.textContent = text;
+    item.style.left = x + "px";
+    item.style.top = y + "px";
+
+    arena.appendChild(item);
+
+    setTimeout(() => item.remove(), 850);
+}
+
+/* ================================
+   CREAR DOCUMENTOS
+================================ */
+
+function spawnPaper() {
+    if (!gameRunning || paused || gameEnded) return;
+
+    const type = paperTypes[Math.floor(Math.random() * paperTypes.length)];
+
+    const paper = document.createElement("div");
+    const id = ++paperId;
+
+    const isSpecial = level >= 4 && Math.random() < 0.14;
+
+    paper.className = "paper" + (isSpecial ? " special" : "");
+
+    const emoji = isSpecial ? "📜" : type.emoji;
+    const name = isSpecial ? "URGENTE" : type.name;
+    const points = isSpecial ? 4 : type.points;
+
+    paper.innerHTML = `
+        <span class="emoji">${emoji}</span>
+        <span class="name">${name}</span>
+        <span class="lines">
+            <i></i><i></i><i></i>
+        </span>
+    `;
+
+    const arenaWidth = arena.clientWidth;
+    const paperWidth = 73;
+
+    const maxX = Math.max(5, arenaWidth - paperWidth - 8);
+    const x = 5 + Math.random() * (maxX - 5);
+    const startY = 35;
+
+    paper.style.left = x + "px";
+    paper.style.top = startY + "px";
+
+    const duration = getPaperDuration() * (isSpecial ? 1.1 : 1);
+
+    const paperData = {
+        id,
+        element: paper,
+        x,
+        y: startY,
+        speed: getPaperSpeed() * (isSpecial ? .85 : 1),
+        points,
+        duration,
+        age: 0,
+        warning: false,
+        dead: false,
+        isSpecial
+    };
+
+    activePapers.push(paperData);
+    arena.appendChild(paper);
+
+    paper.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        stampPaper(paperData);
+    });
+
+    updateStats();
+}
+
+/* ================================
+   SELLAR DOCUMENTOS
+================================ */
+
+function stampPaper(paper) {
+    if (!gameRunning || paused || gameEnded || paper.dead) return;
+
+    paper.dead = true;
+
+    const rect = paper.element.getBoundingClientRect();
+    const arenaRect = arena.getBoundingClientRect();
+
+    const x = rect.left - arenaRect.left + rect.width / 2;
+    const y = rect.top - arenaRect.top;
+
+    paper.element.remove();
+
+    activePapers = activePapers.filter(p => p.id !== paper.id);
+
+    combo++;
+
+    let bonus = paper.points;
+
+    if (combo >= 3) bonus += 1;
+    if (combo >= 6) bonus += 2;
+    if (combo >= 10) bonus += 3;
+
+    score += bonus;
+
+    showFloating(x, y, "+" + bonus);
+
+    if (combo >= 3) {
+        comboEl.textContent = "🔥 COMBO x" + combo + "!";
+    } else {
+        comboEl.textContent = "";
+    }
+
+    if (paper.isSpecial) {
+        setMessage("¡Documento urgente sellado!");
+    } else {
+        const messages = [
+            "¡Documento sellado!",
+            "¡Buen trabajo!",
+            "¡La oficina está en orden!",
+            "¡Excelente rapidez!",
+            "¡Sigue organizando!"
+        ];
+
+        setMessage(messages[Math.floor(Math.random() * messages.length)]);
+    }
+
+    checkRecord();
+    checkLevel();
+    updateStats();
+}
+
+/* ================================
+   SUBIR DE NIVEL
+================================ */
+
+function checkLevel() {
+    const newLevel = Math.floor(score / 10) + 1;
+
+    if (newLevel > level) {
+        level = newLevel;
+
+        levelToast.textContent = "⚡ ¡NIVEL " + level + "!";
+        levelToast.classList.remove("show");
+
+        void levelToast.offsetWidth;
+        levelToast.classList.add("show");
+
+        setMessage("¡Llegaron más documentos! ¡Date prisa!");
+        spawnElapsed = 0;
+    }
+}
+
+/* ================================
+   RÉCORD
+================================ */
+
+function checkRecord() {
+    if (score > record) {
+        record = score;
+        localStorage.setItem("oficinaLocaRecord", record);
+        recordEl.textContent = record;
+    }
+}
+
+/* ================================
+   DOCUMENTOS PERDIDOS
+================================ */
+
+function missPaper(paper) {
+    if (paper.dead) return;
+
+    paper.dead = true;
+    paper.element.remove();
+
+    activePapers = activePapers.filter(p => p.id !== paper.id);
+
+    lives--;
+    combo = 0;
+
+    comboEl.textContent = "";
+
+    livesEl.textContent =
+        "❤️".repeat(Math.max(0, lives)) +
+        "🖤".repeat(Math.max(0, 3 - lives));
+
+    showFloating(paper.x, arena.clientHeight - 80, "¡PENDIENTE!", true);
+
+    setMessage("¡Un documento llegó al final sin sellar!");
+
+    arena.style.filter = "brightness(1.4)";
+    setTimeout(() => arena.style.filter = "", 140);
+
+    updateStats();
+
+    if (lives <= 0) {
+        endGame();
+    }
+}
+
+/* ================================
+   MOVIMIENTO DE DOCUMENTOS
+================================ */
+
+function gameLoop(timestamp) {
+    if (!gameRunning || paused || gameEnded) return;
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
+
+    const seconds = delta / 1000;
+
+    spawnElapsed += delta;
+
+    if (spawnElapsed >= getSpawnDelay()) {
+        spawnElapsed = 0;
+        spawnPaper();
+
+        if (level >= 4 && Math.random() < .22) {
+            setTimeout(() => {
+                if (gameRunning && !paused && !gameEnded) {
+                    spawnPaper();
+                }
+            }, 180);
+        }
+    }
+
+    const floor = arena.clientHeight - 92;
+
+    [...activePapers].forEach(paper => {
+        if (paper.dead) return;
+
+        paper.age += delta;
+        paper.y += paper.speed * seconds;
+
+        paper.element.style.top = paper.y + "px";
+
+        const remaining = paper.duration - paper.age;
+
+        if (remaining <= 1200 && !paper.warning) {
+            paper.warning = true;
+            paper.element.classList.add("warning");
+        }
+
+        if (paper.y >= floor) {
+            missPaper(paper);
+        }
+    });
+
+    updateStats();
+
+    if (gameRunning && !paused && !gameEnded) {
+        animationFrame = requestAnimationFrame(gameLoop);
+    }
+}
+
+/* ================================
+   INICIAR JUEGO
+================================ */
+
+function startGame() {
+    score = 0;
+    level = 1;
+    lives = 3;
+    combo = 0;
+    paperId = 0;
+    spawnElapsed = 0;
+
+    activePapers.forEach(p => p.element.remove());
+    activePapers = [];
+
+    gameEnded = false;
+    paused = false;
+    gameRunning = true;
+    lastTime = 0;
+
+    startOverlay.classList.add("hidden");
+    gameOverOverlay.classList.add("hidden");
+
+    document.getElementById("pauseBtn").textContent = "⏸ PAUSAR";
+
+    comboEl.textContent = "";
+    setMessage("¡La jornada de trabajo ha comenzado!");
+
+    updateStats();
+
+    cancelAnimationFrame(animationFrame);
+    animationFrame = requestAnimationFrame(gameLoop);
+}
+
+/* ================================
+   PAUSAR Y REANUDAR
+================================ */
+
+function togglePause() {
+    if (!gameRunning || gameEnded) return;
+
+    paused = !paused;
+
+    if (paused) {
+        cancelAnimationFrame(animationFrame);
+        document.getElementById("pauseBtn").textContent = "▶ CONTINUAR";
+        setMessage("Oficina pausada. ¡Tómate un descanso!");
+    } else {
+        lastTime = 0;
+        document.getElementById("pauseBtn").textContent = "⏸ PAUSAR";
+        setMessage("¡Continúa sellando documentos!");
+        animationFrame = requestAnimationFrame(gameLoop);
+    }
+}
+
+/* ================================
+   FIN DEL JUEGO
+================================ */
+
+function endGame() {
+    gameRunning = false;
+    gameEnded = true;
+    paused = false;
+
+    cancelAnimationFrame(animationFrame);
+
+    activePapers.forEach(p => p.element.remove());
+    activePapers = [];
+
+    checkRecord();
+    updateStats();
+
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLevel").textContent = level;
+    document.getElementById("finalRecord").textContent = record;
+
+    document.getElementById("pauseBtn").textContent = "⏸ PAUSAR";
+
+    gameOverOverlay.classList.remove("hidden");
+}
+
+/* ================================
+   SALIR
+================================ */
+
+function exitGame() {
+    if (gameRunning && !gameEnded) {
+        const confirmExit = confirm("¿Seguro que deseas salir de la partida?");
+        if (!confirmExit) return;
+    }
+
+    gameRunning = false;
+    paused = false;
+    gameEnded = true;
+
+    cancelAnimationFrame(animationFrame);
+
+    window.location.href = "/";
+}
+
+/* ================================
+   BOTONES
+================================ */
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("restartBtn").addEventListener("click", startGame);
+document.getElementById("pauseBtn").addEventListener("click", togglePause);
+document.getElementById("exitBtn").addEventListener("click", exitGame);
+
+document.getElementById("courseBtn").addEventListener("click", () => {
+    window.location.href = "/";
+});
+
+/* ================================
+   EVITAR MENÚ CONTEXTUAL
+================================ */
+
+arena.addEventListener("contextmenu", event => {
+    event.preventDefault();
+});
+
+/* ================================
+   ESTADO INICIAL
+================================ */
+
+updateStats();
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

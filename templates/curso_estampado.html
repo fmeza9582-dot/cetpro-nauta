@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estampado de Prendas de Vestir - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:linear-gradient(rgba(10,42,94,.85),rgba(10,42,94,.85)),url('/static/estampado.jpg');background-size:cover;background-position:center;color:white;padding:70px 40px}
+  .hero-inner{max-width:1100px;margin:0 auto}
+  .hero small{color:#93C5FD;font-size:12px;letter-spacing:1px;font-weight:700}
+  .hero h1{color:white;font-size:38px;margin:12px 0;line-height:1.15}
+  .hero p{max-width:560px;font-size:15px;line-height:1.6;color:#D6E2FF}
+  .tabs{max-width:1100px;margin:0 auto;display:flex;gap:30px;padding:18px 20px;font-weight:700;font-size:13px;color:#64748B;flex-wrap:wrap}
+  .tabs a{color:#64748B;text-decoration:none;padding-bottom:6px}
+  .tabs a.activo{color:#0A2A5E;border-bottom:3px solid #0A2A5E}
+  .wrap{max-width:1100px;margin:0 auto;padding:10px 20px 60px;display:flex;gap:30px;align-items:flex-start}
+  .contenido{flex:1;min-width:0}
+  .seccion{margin-bottom:36px}
+  .titulo-seccion{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .icono{width:38px;height:38px;background:#E8EEF7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .titulo-seccion h2{font-size:24px}
+  .contenido p{font-size:15px;line-height:1.7;color:#475569}
+  .aprende{background:white;border:1px solid #E5E7EB;border-radius:20px;padding:22px;margin-top:14px}
+  .aprende ul{list-style:none}
+  .aprende li{font-size:15px;color:#374151;padding:8px 0 8px 22px;position:relative;line-height:1.5;border-bottom:1px solid #F1F5F9}
+  .aprende li:last-child{border-bottom:none}
+  .aprende li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;background:#7C3AED;border-radius:50%}
+  .campo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .campo-item{background:white;border:1px solid #E5E7EB;border-radius:20px;padding:14px 16px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .detalle-modulo{background:white;border-radius:20px;padding:24px;margin-top:16px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .detalle-modulo h3{font-size:20px;margin-bottom:6px}
+  .detalle-modulo .desc{font-size:14px;color:#475569;line-height:1.6;border-left:3px solid #7C3AED;background:#F5F3FF;padding:14px;border-radius:0 12px 12px 0;margin:12px 0}
+  .tabla{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  .tabla th{font-size:11px;letter-spacing:1px;color:#94A3B8;text-align:left;padding:10px 8px;border-bottom:1px solid #E5E7EB}
+  .tabla th:nth-child(2),.tabla th:nth-child(3){text-align:center}
+  .tabla td{padding:14px 8px;border-bottom:1px solid #F1F5F9;color:#334155}
+  .tabla td:nth-child(2),.tabla td:nth-child(3){text-align:center}
+  .tabla tr.total td{border-top:2px solid #0A2A5E;border-bottom:none;font-weight:800;color:#0A2A5E;padding-top:16px}
+  .tabla tr.total td:first-child{text-align:right;font-size:11px;letter-spacing:1px}
+  .pill-mod{background:#EDE9FE;color:#7C3AED;padding:4px 10px;border-radius:20px;font-weight:700;font-size:12px}
+  .pill-horas{background:#FFF7ED;color:#EA580C;padding:4px 10px;border-radius:20px;font-weight:700;font-size:12px}
+  .ficha{background:#0A2A5E;color:white;border-radius:24px;padding:28px;width:320px;flex-shrink:0;position:sticky;top:20px}
+  .ficha h3{color:white;font-size:22px;margin-bottom:8px}
+  .ficha-line{border-top:1px solid rgba(255,255,255,.2);padding:14px 0}
+  .ficha-line small{color:#93C5FD;font-size:11px;letter-spacing:1px;font-weight:700}
+  .ficha-line p{color:white;font-size:15px;font-weight:700;margin-top:4px;line-height:1.4}
+  .btn-ficha{display:block;background:#1E4A8A;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:18px}
+  .btn-ficha2{display:block;background:#22C55E;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}
+  .btn-juego{display:block;background:#7C3AED;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}
+  .btn-volver{display:block;background:white;color:#0A2A5E;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:10px;border:1px solid #0A2A5E}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:900px){.wrap{flex-direction:column} .ficha{width:100%;position:static} .campo-grid{grid-template-columns:1fr} .hero h1{font-size:28px} .menu{display:none} .topbar,.header-main,.hero{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a class="btn-matricula" href="/matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos" class="activo">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="hero"><div class="hero-inner"><small>🏠 / PROGRAMAS DE ESTUDIO / TEXTIL</small><h1>Estampado de Prendas de Vestir</h1><p>Nivel Auxiliar Técnico | Duración: 1 año | Certificado a nombre de la Nación</p></div></div>
+
+<div class="tabs"><a href="#perfil" class="activo">PERFIL PROFESIONAL</a><a href="#campo">CAMPO LABORAL</a><a href="#modulos">MÓDULO PROFESIONAL</a></div>
+
+<div class="wrap">
+  <div class="contenido">
+    <div class="seccion" id="perfil">
+      <div class="titulo-seccion"><div class="icono">👤</div><h2>Perfil Profesional</h2></div>
+      <p>El egresado de Estampado de Prendas de Vestir del CETPRO Nauta es competente para elaborar matrices, preparar y matizar tintas, aplicar técnicas de estampado textil y controlar la calidad del producto, con creatividad, técnica y enfoque emprendedor.</p>
+      <div class="aprende">
+        <h3 style="font-size:16px;margin-bottom:6px">¿Qué aprendes?</h3>
+        <ul>
+          <li>Serigrafía y sublimado</li>
+          <li>Diseño de polos, uniformes y ropa</li>
+          <li>Estampado con técnica y creatividad</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="seccion" id="campo">
+      <div class="titulo-seccion"><div class="icono">💼</div><h2>Campo Laboral</h2></div>
+      <div class="campo-grid">
+        <div class="campo-item">✔️ <b>Taller gráfico</b> propio</div>
+        <div class="campo-item">✔️ <b>Estampado</b> de polos y uniformes</div>
+        <div class="campo-item">✔️ <b>Tiendas</b> de ropa</div>
+        <div class="campo-item">✔️ <b>Colegios</b> y promociones</div>
+        <div class="campo-item">✔️ <b>Empresas</b> y eventos</div>
+        <div class="campo-item">✔️ Venta por <b>encargo</b></div>
+      </div>
+    </div>
+
+    <div class="seccion" id="modulos">
+      <div class="titulo-seccion"><div class="icono">📚</div><h2>Módulo Profesional</h2></div>
+      <p style="font-size:14px">Este programa tiene <b>Módulo Único</b>:</p>
+      <div class="detalle-modulo">
+        <h3>Estampado de Prendas de Vestir</h3>
+        <div class="desc">Elaborar matrices para el estampado, preparar y matizar tintas, aplicar técnicas de estampado textil y controlar la calidad.</div>
+        <table class="tabla"><tr><th>UNIDAD DIDÁCTICA</th><th>MÓDULO</th><th>HORAS*</th></tr>
+        <tr><td>Elaboración de matrices para el estampado</td><td><span class="pill-mod">ÚNICO</span></td><td><span class="pill-horas">108</span></td></tr>
+        <tr><td>Preparación y matizado de tintas</td><td><span class="pill-mod">ÚNICO</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Técnicas de estampado textil - serigrafía y sublimado</td><td><span class="pill-mod">ÚNICO</span></td><td><span class="pill-horas">120</span></td></tr>
+        <tr><td>Control de calidad y acabados</td><td><span class="pill-mod">ÚNICO</span></td><td><span class="pill-horas">72</span></td></tr>
+        <tr class="total"><td>TOTALES DEL MÓDULO</td><td></td><td>396 h*</td></tr></table>
+      </div>
+      <p style="font-size:13px;color:#64748B;margin-top:12px;text-align:right">Total del programa: <b style="color:#0A2A5E">396 horas*</b> <span style="font-size:11px">*Confirmar con CETPRO Nauta</span></p>
+
+      <div style="margin-top:22px">
+        <h3 style="font-size:18px;margin-bottom:6px">Perfil del Egresado</h3>
+        <p>Al culminar podrás estampar polos, uniformes y ropa, trabajar en talleres gráficos o emprender tu propio negocio de estampado en Nauta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ficha">
+    <h3>Ficha Técnica</h3>
+    <div class="ficha-line"><small>🎓 TÍTULO OBTENIDO</small><p>Auxiliar Técnico en Estampado de Prendas de Vestir</p></div>
+    <div class="ficha-line"><small>🕐 DURACIÓN</small><p>1 año - Módulo Único</p></div>
+    <div class="ficha-line"><small>☀️ TURNO</small><p>Tarde - Noche: 2:30 - 7:30 p.m.</p></div>
+    <div class="ficha-line"><small>📍 MODALIDAD</small><p>Presencial - Nauta</p></div>
+    <div class="ficha-line"><small>📚 TOTAL HORAS</small><p>396 Horas*</p></div>
+    <div class="ficha-line"><small>👥 VACANTES 2026</small><p>30 vacantes</p></div>
+    <a href="/inscripcion" class="btn-ficha">Inscribirme en este Programa</a>
+    <a href="https://wa.me/51931077268?text=Hola,%20quiero%20información%20de%20Estampado" class="btn-ficha2">💬 Consultar por WhatsApp</a>
+    <a href="/juego/estampado" class="btn-juego">🎨 Jugar - Juego de Estampado</a>
+    <a href="/cursos" class="btn-volver">Volver a Programas</a>
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

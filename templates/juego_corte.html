@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111b35">
+<title>Fábrica Loca | Juego</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root {
+    --yellow: #ffd166;
+    --purple: #8b5cf6;
+    --pink: #ff5da2;
+    --dark: #111b35;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+/* PANTALLA DE CARGA */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #51427f, #111b35 70%);
+    transition: opacity .5s, visibility .5s;
+}
+
+#loading.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-icon {
+    font-size: 75px;
+    animation: snakeSpin 1.2s linear infinite, snakeShrink 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #ffd166);
+}
+
+@keyframes snakeSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes snakeShrink {
+    from { scale: 1; }
+    to { scale: .65; }
+}
+
+.loading-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 25px;
+}
+
+.loading-subtitle {
+    color: #c7d1e9;
+    margin: 8px 0 25px;
+}
+
+.loading-bar {
+    width: min(280px, 75%);
+    height: 12px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffd166, #ff8b66);
+    border-radius: 20px;
+    transition: width .12s linear;
+}
+
+.loading-percent {
+    margin-top: 12px;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+#game {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 10% 10%, #344e80 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #633c72 0%, transparent 35%),
+        #111b35;
+}
+
+.header {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ffd166, #ff8b66);
+    border-radius: 16px;
+    font-size: 25px;
+    box-shadow: 0 5px 20px #ffd16655;
+}
+
+.logo h1 {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: #c7d1e9;
+}
+
+.sound-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background: #ffffff18;
+    color: white;
+    font-size: 20px;
+}
+
+.stats {
+    width: 100%;
+    max-width: 620px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.stat {
+    padding: 12px 5px;
+    text-align: center;
+    background: #ffffff12;
+    border: 1px solid #ffffff16;
+    border-radius: 17px;
+}
+
+.stat span {
+    display: block;
+    font-size: 11px;
+    color: #c7d1e9;
+    font-weight: 800;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+#hearts {
+    color: #ff5d91;
+    font-size: 17px;
+    letter-spacing: -2px;
+}
+
+/* NIVEL */
+
+.level-panel {
+    width: 100%;
+    max-width: 620px;
+    margin: 14px 0;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.level-name {
+    color: var(--yellow);
+}
+
+.level-bar {
+    height: 9px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.level-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffd166, #ff8b66);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+/* ZONA DEL JUEGO */
+
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    flex: 1;
+    min-height: 390px;
+    max-height: 590px;
+    overflow: hidden;
+    border: 1px solid #ffffff25;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 50% 10%, #405276, transparent 65%),
+        linear-gradient(160deg, #263754, #17233d);
+    box-shadow: 0 20px 60px #00000045;
+    touch-action: manipulation;
+}
+
+.instruction {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #e2eaff;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.machine {
+    position: absolute;
+    left: 50%;
+    top: 54px;
+    transform: translateX(-50%);
+    width: 155px;
+    height: 22px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #64748b, #d1d5db, #64748b);
+    box-shadow: 0 5px 15px #0005;
+    z-index: 2;
+}
+
+.machine::before,
+.machine::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 18px;
+    height: 38px;
+    background: #94a3b8;
+    border-radius: 7px;
+}
+
+.machine::before { left: 5px; }
+.machine::after { right: 5px; }
+
+.factory-label {
+    position: absolute;
+    top: 90px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #c7d1e9;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+.target-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 72%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd166, #fff2a8, #ffd166, transparent);
+    box-shadow: 0 0 12px #ffd166, 0 0 25px #ffd16655;
+    z-index: 2;
+}
+
+.target-line::before {
+    content: "✂  LÍNEA DE CORTE  ✂";
+    position: absolute;
+    top: -23px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: #ffe8a6;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.target-light {
+    position: absolute;
+    left: 50%;
+    top: calc(72% - 7px);
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff4bd;
+    box-shadow: 0 0 20px #ffd166;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.fabric {
+    position: absolute;
+    width: 108px;
+    height: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    border: 3px solid #ffffff65;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 900;
+    box-shadow: 0 9px 20px #0005;
+    cursor: pointer;
+    z-index: 4;
+    touch-action: manipulation;
+    transition: filter .15s;
+}
+
+.fabric:active {
+    filter: brightness(1.3);
+}
+
+.fabric::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed #ffffff65;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.fabric.red {
+    background: repeating-linear-gradient(45deg, #f56a82, #f56a82 10px, #dc466c 10px, #dc466c 20px);
+}
+
+.fabric.blue {
+    background: repeating-linear-gradient(45deg, #4c9de8, #4c9de8 10px, #3476c5 10px, #3476c5 20px);
+}
+
+.fabric.purple {
+    background: repeating-linear-gradient(45deg, #a77bea, #a77bea 10px, #8050c8 10px, #8050c8 20px);
+}
+
+.fabric.green {
+    background: repeating-linear-gradient(45deg, #56d6a2, #56d6a2 10px, #29a77b 10px, #29a77b 20px);
+}
+
+.fabric.yellow {
+    background: repeating-linear-gradient(45deg, #ffd166, #ffd166 10px, #e9a93f 10px, #e9a93f 20px);
+}
+
+.fabric.perfect {
+    border-color: #b9ffd7;
+    box-shadow: 0 0 25px #5bffb4;
+}
+
+.target-flash {
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    width: 140px;
+    height: 80px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #ffd16635;
+    pointer-events: none;
+    animation: flash .35s forwards;
+    z-index: 6;
+}
+
+@keyframes flash {
+    from { opacity: 1; scale: .4; }
+    to { opacity: 0; scale: 1.8; }
+}
+
+.floating {
+    position: absolute;
+    z-index: 10;
+    font-size: 27px;
+    font-weight: 900;
+    color: #8affc2;
+    text-shadow: 0 2px 10px #000;
+    pointer-events: none;
+    animation: floatUp .8s forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-65px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.level-notice {
+    position: absolute;
+    z-index: 20;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.5);
+    opacity: 0;
+    padding: 17px 28px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffd166, #ff8b66);
+    color: #302044;
+    box-shadow: 0 10px 35px #0008;
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.level-notice.show {
+    animation: notice .9s ease forwards;
+}
+
+@keyframes notice {
+    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+}
+
+.combo-message {
+    position: absolute;
+    z-index: 12;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    color: #ffe37d;
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 3px 15px #000;
+    animation: comboPop .7s forwards;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes comboPop {
+    0% { opacity: 0; transform: translate(-50%, 20px) scale(.5); }
+    30% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -30px) scale(1); }
+}
+
+.bottom-info {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4px 0;
+    color: #c7d1e9;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bottom-info strong {
+    color: var(--yellow);
+}
+
+/* GAME OVER */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #0c1225d9;
+    backdrop-filter: blur(12px);
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 370px;
+    padding: 30px 24px;
+    border-radius: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #35496d, #1b2945);
+    border: 1px solid #ffffff25;
+    box-shadow: 0 25px 70px #0008;
+    animation: modalIn .35s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.modal h2 {
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #d0dced;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.final-score {
+    margin: 20px 0;
+    padding: 17px;
+    border-radius: 20px;
+    background: #ffffff12;
+}
+
+.final-score strong {
+    display: block;
+    font-size: 38px;
+    color: var(--yellow);
+}
+
+.final-score span {
+    font-size: 12px;
+    color: #c7d1e9;
+    font-weight: 800;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    margin-top: 10px;
+    color: #302044;
+    font-size: 16px;
+    font-weight: 900;
+    background: linear-gradient(100deg, #ffd166, #ff9b66);
+    box-shadow: 0 7px 20px #ffd16635;
+    transition: transform .2s;
+}
+
+.main-btn:active {
+    transform: scale(.96);
+}
+
+.secondary-btn {
+    background: #ffffff15;
+    color: white;
+    box-shadow: none;
+}
+
+@media(max-width: 420px) {
+    #game { padding: 13px; }
+    .logo h1 { font-size: 18px; }
+    .stat strong { font-size: 18px; }
+    .game-area { min-height: 380px; }
+    .fabric { width: 96px; height: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CARGA -->
+
+<div id="loading">
+    <div class="loader-icon">🐍</div>
+    <div class="loading-title">FÁBRICA LOCA</div>
+    <div class="loading-subtitle">Preparando las telas...</div>
+
+    <div class="loading-bar">
+        <div class="loading-progress" id="loadingProgress"></div>
+    </div>
+
+    <div class="loading-percent" id="loadingPercent">0%</div>
+</div>
+
+<!-- JUEGO -->
+
+<main id="game">
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">✂️</div>
+            <div>
+                <h1>FÁBRICA LOCA</h1>
+                <small>¡Corta las telas en el momento justo!</small>
+            </div>
+        </div>
+
+        <button class="sound-btn" id="soundBtn">🔊</button>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <span>⭐ PUNTOS</span>
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>❤️ VIDAS</span>
+            <strong id="hearts">❤️❤️❤️</strong>
+        </div>
+
+        <div class="stat">
+            <span>🏆 RÉCORD</span>
+            <strong id="record">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>⚡ NIVEL</span>
+            <strong id="level">1</strong>
+        </div>
+    </section>
+
+    <section class="level-panel">
+        <div class="level-info">
+            <span id="levelName" class="level-name">NORMAL</span>
+            <span id="levelTarget">0 / 10 puntos</span>
+        </div>
+
+        <div class="level-bar">
+            <div class="level-progress" id="levelProgress"></div>
+        </div>
+    </section>
+
+    <section class="game-area" id="gameArea">
+
+        <div class="instruction">
+            👆 ¡TOCA LA TELA SOBRE LA LÍNEA AMARILLA!
+        </div>
+
+        <div class="machine"></div>
+
+        <div class="factory-label">
+            MÁQUINA DE PRODUCCIÓN
+        </div>
+
+        <div class="target-line"></div>
+        <div class="target-light"></div>
+
+        <div class="level-notice" id="levelNotice">
+            ¡NIVEL NUEVO!
+        </div>
+
+    </section>
+
+    <div class="bottom-info">
+        <span>⚡ COMBO: <strong id="comboCount">x1</strong></span>
+        <span>🎯 ¡La precisión es importante!</span>
+    </div>
+
+</main>
+
+<!-- PANTALLA FINAL -->
+
+<div class="overlay" id="gameOver">
+
+    <div class="modal">
+
+        <div class="modal-icon">😵‍💫</div>
+
+        <h2>¡FÁBRICA DETENIDA!</h2>
+
+        <p>
+            ¡Las telas se acumularon demasiado!
+            Necesitas mejorar tu precisión.
+        </p>
+
+        <div class="final-score">
+            <strong id="finalScore">0</strong>
+            <span>PUNTOS CONSEGUIDOS</span>
+        </div>
+
+        <p id="recordMessage">¡Inténtalo otra vez!</p>
+
+        <button class="main-btn" id="restartBtn">
+            🔄 JUGAR DE NUEVO
+        </button>
+
+        <button class="main-btn secondary-btn" id="courseBtn">
+            ← VOLVER AL CURSO
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    // CONFIGURACIÓN
+
+    const RECORD_KEY = "fabricaLocaRecord";
+
+    const fabrics = [
+        { color: "red", emoji: "🌺", name: "Tela roja" },
+        { color: "blue", emoji: "🌊", name: "Tela azul" },
+        { color: "purple", emoji: "💜", name: "Tela morada" },
+        { color: "green", emoji: "🍃", name: "Tela verde" },
+        { color: "yellow", emoji: "⭐", name: "Tela amarilla" }
+    ];
+
+    const levelNames = [
+        "NORMAL",
+        "RÁPIDO",
+        "MUY RÁPIDO",
+        "¡LOQUÍSIMO!"
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    const gameArea = $("gameArea");
+
+    let score = 0;
+    let lives = 3;
+    let level = 1;
+    let combo = 1;
+    let record = Number(localStorage.getItem(RECORD_KEY)) || 0;
+
+    let activeFabrics = [];
+    let gameRunning = false;
+
+    let spawnInterval = null;
+    let animationFrame = null;
+    let lastTouch = 0;
+    let lastSpawn = 0;
+
+    let spawnDelay = 1400;
+    let fabricSpeed = 115;
+    let soundEnabled = true;
+    let audioContext = null;
+
+    let lastFrameTime = 0;
+
+    $("record").textContent = record;
+
+    // SONIDOS
+
+    function playSound(frequency = 500, duration = 0.08) {
+        if (!soundEnabled) return;
+
+        try {
+            audioContext = audioContext || new (
+                window.AudioContext || window.webkitAudioContext
+            )();
+
+            if (audioContext.state === "suspended") {
+                audioContext.resume();
+            }
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.frequency.value = frequency;
+            oscillator.type = "sine";
+
+            gain.gain.setValueAtTime(
+                0.07,
+                audioContext.currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + duration
+            );
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + duration);
+
+        } catch (error) {
+            // El juego sigue funcionando sin sonido.
+        }
+    }
+
+    $("soundBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        $("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
+
+        if (soundEnabled) playSound(650);
+    });
+
+    // PANTALLA DE CARGA
+
+    function loadingScreen() {
+        let progress = 0;
+
+        const interval = setInterval(() => {
+
+            progress += Math.floor(Math.random() * 5) + 2;
+
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+
+                $("loadingProgress").style.width = "100%";
+                $("loadingPercent").textContent = "100%";
+
+                setTimeout(() => {
+                    $("loading").classList.add("hide");
+                    startGame();
+                }, 450);
+
+                return;
+            }
+
+            $("loadingProgress").style.width = progress + "%";
+            $("loadingPercent").textContent = progress + "%";
+
+        }, 65);
+    }
+
+    // DIFICULTAD
+
+    function getLevelName() {
+        return levelNames[Math.min(level - 1, 3)];
+    }
+
+    function updateDifficulty() {
+
+        const previousLevel = level;
+
+        level = Math.floor(score / 10) + 1;
+
+        if (level !== previousLevel) {
+            showLevelNotice();
+            playSound(850, 0.2);
+        }
+
+        spawnDelay = Math.max(
+            400,
+            1400 - (level - 1) * 115
+        );
+
+        fabricSpeed = Math.min(
+            340,
+            115 + (level - 1) * 22
+        );
+
+        $("level").textContent = level;
+        $("levelName").textContent = getLevelName();
+
+        const progress = score % 10;
+
+        $("levelProgress").style.width = (progress * 10) + "%";
+        $("levelTarget").textContent = progress + " / 10 puntos";
+    }
+
+    function showLevelNotice() {
+
+        const notice = $("levelNotice");
+
+        notice.textContent = "¡NIVEL NUEVO! ✨";
+
+        notice.classList.remove("show");
+
+        void notice.offsetWidth;
+
+        notice.classList.add("show");
+
+        setTimeout(() => {
+            notice.classList.remove("show");
+        }, 950);
+    }
+
+    // ESTADÍSTICAS
+
+    function updateStats() {
+
+        $("score").textContent = score;
+
+        $("hearts").textContent =
+            "❤️".repeat(lives) +
+            "🖤".repeat(3 - lives);
+
+        if (score > record) {
+            record = score;
+            localStorage.setItem(RECORD_KEY, record);
+        }
+
+        $("record").textContent = record;
+        $("comboCount").textContent = "x" + combo;
+
+        updateDifficulty();
+    }
+
+    // COMBOS
+
+    function registerCombo() {
+
+        const now = Date.now();
+
+        if (now - lastTouch < 1300) {
+            combo = Math.min(combo + 1, 15);
+        } else {
+            combo = 1;
+        }
+
+        lastTouch = now;
+
+        return combo;
+    }
+
+    // CREAR TELAS
+
+    function spawnFabric() {
+
+        if (!gameRunning) return;
+
+        const data = fabrics[
+            Math.floor(Math.random() * fabrics.length)
+        ];
+
+        const fabric = document.createElement("button");
+
+        fabric.type = "button";
+        fabric.className = "fabric " + data.color;
+
+        fabric.setAttribute(
+            "aria-label",
+            "Cortar " + data.name
+        );
+
+        fabric.textContent = data.emoji;
+
+        const fabricWidth = window.innerWidth <= 420 ? 96 : 108;
+
+        const minX = fabricWidth / 2 + 10;
+        const maxX = gameArea.clientWidth - fabricWidth / 2 - 10;
+
+        const x = minX + Math.random() * Math.max(0, maxX - minX);
+
+        fabric.style.left = x + "px";
+        fabric.style.top = "115px";
+
+        const fabricData = {
+            element: fabric,
+            x,
+            y: 115,
+            speed: fabricSpeed,
+            removed: false,
+            angry: false,
+            face: data.emoji
+        };
+
+        activeFabrics.push(fabricData);
+
+        gameArea.appendChild(fabric);
+
+        fabric.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            cutFabric(fabricData);
+        });
+    }
+
+    // POSICIÓN DE LA LÍNEA
+
+    function getTargetY() {
+        return gameArea.clientHeight * 0.72;
+    }
+
+    // ANIMACIÓN CONTINUA
+
+    function animate(timestamp) {
+
+        if (!gameRunning) return;
+
+        if (!lastFrameTime) lastFrameTime = timestamp;
+
+        const delta = Math.min(
+            (timestamp - lastFrameTime) / 1000,
+            0.05
+        );
+
+        lastFrameTime = timestamp;
+
+        const targetY = getTargetY();
+
+        activeFabrics.forEach(fabric => {
+
+            if (fabric.removed) return;
+
+            fabric.y += fabric.speed * delta;
+
+            fabric.element.style.top = fabric.y + "px";
+
+            const centerY = fabric.y + fabric.element.offsetHeight / 2;
+
+            const distance = Math.abs(centerY - targetY);
+
+            if (distance < 40) {
+                fabric.element.classList.add("perfect");
+            } else {
+                fabric.element.classList.remove("perfect");
+            }
+
+            // La tela llegó al final sin ser cortada.
+
+            if (fabric.y > gameArea.clientHeight + 10) {
+
+                removeFabric(fabric);
+
+                loseLife();
+            }
+        });
+
+        if (gameRunning) {
+            animationFrame = requestAnimationFrame(animate);
+        }
+    }
+
+    // CORTAR TELAS
+
+    function cutFabric(data) {
+
+        if (!gameRunning || data.removed) return;
+
+        const rect = data.element.getBoundingClientRect();
+        const areaRect = gameArea.getBoundingClientRect();
+
+        const centerY = data.y + data.element.offsetHeight / 2;
+        const targetY = getTargetY();
+
+        const distance = Math.abs(centerY - targetY);
+
+        // Ventana de precisión.
+        // La velocidad y el nivel aumentan la dificultad.
+
+        const perfectWindow = Math.max(
+            17,
+            32 - (level - 1) * 2
+        );
+
+        const acceptableWindow = 65;
+
+        if (distance > acceptableWindow) {
+
+            data.angry = true;
+
+            data.element.style.filter = "brightness(1.8) saturate(1.8)";
+            data.element.style.borderColor = "#ff3b52";
+
+            playSound(160, 0.1);
+
+            showFloatingPoints(
+                data.x,
+                data.y,
+                "¡TARDE!"
+            );
+
+            setTimeout(() => {
+                if (!data.removed) {
+                    removeFabric(data);
+                    loseLife();
+                }
+            }, 130);
+
+            return;
+        }
+
+        const currentCombo = registerCombo();
+
+        let points = Math.min(currentCombo, 5);
+
+        let message = "+" + points;
+
+        if (distance <= perfectWindow) {
+            points += 1;
+            message = "¡PERFECTO! +" + points;
+        }
+
+        score += points;
+
+        const x = rect.left - areaRect.left + rect.width / 2;
+        const y = rect.top - areaRect.top;
+
+        removeFabric(data);
+
+        showFloatingPoints(x, y, message);
+
+        showTargetFlash();
+
+        if (currentCombo >= 3) {
+            showComboMessage("🔥 COMBO x" + currentCombo);
+        }
+
+        playSound(
+            distance <= perfectWindow ? 850 : 550,
+            0.1
+        );
+
+        updateStats();
+    }
+
+    // EFECTOS VISUALES
+
+    function showFloatingPoints(x, y, text) {
+
+        const floating = document.createElement("div");
+
+        floating.className = "floating";
+        floating.textContent = text;
+
+        floating.style.left = x + "px";
+        floating.style.top = y + "px";
+
+        gameArea.appendChild(floating);
+
+        setTimeout(() => floating.remove(), 850);
+    }
+
+    function showTargetFlash() {
+
+        const flash = document.createElement("div");
+
+        flash.className = "target-flash";
+
+        gameArea.appendChild(flash);
+
+        setTimeout(() => flash.remove(), 400);
+    }
+
+    function showComboMessage(text) {
+
+        const message = document.createElement("div");
+
+        message.className = "combo-message";
+        message.textContent = text;
+
+        gameArea.appendChild(message);
+
+        setTimeout(() => message.remove(), 750);
+    }
+
+    // ELIMINAR TELA
+
+    function removeFabric(data) {
+
+        if (data.removed) return;
+
+        data.removed = true;
+
+        data.element.remove();
+
+        activeFabrics = activeFabrics.filter(
+            fabric => fabric !== data
+        );
+    }
+
+    // PERDER VIDA
+
+    function loseLife() {
+
+        if (!gameRunning) return;
+
+        lives--;
+
+        combo = 1;
+
+        $("comboCount").textContent = "x1";
+
+        playSound(140, 0.2);
+
+        updateStats();
+
+        if (lives <= 0) {
+            endGame();
+        }
+    }
+
+    // INICIAR JUEGO
+
+    function startGame() {
+
+        if (spawnInterval) clearInterval(spawnInterval);
+
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+
+        activeFabrics.forEach(fabric => {
+            fabric.element.remove();
+        });
+
+        activeFabrics = [];
+
+        score = 0;
+        lives = 3;
+        level = 1;
+        combo = 1;
+        lastTouch = 0;
+
+        spawnDelay = 1400;
+        fabricSpeed = 115;
+
+        lastFrameTime = 0;
+        lastSpawn = 0;
+
+        gameRunning = true;
+
+        $("gameOver").classList.remove("active");
+
+        updateStats();
+
+        spawnInterval = setInterval(() => {
+
+            spawnFabric();
+
+        }, spawnDelay);
+
+        spawnFabric();
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    // GAME OVER
+
+    function endGame() {
+
+        if (!gameRunning) return;
+
+        gameRunning = false;
+
+        clearInterval(spawnInterval);
+
+        cancelAnimationFrame(animationFrame);
+
+        activeFabrics.forEach(fabric => {
+            fabric.element.remove();
+        });
+
+        activeFabrics = [];
+
+        $("finalScore").textContent = score;
+
+        $("recordMessage").textContent =
+            score >= record
+                ? "🏆 ¡Has conseguido un nuevo récord!"
+                : "¡Puedes superar tu récord de " + record + " puntos!";
+
+        $("gameOver").classList.add("active");
+
+        playSound(180, 0.5);
+    }
+
+    // BOTONES
+
+    $("restartBtn").addEventListener("click", () => {
+        startGame();
+    });
+
+    $("courseBtn").addEventListener("click", () => {
+        window.location.href = "/";
+    });
+
+    document.addEventListener("contextmenu", event => {
+        event.preventDefault();
+    });
+
+    // COMENZAR
+
+    loadingScreen();
+
+})();
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

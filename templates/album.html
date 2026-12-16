@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum: {{ nombre }} - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 4px 20px rgba(0,0,0,.12);border-radius:8px;min-width:280px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;color:#333;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:linear-gradient(to right,#0A2A5E 0%,#1E4A8A 50%,#A8B8D8 100%);color:white;text-align:center;padding:60px 20px}
+  .hero h1{color:white;font-size:42px;line-height:1.1;text-transform:capitalize}
+  .hero p{margin:14px auto 0;max-width:600px;font-size:15px;line-height:1.6;opacity:.95}
+  .breadcrumb{max-width:1100px;margin:0 auto;padding:20px 20px 0;font-size:13px;color:#6B7280}
+  .breadcrumb a{color:#0A4DA3;text-decoration:none;font-weight:600}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 20px 60px}
+  .info-bar{background:white;border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:24px;flex-wrap:wrap;gap:12px}
+  .info-bar b{font-size:16px}
+  .info-bar span{color:#6B7280;font-size:13px}
+  .btn-volver{background:#0A2A5E;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .foto{background:white;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.08);cursor:pointer;transition:.2s}
+  .foto:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .foto img{width:100%;height:260px;object-fit:cover;display:block}
+  .foto p{padding:14px 16px;font-size:13px;color:#4B5563;font-weight:600;line-height:1.5}
+  .foto p small{display:block;color:#94A3B8;font-weight:400;font-size:11.5px;margin-top:3px}
+  .nota{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:16px;text-align:center;font-size:13px;color:#1E40AF;margin-top:24px;line-height:1.6}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:800px){.grid{grid-template-columns:1fr 1fr} .hero h1{font-size:30px} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none}}
+  @media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a href="/matricula" class="btn-matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos" class="activo">GALERÍA</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero">
+  <h1>Álbum: {{ nombre }}</h1>
+  <p>{% if nombre == 'graduacion' %}29 de diciembre 2025 • Entrega de Certificados Promoción 2025 en el patio del CETPRO Nauta.{% elif nombre == 'mecanica' %}Prácticas de diagnóstico, desmontaje y reparación de motos en el taller del CETPRO Nauta.{% elif nombre == 'panaderia' %}Proyecto Innovador y prácticas de bizcocho, repostería y emprendimiento.{% elif nombre == 'estampado' %}Exposición de polos estampados: diseños creativos de estudiantes 2026.{% elif nombre == 'corte' %}Taller de costura: corte, confección y prendas recicladas.{% else %}Recuerdos y momentos especiales de nuestra comunidad educativa en CETPRO Nauta.{% endif %}</p>
+</section>
+
+<div class="breadcrumb"><a href="/">Inicio</a> &nbsp;›&nbsp; <a href="/galeria/fotos">Galería de Fotos</a> &nbsp;›&nbsp; <b style="text-transform:capitalize">{{ nombre }}</b></div>
+
+<div class="wrap">
+  <div class="info-bar">
+    <div><b style="text-transform:capitalize">📸 Álbum: {{ nombre }}</b><br><span>{% if nombre == 'graduacion' %}3 fotos • Promoción 2025 • CETPRO Nauta{% elif nombre == 'mecanica' %}3 fotos • Taller de Mecánica • CETPRO Nauta{% elif nombre == 'panaderia' %}3 fotos • Panadería y Pastelería • CETPRO Nauta{% elif nombre == 'estampado' %}4 fotos • Estampado • CETPRO Nauta{% elif nombre == 'corte' %}3 fotos • Corte y Ensamblaje • CETPRO Nauta{% else %}CETPRO Nauta • Nauta - Loreto{% endif %}</span></div>
+    <a class="btn-volver" href="/galeria/fotos">← Volver a Galería</a>
+  </div>
+
+  <div class="grid">
+    {% if nombre == 'panaderia' %}
+      <div class="foto"><img src="/static/galeria2.jpg" onerror="this.onerror=null;this.src='/static/img/galeria2.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Talento Juvenil en Panadería • Foto 1<small>Proyecto Innovador - Concurso Regional</small></p></div>
+      <div class="foto"><img src="/static/foto17.jpg" onerror="this.onerror=null;this.src='/static/img/foto17.jpg';this.onerror=function(){this.src='/static/galeria2.jpg'}"><p>Panadería y Pastelería • Foto 2<small>Foto 17 - Práctica en taller</small></p></div>
+      <div class="foto"><img src="/static/foto19.jpg" onerror="this.onerror=null;this.src='/static/img/foto19.jpg';this.onerror=function(){this.src='/static/foto17.jpg'}"><p>Panadería y Pastelería • Foto 3<small>Foto 19 - Bizcocho y repostería</small></p></div>
+    {% elif nombre == 'graduacion' %}
+      <div class="foto"><img src="/static/foto12.jpg" onerror="this.onerror=null;this.src='/static/img/foto12.jpg';this.onerror=function(){this.src='/static/noticia-certificados.jpg'}"><p>Entrega de Certificados 2025 • Foto 1<small>29 Dic 2025 • Egresados con toga y birrete - Foto grupal</small></p></div>
+      <div class="foto"><img src="/static/foto13.jpg" onerror="this.onerror=null;this.src='/static/img/foto13.jpg';this.onerror=function(){this.src='/static/foto12.jpg'}"><p>Entrega de Certificados 2025 • Foto 2<small>29 Dic 2025 • Ceremonia de Graduación Promoción 2025</small></p></div>
+      <div class="foto"><img src="/static/foto14.jpg" onerror="this.onerror=null;this.src='/static/img/foto14.jpg';this.onerror=function(){this.src='/static/foto12.jpg'}"><p>Entrega de Certificados 2025 • Foto 3<small>29 Dic 2025 • Entrega de certificados y foto del recuerdo</small></p></div>
+    {% elif nombre == 'mecanica' %}
+      <div class="foto"><img src="/static/foto11.jpg" onerror="this.onerror=null;this.src='/static/img/foto11.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Taller de Mecánica • Foto 1<small>Foto 11 - Estudiante en práctica de diagnóstico de moto</small></p></div>
+      <div class="foto"><img src="/static/foto15.jpg" onerror="this.onerror=null;this.src='/static/img/foto15.jpg';this.onerror=function(){this.src='/static/foto11.jpg'}"><p>Taller de Mecánica • Foto 2<small>Foto 15 - Desmontaje y mantenimiento de motor</small></p></div>
+      <div class="foto"><img src="/static/foto16.jpg" onerror="this.onerror=null;this.src='/static/img/foto16.jpg';this.onerror=function(){this.src='/static/foto11.jpg'}"><p>Taller de Mecánica • Foto 3<small>Foto 16 - Práctica en taller del CETPRO Nauta</small></p></div>
+    {% elif nombre == 'estampado' %}
+      <div class="foto"><img src="/static/foto8.jpg" onerror="this.onerror=null;this.src='/static/img/foto8.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Estampado de Prendas • Foto 1<small>Foto 8 - Exposición de polos estampados Puma, Adidas, Snoopy</small></p></div>
+      <div class="foto"><img src="/static/foto18.jpg" onerror="this.onerror=null;this.src='/static/img/foto18.jpg';this.onerror=function(){this.src='/static/foto8.jpg'}"><p>Estampado de Prendas • Foto 2<small>Foto 18 - Diseños creativos de estudiantes 2026</small></p></div>
+      <div class="foto"><img src="/static/foto20.jpg" onerror="this.onerror=null;this.src='/static/img/foto20.jpg';this.onerror=function(){this.src='/static/foto8.jpg'}"><p>Estampado de Prendas • Foto 3<small>Foto 20 - Trabajos de estampado en taller</small></p></div>
+      <div class="foto"><img src="/static/foto21.jpg" onerror="this.onerror=null;this.src='/static/img/foto21.jpg';this.onerror=function(){this.src='/static/foto8.jpg'}"><p>Estampado de Prendas • Foto 4<small>Foto 21 - Polos estampados - Exposición 2026</small></p></div>
+    {% elif nombre == 'corte' %}
+      <div class="foto"><img src="/static/galeria3.jpg" onerror="this.onerror=null;this.src='/static/img/galeria3.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Corte y Ensamblaje • Foto 1<small>Foto morada - Mesa de exposición de prendas</small></p></div>
+      <div class="foto"><img src="/static/foto22.jpg" onerror="this.onerror=null;this.src='/static/img/foto22.jpg';this.onerror=function(){this.src='/static/galeria3.jpg'}"><p>Corte y Ensamblaje • Foto 2<small>Foto 22 - Taller de costura, corte y confección</small></p></div>
+      <div class="foto"><img src="/static/foto22.jpg" onerror="this.onerror=null;this.src='/static/img/foto22.jpg';this.onerror=function(){this.src='/static/galeria3.jpg'}"><p>Corte y Ensamblaje • Foto 3<small>Foto 22 - Prendas confeccionadas y recicladas</small></p></div>
+    {% else %}
+      <div class="foto"><img src="/static/foto1.jpg" onerror="this.onerror=null;this.src='/static/img/foto1.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Álbum {{ nombre }} • Foto 1</p></div>
+      <div class="foto"><img src="/static/foto10.jpg" onerror="this.onerror=null;this.src='/static/img/foto10.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Álbum {{ nombre }} • Foto 2</p></div>
+      <div class="foto"><img src="/static/foto5.jpg" onerror="this.onerror=null;this.src='/static/img/foto5.jpg';this.onerror=function(){this.src='/static/logo.jpg'}"><p>Álbum {{ nombre }} • Foto 3</p></div>
+    {% endif %}
+  </div>
+
+  <div class="nota">
+    🎓 <b>CETPRO Nauta:</b> Matrícula 2026 abierta. Escríbenos al WhatsApp 931077268.
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

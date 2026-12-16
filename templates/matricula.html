@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrícula 2026 - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:#0A2A5E;color:white;text-align:center;padding:48px 20px}
+  .hero h1{font-size:34px;line-height:1.15;color:white}
+  .hero p{margin-top:14px;opacity:.9;max-width:720px;margin-left:auto;margin-right:auto;line-height:1.6;font-size:15px}
+  .badge{display:inline-block;background:white;color:#0A2A5E;font-weight:700;padding:7px 16px;border-radius:6px;margin-bottom:16px;font-size:12px;letter-spacing:.5px}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+  .card{background:white;border:1px solid #E5E7EB;border-radius:12px;padding:28px;margin-bottom:22px}
+  .card h2{font-size:24px;margin-bottom:8px;text-align:center}
+  .card h2 span{color:#0A4DA3}
+  .sub{color:#6B7280;font-size:14px;margin-bottom:20px;line-height:1.6;text-align:center}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .mini{border:1px solid #E5E7EB;border-radius:12px;padding:22px;text-align:center;background:#F9FAFB}
+  .mini .num{background:#0A2A5E;color:white;width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin:0 auto 12px}
+  .mini h3{font-size:16px;margin-bottom:8px}
+  .mini p{font-size:14px;color:#4B5563;line-height:1.6}
+  .tipos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
+  .tipo{border:1px solid #E5E7EB;border-radius:12px;padding:20px;text-align:left}
+  .tipo h3{font-size:16px;margin-bottom:8px}
+  .tipo p{font-size:14px;color:#4B5563;line-height:1.6}
+  .tipo ul{font-size:14px;color:#4B5563;line-height:1.6;padding-left:18px;margin-top:8px}
+  .req{list-style:none}
+  .req li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #E5E7EB;align-items:flex-start}
+  .req li:last-child{border-bottom:0}
+  .req b{background:#0A2A5E;color:white;width:30px;height:30px;min-width:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .req p{font-size:15px;line-height:1.6} .req small{color:#6B7280;display:block;margin-top:3px;line-height:1.5}
+  .alerta{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:16px;font-size:14px;line-height:1.65;margin-top:16px}
+  .crono{border:1px solid #E5E7EB;border-radius:12px;padding:22px;max-width:600px;margin:0 auto}
+  .crono h3{font-size:17px;margin-bottom:14px;text-align:center}
+  .crono-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F3F4F6;font-size:14px}
+  .crono-item:last-child{border-bottom:0}
+  .crono-item span:first-child{color:#374151}
+  .crono-item span:last-child{font-weight:600;color:#0A2A5E;text-align:right}
+  .nota{font-size:13px;color:#6B7280;text-align:center;margin-top:14px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th{background:#0A2A5E;color:white;padding:12px;text-align:left;font-weight:600}
+  th:nth-child(2), th:nth-child(3){text-align:center}
+  td{padding:12px;border-bottom:1px solid #E5E7EB;text-align:left}
+  td:nth-child(2), td:nth-child(3){text-align:center}
+  tr:last-child td{font-weight:700;background:#F9FAFB}
+  .cta{background:#0A2A5E;color:white;text-align:center;padding:32px 22px;border-radius:12px}
+  .cta h2{font-size:24px;color:white}
+  .cta p{margin-top:10px;opacity:.9;line-height:1.6;font-size:15px}
+  .btn{display:inline-block;margin-top:18px;background:white;color:#0A2A5E;text-decoration:none;padding:13px 24px;border-radius:8px;font-weight:700;font-size:14px}
+  .btn-wsp{display:inline-block;margin-top:10px;background:#16A34A;color:white;text-decoration:none;padding:13px 22px;border-radius:8px;font-weight:600;font-size:14px;margin-left:8px}
+  .btn-outline{display:inline-block;margin-top:10px;background:transparent;color:white;border:1px solid white;text-decoration:none;padding:13px 22px;border-radius:8px;font-weight:600;font-size:14px;margin-left:8px}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:28px 20px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:700px){.grid3,.tipos{grid-template-columns:1fr} .hero h1{font-size:27px} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .btn-wsp,.btn-outline{margin-left:0;display:block}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo">
+    <img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta">
+    <div>
+      <div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div>
+      <div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div>
+      <div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div>
+    </div>
+  </div>
+  <a class="btn-matricula" href="/inscripcion">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula" class="activo">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a><a href="/consultar-estado">Consultar Estado de Matrícula</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero">
+  <div class="badge">INGRESO DIRECTO &nbsp;•&nbsp; SIN EXAMEN</div>
+  <h1>Proceso de Matrícula 2026</h1>
+  <p>Ingreso directo, sin examen de admisión. Consulte los pasos, requisitos y vacantes disponibles para iniciar su formación técnico-productiva en el CETPRO Nauta.</p>
+</section>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>Proceso de <span>Matrícula 2026</span></h2>
+    <p class="sub">El proceso se desarrolla en tres etapas.</p>
+    <div class="grid3">
+      <div class="mini"><div class="num">01</div><h3>Inscripción</h3><p>Complete su ficha de inscripción en línea o en la Secretaría de la institución.</p></div>
+      <div class="mini"><div class="num">02</div><h3>Verificación de documentos</h3><p>Presente su documentación en Secretaría para su revisión y validación.</p></div>
+      <div class="mini"><div class="num">03</div><h3>Matrícula e inicio de clases</h3><p>Se confirma su matrícula y se le asigna el programa de estudios y turno correspondientes.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>¿Quién puede <span>matricularse?</span></h2>
+    <p class="sub">Verifique la modalidad que corresponde a su situación.</p>
+    <div class="tipos">
+      <div class="tipo"><h3>Estudiante nuevo</h3><p>Ingresa por primera vez al CETPRO Nauta.</p><ul><li>DNI</li><li>Constancia de estudios</li><li>Solicitud de ingreso</li></ul></div>
+      <div class="tipo"><h3>Estudiante continuador</h3><p>Continúa sus estudios en el mismo programa.</p><ul><li>DNI</li><li>Constancia de módulo aprobado</li><li>Actualización de datos personales</li></ul></div>
+      <div class="tipo"><h3>Menor de edad (14 a 17 años)</h3><p>Requiere la presencia de su padre, madre o apoderado.</p><ul><li>DNI del estudiante</li><li>DNI del apoderado</li><li>Autorización firmada por el apoderado</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Requisitos de <span>Matrícula</span></h2>
+    <p class="sub">Documentación requerida para formalizar su matrícula.</p>
+    <ul class="req">
+      <li><b>1</b><p><strong>Copia del DNI</strong><small>Copia simple por ambas caras.</small></p></li>
+      <li><b>2</b><p><strong>Constancia de estudios</strong><small>Constancia de estar cursando la Educación Básica o certificado de haber culminado la Educación Primaria, según corresponda.</small></p></li>
+      <li><b>3</b><p><strong>Solicitud de ingreso</strong><small>Formato proporcionado por la institución, debidamente completado y firmado. Disponible en Secretaría.</small></p></li>
+      <li><b>4</b><p><strong>Pago por derecho de matrícula</strong><small>Cancelación en Secretaría, conforme al TUPA institucional vigente.</small></p></li>
+      <li><b>5</b><p><strong>Autorización del apoderado (solo menores de edad)</strong><small>Declaración jurada firmada por el padre, madre o apoderado legal.</small></p></li>
+    </ul>
+    <div class="alerta"><b>Presentación de documentos:</b> Presente su documentación en un fólder manila tamaño A4, rotulado con sus apellidos y nombres y el programa de estudio elegido.</div>
+  </div>
+
+  <div class="card">
+    <h2>Cronograma <span>Oficial 2026 - I</span></h2>
+    <p class="sub">Fechas oficiales del proceso de matrícula.</p>
+    <div class="crono">
+      <div class="crono-item"><span>Matrícula regular</span><span>09 al 27 de marzo</span></div>
+      <div class="crono-item"><span>Matrícula extemporánea</span><span>30 de marzo al 03 de abril</span></div>
+      <div class="crono-item"><span>Inicio de clases</span><span>06 de abril</span></div>
+    </div>
+    <p class="nota">El cronograma del segundo semestre será publicado oportunamente en esta página y en nuestros canales oficiales.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cuadro de <span>Vacantes 2026</span></h2>
+    <p class="sub">Vacantes disponibles por programa de estudios. La asignación se realiza por orden de inscripción, hasta agotar la disponibilidad.</p>
+    <table>
+      <tr><th>Programa de estudio</th><th>Vacantes</th><th>Turno</th></tr>
+      <tr><td>Plataformas y Servicios de la Tecnología de la Informática</td><td>30</td><td>Mañana / Tarde / Noche</td></tr>
+      <tr><td>Peluquería y Barbería</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>Panadería y Pastelería</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>Corte y Ensamblaje</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>Estampado de Prendas de Vestir</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>Mantenimiento Básico de Casas y Edificios</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>Mecánica de Motos y Vehículos Afines</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>Apoyo Administrativo</td><td>30</td><td>Tarde - Noche (2:30 - 7:30 p.m.)</td></tr>
+      <tr><td>TOTAL GENERAL</td><td>240</td><td>-</td></tr>
+    </table>
+  </div>
+
+  <div class="cta">
+    <h2>Inicie su proceso de matrícula</h2>
+    <p>Complete su ficha de inscripción o consulte el estado de su trámite.</p>
+    <a class="btn" href="/inscripcion">Completar ficha de inscripción</a>
+    <a class="btn-wsp" href="https://wa.me/51931077268?text=Buenas%20tardes,%20deseo%20informaci%C3%B3n%20sobre%20la%20matr%C3%ADcula%202026%20del%20CETPRO%20Nauta.">Consultar por WhatsApp</a>
+    <a class="btn-outline" href="/consultar-estado">Consultar estado de matrícula</a>
+    <p style="margin-top:18px;font-size:13px;opacity:.85">Calle Manuel Pacaya N.° 626, Nauta, Loreto - Perú<br>informes@cetpronauta.edu.pe | Lunes a Viernes 8:00 a.m. a 1:00 p.m.</p>
+  </div>
+
+</div>
+
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

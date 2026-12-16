@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienvenida - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .contenedor{max-width:1100px;margin:24px auto;background:white;border:1px solid #E5E7EB;border-radius:16px;padding:32px;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .foto-box{position:relative;width:340px;height:480px;border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .foto-box img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .nombre{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);color:white;padding:50px 18px 18px}
+  .nombre b{font-size:19px;font-family:'Montserrat',sans-serif}
+  .nombre p{margin:5px 0 0;color:white;font-weight:600;font-size:12px;letter-spacing:1px}
+  .texto{flex:1;min-width:300px}
+  .texto h1{font-size:30px;margin-bottom:10px;line-height:1.2}
+  .linea{width:56px;height:3px;background:#0A4DA3;border-radius:2px;margin-bottom:16px}
+  .texto p{line-height:1.7;color:#374151;font-size:15px;margin-bottom:12px}
+  .datos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
+  .dato{border:1px solid #E5E7EB;border-radius:10px;padding:14px;text-align:center;background:#F9FAFB}
+  .dato b{display:block;font-size:22px;color:#0A2A5E;font-family:'Montserrat',sans-serif}
+  .dato span{font-size:12px;color:#6B7280}
+  .firma{margin-top:18px;color:#0A2A5E;border-top:1px solid #E5E7EB;padding-top:16px;line-height:1.6}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-block;background:#0A2A5E;color:white;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .btn2{display:inline-block;background:white;color:#0A2A5E;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #0A2A5E}
+  .tarjetas{max-width:1100px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:0 20px}
+  .tarjeta{border:1px solid #E5E7EB;background:white;border-radius:14px;padding:22px;text-align:left;text-decoration:none;color:#1F2937;display:block;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:.2s}
+  .tarjeta span{font-size:12px;font-weight:700;color:#0A4DA3;letter-spacing:1px}
+  .tarjeta h3{margin:12px 0 8px;font-size:17px}
+  .tarjeta p{font-size:14px;line-height:1.6;color:#6B7280;margin:0}
+  .tarjeta:hover{border-color:#0A4DA3;transform:translateY(-3px)}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:28px 20px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:800px){.tarjetas,.datos{grid-template-columns:1fr} .foto-box{width:100%;height:380px} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a class="btn-matricula" href="/matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida" class="activo">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="contenedor">
+  <div class="foto-box">
+    <img src="/static/directora.jpg" onerror="this.onerror=null;this.src='/static/img/directora.jpg';this.onerror=function(){this.src='/static/logo.jpg'}" alt="Directora CETPRO Nauta">
+    <div class="nombre"><b>Lic. Judith Valencia Flores</b><p>DIRECTORA - CETPRO NAUTA</p></div>
+  </div>
+  <div class="texto">
+    <h1>Bienvenidos al CETPRO Nauta</h1>
+    <div class="linea"></div>
+    <p>Estimados estudiantes, padres de familia y comunidad de Nauta:</p>
+    <p>Les damos la bienvenida al Centro de Educación Técnico Productiva - CETPRO Nauta, institución comprometida con la formación técnica de calidad en nuestra provincia.</p>
+    <p>En CETPRO Nauta formamos personas con valores, con experiencia práctica y con las competencias que exige el mercado laboral actual, para que puedan trabajar, emprender y salir adelante.</p>
+    <div class="datos">
+      <div class="dato"><b>18</b><span>Años de trayectoria</span></div>
+      <div class="dato"><b>500+</b><span>Egresados</span></div>
+      <div class="dato"><b>8</b><span>Programas de estudio</span></div>
+    </div>
+    <p><b>Esta es su oportunidad de aprender haciendo.</b></p>
+    <p>Los invitamos a conocer nuestros programas de estudio y a formar parte de nuestra comunidad educativa.</p>
+    <p class="firma">Atentamente,<br><b>Lic. Judith Valencia Flores<br>Directora - CETPRO Nauta</b></p>
+    <div class="btns"><a class="btn" href="/matricula">Iniciar Matrícula 2026</a><a class="btn2" href="/cursos">Ver Programas de Estudio</a></div>
+  </div>
+</div>
+
+<div class="tarjetas">
+  <a class="tarjeta" href="/cursos"><span>PROGRAMAS</span><h3>Conoce Nuestros Programas</h3><p>Explora los 8 programas de estudio y el perfil profesional de cada uno.</p></a>
+  <a class="tarjeta" href="/institucional"><span>INSTITUCIONAL</span><h3>Historia Institucional</h3><p>Conoce nuestra trayectoria, misión, visión e impacto en Nauta y Loreto.</p></a>
+  <a class="tarjeta" href="/plana-docente"><span>EQUIPO</span><h3>Nuestro Equipo</h3><p>Directora y docentes comprometidos con tu formación técnica.</p></a>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

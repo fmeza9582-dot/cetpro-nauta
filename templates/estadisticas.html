@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estadísticas - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+h1,h2{font-family:'Montserrat',sans-serif;color:#122A3F}
+.topbar{background:#122A3F;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+.header-main .logo{display:flex;align-items:center;gap:15px}
+.header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.btn-matricula{background:#122A3F;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+.menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+.menu a.activo{color:#8A6D1B;border-bottom:2px solid #8A6D1B;padding-bottom:2px}
+.dropdown{position:relative}
+.dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+.dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;color:#333;white-space:normal}
+.dropdown-contenido a:hover{background:#F8F3E0;color:#122A3F}
+.dropdown:hover .dropdown-contenido{display:block}
+.hero{background:linear-gradient(to right,rgba(18,42,63,.97),rgba(18,42,63,.82)),url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200');background-size:cover;background-position:center;color:white;padding:60px 40px}
+.hero-inner{max-width:1150px;margin:0 auto}
+.hero small{color:#C9A227;font-weight:700;font-size:12px;letter-spacing:1px}
+.hero h1{color:white;font-size:42px;margin:10px 0 12px}
+.hero p{max-width:600px;font-size:15px;line-height:1.6}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{background:rgba(255,255,255,.10);border:1px solid rgba(201,162,39,.5);color:white;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.pill b{color:#E5C558}
+.tabs{background:white;border-bottom:1px solid #E5E7EB;display:flex;gap:30px;justify-content:center;padding:14px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.tabs button{border:none;background:none;font-weight:700;font-size:14px;cursor:pointer;color:#6B7280;padding:6px 4px}
+.tabs button.activo{color:#122A3F;border-bottom:3px solid #C9A227}
+.wrap{max-width:1150px;margin:0 auto;padding:40px 20px 60px}
+.seccion-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+.seccion-head h2{font-size:24px;display:flex;align-items:center;gap:12px}
+.seccion-head h2 span{width:44px;height:44px;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.seccion-head p{font-size:13px;color:#6B7280;margin-top:4px;margin-left:56px}
+.anios{display:flex;gap:10px}
+.anio{background:white;border-radius:50%;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#6B7280;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.anio b{font-size:17px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+.tabla{background:white;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:12px;color:white;font-size:12px;text-align:left}
+td{padding:10px 12px;border-top:1px solid #F1F5F9}
+td.num,th.num{text-align:center;font-weight:700}
+.num-badge{width:22px;height:22px;background:#F8F3E0;color:#122A3F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.total td{font-weight:800;background:#F8FAFC}
+.grafico{background:white;border-radius:20px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.grafico h4{font-size:12px;color:#475569;letter-spacing:.5px;margin-bottom:14px}
+.leyenda{display:flex;gap:10px;justify-content:center;font-size:11px;color:#64748B;margin-bottom:14px;flex-wrap:wrap}
+.leyenda i{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:middle}
+.barras{display:flex;align-items:flex-end;gap:14px;height:190px;border-bottom:1px solid #E2E8F0;padding:0 4px}
+.grupo{flex:1;display:flex;align-items:flex-end;gap:3px;justify-content:center;height:100%}
+.grupo div{flex:1;border-radius:4px 4px 0 0;min-height:6px}
+.labels{display:flex;gap:14px;font-size:9px;color:#64748B;text-align:center;margin-top:8px}
+.labels span{flex:1;line-height:1.2}
+.fuente{background:white;border-radius:16px;padding:20px 24px;display:flex;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.05);margin-top:20px}
+.fuente-icon{width:36px;height:36px;background:#F8F3E0;color:#122A3F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.fuente p{font-size:13px;color:#475569;line-height:1.6;margin-top:4px}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#1F6B3A;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+footer{background:#122A3F;color:#D6DEE8;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+footer b{color:white}
+@media(max-width:900px){.grid{grid-template-columns:1fr} .hero h1{font-size:30px} .menu{display:none} .hero,.topbar,.header-main{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main"><div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#122A3F;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div><a href="/matricula" class="btn-matricula">Matrícula</a></div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia" class="activo">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero"><div class="hero-inner"><small>INICIO / TRANSPARENCIA / ESTADÍSTICAS</small><h1>Estadísticas Institucionales</h1><p>Datos oficiales de ingresantes, matriculados, egresados y titulados por programa de estudios y año académico.</p><div class="pills"><div class="pill">Ingresantes: <b>375</b></div><div class="pill">Matriculados: <b>392</b></div><div class="pill">Egresados: <b>306</b></div><div class="pill">Titulados: <b>236</b></div></div></div></section>
+
+<div class="tabs"><button class="activo" onclick="ir('ingresantes',this)">Ingresantes</button><button onclick="ir('matriculados',this)">Matriculados</button><button onclick="ir('egresados',this)">Egresados</button><button onclick="ir('titulados',this)">Titulados</button></div>
+
+<div class="wrap">
+<p style="color:#6B7280;font-size:14px;margin-bottom:28px">Nuestras estadísticas institucionales.</p>
+
+<!-- INGRESANTES -->
+<div id="ingresantes" style="margin-bottom:48px">
+<div class="seccion-head"><div><h2><span style="background:#122A3F">1</span> Ingresantes</h2><p>Por programa de estudios · Años 2022, 2023, 2024</p></div><div class="anios"><div class="anio">2022<b style="color:#122A3F">118</b></div><div class="anio">2023<b style="color:#122A3F">132</b></div><div class="anio">2024<b style="color:#122A3F">125</b></div></div></div>
+<div class="grid">
+<div class="tabla"><table><tr><th style="background:#122A3F">N°</th><th style="background:#122A3F">Programa de Estudios</th><th style="background:#122A3F" class="num">2022</th><th style="background:#122A3F" class="num">2023</th><th style="background:#122A3F" class="num">2024</th><th style="background:#122A3F" class="num">Total</th></tr>
+<tr><td><span class="num-badge">1</span></td><td>Plataformas y Servicios de TI</td><td class="num">22</td><td class="num">25</td><td class="num">24</td><td class="num">71</td></tr>
+<tr><td><span class="num-badge">2</span></td><td>Peluquería y Barbería</td><td class="num">20</td><td class="num">22</td><td class="num">21</td><td class="num">63</td></tr>
+<tr><td><span class="num-badge">3</span></td><td>Panadería y Pastelería</td><td class="num">18</td><td class="num">20</td><td class="num">19</td><td class="num">57</td></tr>
+<tr><td><span class="num-badge">4</span></td><td>Corte y Ensamblaje</td><td class="num">12</td><td class="num">14</td><td class="num">13</td><td class="num">39</td></tr>
+<tr><td><span class="num-badge">5</span></td><td>Estampado de Prendas</td><td class="num">10</td><td class="num">12</td><td class="num">11</td><td class="num">33</td></tr>
+<tr><td><span class="num-badge">6</span></td><td>Mantenimiento de Casas y Edificios</td><td class="num">12</td><td class="num">13</td><td class="num">12</td><td class="num">37</td></tr>
+<tr><td><span class="num-badge">7</span></td><td>Mecánica de Motos</td><td class="num">14</td><td class="num">15</td><td class="num">14</td><td class="num">43</td></tr>
+<tr><td><span class="num-badge">8</span></td><td>Apoyo Administrativo</td><td class="num">10</td><td class="num">11</td><td class="num">11</td><td class="num">32</td></tr>
+<tr class="total"><td></td><td>TOTAL</td><td class="num">118</td><td class="num">132</td><td class="num">125</td><td class="num">375</td></tr></table></div>
+<div class="grafico"><h4>DISTRIBUCIÓN POR AÑO</h4><div class="leyenda"><span><i style="background:#122A3F"></i>2022</span><span><i style="background:#C9A227"></i>2023</span><span><i style="background:#7A8794"></i>2024</span></div><div class="barras"><div class="grupo"><div style="height:75%;background:#122A3F"></div><div style="height:85%;background:#C9A227"></div><div style="height:82%;background:#7A8794"></div></div><div class="grupo"><div style="height:68%;background:#122A3F"></div><div style="height:75%;background:#C9A227"></div><div style="height:71%;background:#7A8794"></div></div><div class="grupo"><div style="height:61%;background:#122A3F"></div><div style="height:68%;background:#C9A227"></div><div style="height:65%;background:#7A8794"></div></div><div class="grupo"><div style="height:41%;background:#122A3F"></div><div style="height:48%;background:#C9A227"></div><div style="height:44%;background:#7A8794"></div></div><div class="grupo"><div style="height:34%;background:#122A3F"></div><div style="height:41%;background:#C9A227"></div><div style="height:37%;background:#7A8794"></div></div><div class="grupo"><div style="height:41%;background:#122A3F"></div><div style="height:44%;background:#C9A227"></div><div style="height:41%;background:#7A8794"></div></div><div class="grupo"><div style="height:48%;background:#122A3F"></div><div style="height:51%;background:#C9A227"></div><div style="height:48%;background:#7A8794"></div></div><div class="grupo"><div style="height:34%;background:#122A3F"></div><div style="height:37%;background:#C9A227"></div><div style="height:37%;background:#7A8794"></div></div></div><div class="labels"><span>Plataformas TI</span><span>Peluquería</span><span>Panadería</span><span>Corte</span><span>Estampado</span><span>Mantenimiento</span><span>Mecánica</span><span>Apoyo Admin.</span></div></div>
+</div></div>
+
+<!-- MATRICULADOS -->
+<div id="matriculados" style="margin-bottom:48px">
+<div class="seccion-head"><div><h2><span style="background:#122A3F">2</span> Matriculados</h2><p>Por programa de estudios · Años 2022, 2023, 2024</p></div><div class="anios"><div class="anio">2022<b style="color:#122A3F">124</b></div><div class="anio">2023<b style="color:#122A3F">138</b></div><div class="anio">2024<b style="color:#122A3F">130</b></div></div></div>
+<div class="grid">
+<div class="tabla"><table><tr><th style="background:#122A3F">N°</th><th style="background:#122A3F">Programa de Estudios</th><th style="background:#122A3F" class="num">2022</th><th style="background:#122A3F" class="num">2023</th><th style="background:#122A3F" class="num">2024</th><th style="background:#122A3F" class="num">Total</th></tr>
+<tr><td><span class="num-badge">1</span></td><td>Plataformas y Servicios de TI</td><td class="num">24</td><td class="num">26</td><td class="num">25</td><td class="num">75</td></tr>
+<tr><td><span class="num-badge">2</span></td><td>Peluquería y Barbería</td><td class="num">21</td><td class="num">23</td><td class="num">22</td><td class="num">66</td></tr>
+<tr><td><span class="num-badge">3</span></td><td>Panadería y Pastelería</td><td class="num">19</td><td class="num">21</td><td class="num">20</td><td class="num">60</td></tr>
+<tr><td><span class="num-badge">4</span></td><td>Corte y Ensamblaje</td><td class="num">13</td><td class="num">15</td><td class="num">14</td><td class="num">42</td></tr>
+<tr><td><span class="num-badge">5</span></td><td>Estampado de Prendas</td><td class="num">11</td><td class="num">12</td><td class="num">12</td><td class="num">35</td></tr>
+<tr><td><span class="num-badge">6</span></td><td>Mantenimiento de Casas y Edificios</td><td class="num">12</td><td class="num">14</td><td class="num">13</td><td class="num">39</td></tr>
+<tr><td><span class="num-badge">7</span></td><td>Mecánica de Motos</td><td class="num">14</td><td class="num">16</td><td class="num">15</td><td class="num">45</td></tr>
+<tr><td><span class="num-badge">8</span></td><td>Apoyo Administrativo</td><td class="num">10</td><td class="num">11</td><td class="num">11</td><td class="num">32</td></tr>
+<tr class="total"><td></td><td>TOTAL</td><td class="num">124</td><td class="num">138</td><td class="num">130</td><td class="num">392</td></tr></table></div>
+<div class="grafico"><h4>DISTRIBUCIÓN POR AÑO</h4><div class="leyenda"><span><i style="background:#122A3F"></i>2022</span><span><i style="background:#C9A227"></i>2023</span><span><i style="background:#7A8794"></i>2024</span></div><div class="barras"><div class="grupo"><div style="height:78%;background:#122A3F"></div><div style="height:85%;background:#C9A227"></div><div style="height:82%;background:#7A8794"></div></div><div class="grupo"><div style="height:68%;background:#122A3F"></div><div style="height:75%;background:#C9A227"></div><div style="height:72%;background:#7A8794"></div></div><div class="grupo"><div style="height:62%;background:#122A3F"></div><div style="height:68%;background:#C9A227"></div><div style="height:65%;background:#7A8794"></div></div><div class="grupo"><div style="height:42%;background:#122A3F"></div><div style="height:49%;background:#C9A227"></div><div style="height:45%;background:#7A8794"></div></div><div class="grupo"><div style="height:36%;background:#122A3F"></div><div style="height:39%;background:#C9A227"></div><div style="height:39%;background:#7A8794"></div></div><div class="grupo"><div style="height:39%;background:#122A3F"></div><div style="height:45%;background:#C9A227"></div><div style="height:42%;background:#7A8794"></div></div><div class="grupo"><div style="height:45%;background:#122A3F"></div><div style="height:52%;background:#C9A227"></div><div style="height:49%;background:#7A8794"></div></div><div class="grupo"><div style="height:32%;background:#122A3F"></div><div style="height:36%;background:#C9A227"></div><div style="height:36%;background:#7A8794"></div></div></div><div class="labels"><span>Plataformas TI</span><span>Peluquería</span><span>Panadería</span><span>Corte</span><span>Estampado</span><span>Mantenimiento</span><span>Mecánica</span><span>Apoyo Admin.</span></div></div>
+</div></div>
+
+<!-- EGRESADOS -->
+<div id="egresados" style="margin-bottom:48px">
+<div class="seccion-head"><div><h2><span style="background:#122A3F">3</span> Egresados</h2><p>Por programa de estudios · Años 2022, 2023, 2024</p></div><div class="anios"><div class="anio">2022<b style="color:#122A3F">96</b></div><div class="anio">2023<b style="color:#122A3F">108</b></div><div class="anio">2024<b style="color:#122A3F">102</b></div></div></div>
+<div class="grid">
+<div class="tabla"><table><tr><th style="background:#122A3F">N°</th><th style="background:#122A3F">Programa de Estudios</th><th style="background:#122A3F" class="num">2022</th><th style="background:#122A3F" class="num">2023</th><th style="background:#122A3F" class="num">2024</th><th style="background:#122A3F" class="num">Total</th></tr>
+<tr><td><span class="num-badge">1</span></td><td>Plataformas y Servicios de Tecnología</td><td class="num">18</td><td class="num">20</td><td class="num">19</td><td class="num">57</td></tr>
+<tr><td><span class="num-badge">2</span></td><td>Peluquería y Barbería</td><td class="num">16</td><td class="num">18</td><td class="num">17</td><td class="num">51</td></tr>
+<tr><td><span class="num-badge">3</span></td><td>Panadería y Pastelería</td><td class="num">15</td><td class="num">17</td><td class="num">16</td><td class="num">48</td></tr>
+<tr><td><span class="num-badge">4</span></td><td>Corte y Ensamblaje</td><td class="num">10</td><td class="num">11</td><td class="num">11</td><td class="num">32</td></tr>
+<tr><td><span class="num-badge">5</span></td><td>Estampado de Prendas</td><td class="num">8</td><td class="num">10</td><td class="num">9</td><td class="num">27</td></tr>
+<tr><td><span class="num-badge">6</span></td><td>Mantenimiento de Casas y Edificios</td><td class="num">10</td><td class="num">11</td><td class="num">10</td><td class="num">31</td></tr>
+<tr><td><span class="num-badge">7</span></td><td>Mecánica de Motos</td><td class="num">11</td><td class="num">12</td><td class="num">12</td><td class="num">35</td></tr>
+<tr><td><span class="num-badge">8</span></td><td>Apoyo Administrativo</td><td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">25</td></tr>
+<tr class="total"><td></td><td>TOTAL</td><td class="num">96</td><td class="num">108</td><td class="num">102</td><td class="num">306</td></tr></table></div>
+<div class="grafico"><h4>DISTRIBUCIÓN POR AÑO</h4><div class="leyenda"><span><i style="background:#122A3F"></i>2022</span><span><i style="background:#C9A227"></i>2023</span><span><i style="background:#7A8794"></i>2024</span></div><div class="barras"><div class="grupo"><div style="height:70%;background:#122A3F"></div><div style="height:78%;background:#C9A227"></div><div style="height:74%;background:#7A8794"></div></div><div class="grupo"><div style="height:62%;background:#122A3F"></div><div style="height:70%;background:#C9A227"></div><div style="height:66%;background:#7A8794"></div></div><div class="grupo"><div style="height:58%;background:#122A3F"></div><div style="height:66%;background:#C9A227"></div><div style="height:62%;background:#7A8794"></div></div><div class="grupo"><div style="height:39%;background:#122A3F"></div><div style="height:43%;background:#C9A227"></div><div style="height:43%;background:#7A8794"></div></div><div class="grupo"><div style="height:31%;background:#122A3F"></div><div style="height:39%;background:#C9A227"></div><div style="height:35%;background:#7A8794"></div></div><div class="grupo"><div style="height:39%;background:#122A3F"></div><div style="height:43%;background:#C9A227"></div><div style="height:39%;background:#7A8794"></div></div><div class="grupo"><div style="height:43%;background:#122A3F"></div><div style="height:47%;background:#C9A227"></div><div style="height:47%;background:#7A8794"></div></div><div class="grupo"><div style="height:31%;background:#122A3F"></div><div style="height:35%;background:#C9A227"></div><div style="height:31%;background:#7A8794"></div></div></div><div class="labels"><span>Plataformas TI</span><span>Peluquería</span><span>Panadería</span><span>Corte</span><span>Estampado</span><span>Mantenimiento</span><span>Mecánica</span><span>Apoyo Admin.</span></div></div>
+</div></div>
+
+<!-- TITULADOS -->
+<div id="titulados" style="margin-bottom:20px">
+<div class="seccion-head"><div><h2><span style="background:#122A3F">4</span> Titulados</h2><p>Por programa de estudios · Años 2022, 2023, 2024</p></div><div class="anios"><div class="anio">2022<b style="color:#122A3F">72</b></div><div class="anio">2023<b style="color:#122A3F">84</b></div><div class="anio">2024<b style="color:#122A3F">80</b></div></div></div>
+<div class="grid">
+<div class="tabla"><table><tr><th style="background:#122A3F">N°</th><th style="background:#122A3F">Programa de Estudios</th><th style="background:#122A3F" class="num">2022</th><th style="background:#122A3F" class="num">2023</th><th style="background:#122A3F" class="num">2024</th><th style="background:#122A3F" class="num">Total</th></tr>
+<tr><td><span class="num-badge">1</span></td><td>Plataformas y Servicios de TI</td><td class="num">14</td><td class="num">16</td><td class="num">15</td><td class="num">45</td></tr>
+<tr><td><span class="num-badge">2</span></td><td>Peluquería y Barbería</td><td class="num">12</td><td class="num">14</td><td class="num">13</td><td class="num">39</td></tr>
+<tr><td><span class="num-badge">3</span></td><td>Panadería y Pastelería</td><td class="num">11</td><td class="num">13</td><td class="num">12</td><td class="num">36</td></tr>
+<tr><td><span class="num-badge">4</span></td><td>Corte y Ensamblaje</td><td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">25</td></tr>
+<tr><td><span class="num-badge">5</span></td><td>Estampado de Prendas</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num">21</td></tr>
+<tr><td><span class="num-badge">6</span></td><td>Mantenimiento de Casas y Edificios</td><td class="num">7</td><td class="num">8</td><td class="num">8</td><td class="num">23</td></tr>
+<tr><td><span class="num-badge">7</span></td><td>Mecánica de Motos</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">26</td></tr>
+<tr><td><span class="num-badge">8</span></td><td>Apoyo Administrativo</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">20</td></tr>
+<tr class="total"><td></td><td>TOTAL</td><td class="num">72</td><td class="num">84</td><td class="num">80</td><td class="num">236</td></tr></table></div>
+<div class="grafico"><h4>DISTRIBUCIÓN POR AÑO</h4><div class="leyenda"><span><i style="background:#122A3F"></i>2022</span><span><i style="background:#C9A227"></i>2023</span><span><i style="background:#7A8794"></i>2024</span></div><div class="barras"><div class="grupo"><div style="height:60%;background:#122A3F"></div><div style="height:68%;background:#C9A227"></div><div style="height:64%;background:#7A8794"></div></div><div class="grupo"><div style="height:51%;background:#122A3F"></div><div style="height:60%;background:#C9A227"></div><div style="height:55%;background:#7A8794"></div></div><div class="grupo"><div style="height:47%;background:#122A3F"></div><div style="height:55%;background:#C9A227"></div><div style="height:51%;background:#7A8794"></div></div><div class="grupo"><div style="height:34%;background:#122A3F"></div><div style="height:38%;background:#C9A227"></div><div style="height:34%;background:#7A8794"></div></div><div class="grupo"><div style="height:25%;background:#122A3F"></div><div style="height:34%;background:#C9A227"></div><div style="height:30%;background:#7A8794"></div></div><div class="grupo"><div style="height:30%;background:#122A3F"></div><div style="height:34%;background:#C9A227"></div><div style="height:34%;background:#7A8794"></div></div><div class="grupo"><div style="height:34%;background:#122A3F"></div><div style="height:38%;background:#C9A227"></div><div style="height:38%;background:#7A8794"></div></div><div class="grupo"><div style="height:25%;background:#122A3F"></div><div style="height:30%;background:#C9A227"></div><div style="height:30%;background:#7A8794"></div></div></div><div class="labels"><span>Plataformas TI</span><span>Peluquería</span><span>Panadería</span><span>Corte</span><span>Estampado</span><span>Mantenimiento</span><span>Mecánica</span><span>Apoyo Admin.</span></div></div>
+</div></div>
+
+<div class="fuente"><div class="fuente-icon">i</div><div><b style="color:#122A3F">Fuente de los datos</b><p>Información estadística oficial del <b>CETPRO Nauta</b>, elaborada con base en los registros académicos institucionales. Los datos corresponden a los periodos lectivos regulares de los años indicados. Los datos de 2026 son preliminares y pueden estar sujetos a actualización.</p></div></div>
+
+</div>
+
+<script>
+function ir(id,btn){document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('activo'));btn.classList.add('activo');}
+</script>
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 CONSULTAS - WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

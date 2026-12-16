@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentos de Gestión - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#EEF3F8;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:linear-gradient(to right,#0A2A5E 0%,#1E4A8A 50%,#A8B8D8 100%);color:white;text-align:center;padding:60px 20px}
+  .hero h1{color:white;font-size:44px;line-height:1.1}
+  .hero p{margin:14px auto 0;max-width:620px;font-size:15px;line-height:1.6;opacity:.92}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 20px 60px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:white;border-radius:28px;padding:32px 28px;box-shadow:0 4px 18px rgba(10,42,94,.07);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(10,42,94,.14)}
+  .icono{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;background:#EEF2FF}
+  .icono.oscuro{background:#0A4DA3}
+  .card h3{font-size:21px;line-height:1.3;margin-bottom:12px;color:#0F2040}
+  .card p{font-size:14px;color:#6B7280;line-height:1.6}
+  .btn-ver{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:#0A4DA3;font-weight:800;font-size:13px;letter-spacing:.3px;text-decoration:none;cursor:pointer}
+  .btn-ver:hover{color:#0A2A5E}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr} .hero h1{font-size:32px} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none}}
+  #modal-doc{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;padding:15px}
+  #modal-doc.open{display:flex}
+  .modal-box{background:#fff;width:100%;max-width:900px;height:88vh;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .modal-head{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0;font-weight:700;font-size:14px;color:#0A2A5E}
+  .modal-head button{border:0;background:#F1F5F9;width:30px;height:30px;border-radius:50%;cursor:pointer}
+  .modal-body{flex:1;background:#F8FAFC;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:14px}
+  .modal-body iframe{width:100%;height:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACION TECNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Peru</div></div></div>
+  <a href="/matricula" class="btn-matricula">Matricula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerarquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnologia de la Informatica</a><a href="/curso/peluqueria">Peluqueria y Barberia</a><a href="/curso/panaderia">Panaderia y Pasteleria</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Basico de Casas y Edificios</a><a href="/curso/mecanica">Mecanica de Motos y Vehiculos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERIA</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia" class="activo">TRANSPARENCIA</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestion</a><a href="/estadisticas">Estadisticas</a><a href="/inversion-recursos">Inversion y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISION</a><div class="dropdown-contenido"><a href="/matricula">Matricula 2026</a><a href="/matricula">Proceso de Matricula</a><a href="/inscripcion">Formulario de Inscripcion</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero">
+  <h1>Documentos de Gestion</h1>
+  <p>Transparencia y acceso a los documentos normativos y operativos que rigen nuestra institucion.</p>
+</section>
+
+<div class="wrap">
+  <div class="grid" id="grid-docs">
+    <div class="card">
+      <div class="icono oscuro"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 3L1 8l11 5 11-5-11-5zM5 10v6c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-6l-7 3.2L5 10z"/></svg></div>
+      <h3>Proyecto Educativo Institucional (PEI)</h3>
+      <p>Documento normativo institucional para consulta pública.</p>
+      <a class="btn-ver" onclick="abrir('PROYECTO EDUCATIVO INSTITUCIONAL (PEI)','/static/documentos/PEI.pdf')">VISUALIZAR DOCUMENTO <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M12 4C5 4 1.5 12 12 20c7 0 10.5-8 0-16zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM7 12h5v5H7z"/></svg></div>
+      <h3>Plan Anual de Trabajo (PAT)</h3>
+      <p>Documento normativo institucional para consulta pública.</p>
+      <a class="btn-ver" onclick="abrir('PLAN ANUAL DE TRABAJO (PAT)','/static/documentos/PAT.pdf')">VISUALIZAR DOCUMENTO <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M12 4C5 4 1.5 12 12 20c7 0 10.5-8 0-16zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5l8-3zm-1 14l5-5-1.4-1.4-3.6 3.6-1.6-1.6L8 13l3 3z"/></svg></div>
+      <h3>Reglamento Interno (RI)</h3>
+      <p>Documento normativo institucional para consulta pública.</p>
+      <a class="btn-ver" onclick="abrir('REGLAMENTO INTERNO (RI)','/static/documentos/reglamento.pdf')">VISUALIZAR DOCUMENTO <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M12 4C5 4 1.5 12 12 20c7 0 10.5-8 0-16zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg></div>
+      <h3>Manual de Perfil de Puestos (MPP)</h3>
+      <p>Documento normativo institucional para consulta pública.</p>
+      <a class="btn-ver" onclick="abrir('MANUAL DE PERFIL DE PUESTOS (MPP)','/static/documentos/perfil.pdf')">VISUALIZAR DOCUMENTO <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M12 4C5 4 1.5 12 12 20c7 0 10.5-8 0-16zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M21 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5zM12 19H5V5h7v14zm9 0h-7V5h7v14z"/></svg></div>
+      <h3>Manual de Proceso Académico (MPA)</h3>
+      <p>Documento normativo institucional para consulta pública.</p>
+      <a class="btn-ver" onclick="abrir('MANUAL DE PROCESO ACADEMICO (MPA)','/static/documentos/procesos.pdf')">VISUALIZAR DOCUMENTO <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A4DA3"><path d="M12 4C5 4 1.5 12 12 20c7 0 10.5-8 0-16zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N. 626, Nauta, Loreto, Peru<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<div id="modal-doc" onclick="if(event.target.id==='modal-doc') cerrarDoc()">
+  <div class="modal-box">
+    <div class="modal-head"><span id="modal-titulo">DOCUMENTO</span><button onclick="cerrarDoc()">X</button></div>
+    <div class="modal-body" id="modal-body">CARGANDO DOCUMENTO...</div>
+  </div>
+</div>
+<script>
+function abrir(titulo, ruta){
+  document.getElementById('modal-titulo').textContent = titulo;
+  document.getElementById('modal-body').innerHTML = '<iframe src="'+ruta+'"></iframe>';
+  document.getElementById('modal-doc').classList.add('open');
+}
+function cerrarDoc(){ document.getElementById('modal-doc').classList.remove('open'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') cerrarDoc(); });
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

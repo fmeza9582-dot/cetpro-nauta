@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro CETPRO - CETPRO Nauta | Aprende Haciendo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#EEF2F7;color:#1F2937;line-height:1.6}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E;line-height:1.15}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(10,42,94,.08)}
+  .header-main .logo{display:flex;align-items:center;gap:14px}
+  .header-main .logo img{width:62px;height:62px;border-radius:14px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .btn-matricula{background:linear-gradient(135deg,#0A2A5E,#0A4DA3);color:white;padding:12px 26px;border-radius:100px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(10,77,163,.35);transition:.2s}
+  .btn-matricula:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,77,163,.45)}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:linear-gradient(135deg,#0A2A5E 0%,#0A4DA3 55%,#0891B2 100%);color:white;text-align:center;padding:58px 20px 52px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:420px;height:420px;background:rgba(255,255,255,.08);border-radius:50%;top:-120px;right:-80px}
+  .hero:after{content:"";position:absolute;width:300px;height:300px;background:rgba(255,255,255,.06);border-radius:50%;bottom:-100px;left:-60px}
+  .hero h1{font-size:42px;color:white;font-weight:900;letter-spacing:-.5px;position:relative}
+  .hero p{margin-top:14px;opacity:.92;max-width:720px;margin-left:auto;margin-right:auto;line-height:1.7;font-size:16px;position:relative}
+  .badge{display:inline-block;background:#FFC107;color:#0A2A5E;font-weight:800;padding:8px 18px;border-radius:100px;margin-bottom:18px;font-size:12px;letter-spacing:1px;box-shadow:0 6px 16px rgba(0,0,0,.2);position:relative}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px}
+  .card{background:white;border:1px solid #E5E7EB;border-radius:20px;padding:32px;margin-bottom:26px;box-shadow:0 10px 30px rgba(10,42,94,.06)}
+  .card h2{font-size:28px;text-align:center;margin-bottom:10px;font-weight:800}
+  .card h2 span{color:#0A4DA3;background:linear-gradient(90deg,#0A4DA3,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:#6B7280;font-size:15px;text-align:center;margin-bottom:24px;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto}
+  .foto-principal{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:16px;display:block;box-shadow:0 12px 30px rgba(0,0,0,.12);background:#EEF2FF}
+  .caption{font-size:13px;color:#6B7280;text-align:center;margin:12px 0 22px;font-weight:600}
+  .info3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}
+  .info-box{border:1px solid #E5E7EB;border-radius:16px;padding:22px;text-align:center;background:linear-gradient(180deg,#F8FAFC,#FFFFFF);transition:.2s}
+  .info-box:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(10,42,94,.1)}
+  .info-box b{font-size:30px;color:#0A2A5E;display:block;line-height:1}
+  .info-box span{font-size:13px;color:#4B5563;display:block;margin-top:6px}
+  .galeria{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .g-item{border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 24px rgba(10,42,94,.06);transition:.25s;display:flex;flex-direction:column}
+  .g-item:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,42,94,.14)}
+  .g-item img{width:100%;height:210px;object-fit:cover;display:block;cursor:pointer;background:#EEF2FF}
+  .g-item div{padding:18px}
+  .g-item h3{font-size:17px;margin-bottom:6px;line-height:1.3}
+  .g-item p{font-size:14px;color:#4B5563;line-height:1.6;min-height:44px}
+  .tag{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;display:inline-block;padding:5px 10px;border-radius:100px;background:#EEF2FF}
+  .c-azul{color:#0A4DA3} .c-rosa{color:#DB2777;background:#FDF2F8} .c-amarillo{color:#D97706;background:#FFFBEB} .c-morado{color:#7C3AED;background:#F5F3FF} .c-verde{color:#059669;background:#ECFDF5} .c-rojo{color:#DC2626;background:#FEF2F2} .c-celeste{color:#0891B2;background:#ECFEFF} .c-naranja{color:#EA580C;background:#FFF7ED}
+  .btn-prog{display:block;text-align:center;background:#0A2A5E;color:white!important;padding:12px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;margin-top:14px;transition:.2s}
+  .btn-prog:hover{background:#0A4DA3;transform:translateY(-1px)}
+  .foto-wrap{position:relative}
+  .etiqueta-aula{position:absolute;top:12px;left:12px;background:white;color:#0A2A5E;font-size:12px;font-weight:800;padding:7px 12px;border-radius:100px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  .botones-aula{display:flex;gap:8px;margin-top:12px}
+  .botones-aula button{flex:1;border:1.5px solid #E5E7EB;background:#F8FAFC;color:#374151;padding:9px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+  .botones-aula button.activo{background:#0A2A5E;color:white;border-color:#0A2A5E;box-shadow:0 6px 14px rgba(10,42,94,.25)}
+  .cta{background:linear-gradient(135deg,#0A2A5E,#0A4DA3);color:white;text-align:center;padding:38px 24px;border-radius:20px;box-shadow:0 16px 36px rgba(10,42,94,.25);position:relative;overflow:hidden}
+  .cta h2{font-size:28px;color:white;font-weight:800}
+  .cta p{margin-top:10px;opacity:.92;line-height:1.7;font-size:15px;max-width:640px;margin-left:auto;margin-right:auto}
+  .btn{display:inline-block;margin-top:20px;background:#FFC107;color:#0A2A5E;text-decoration:none;padding:14px 28px;border-radius:100px;font-weight:800;font-size:14px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+  .btn-wsp{display:inline-block;margin-top:10px;background:#16A34A;color:white;text-decoration:none;padding:14px 24px;border-radius:100px;font-weight:700;font-size:14px;margin-left:10px;box-shadow:0 8px 18px rgba(22,163,74,.35)}
+  footer{background:#071A3A;color:#A5B4D6;text-align:center;padding:30px 20px;font-size:13px;line-height:1.8}
+  footer b{color:white;font-size:15px;letter-spacing:.5px}
+  @media(max-width:700px){.galeria,.info3{grid-template-columns:1fr} .hero h1{font-size:30px} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .foto-principal{max-height:none} .btn-wsp{margin-left:0} .card{padding:22px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo">
+    <img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta">
+    <div>
+      <div style="font-size:10px;color:#6B7280;letter-spacing:1.2px;font-weight:700;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div>
+      <div style="font-size:24px;font-weight:900;color:#0A2A5E;letter-spacing:-.5px;">CETPRO NAUTA</div>
+      <div style="font-size:12px;color:#6B7280;">Nauta • Loreto • Perú</div>
+    </div>
+  </div>
+  <a class="btn-matricula" href="/matricula">Matrícula →</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro" class="activo">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero">
+  <div class="badge">⭐ DESDE NAUTA PARA LORETO</div>
+  <h1>Nuestro CETPRO</h1>
+  <p>Un centro donde se aprende haciendo. Talleres equipados, docentes con experiencia y estudiantes que salen listos para trabajar o emprender.</p>
+</section>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>Bienvenidos al <span>CETPRO Nauta</span></h2>
+    <p class="sub">Centro de Educación Técnico Productiva autorizado por el Ministerio de Educación. Formamos jóvenes y adultos en oficios con alta demanda, con práctica real desde el primer módulo.</p>
+    <img class="foto-principal" src="/static/cetpro-fachada.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Fachada CETPRO Nauta">
+    <p class="caption">📍 Calle Manuel Pacaya N.° 626, Nauta - Loreto - Perú</p>
+    <div class="info3">
+      <div class="info-box"><b>8</b><span>Programas de Estudio</span></div>
+      <div class="info-box"><b>240</b><span>Vacantes 2026</span></div>
+      <div class="info-box"><b>100%</b><span>Práctica en Taller</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Nuestros <span>8 Talleres y Aulas</span></h2>
+    <p class="sub">Estos son los 8 programas donde vas a aprender haciendo.</p>
+    <div class="galeria">
+      <div class="g-item">
+        <div class="foto-wrap" onclick="cambiarAula()">
+          <img id="fotoPlataformas" src="/static/aula-plataformas-1.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Plataformas Aula 1">
+          <span class="etiqueta-aula" id="textoAula">Aula 1 de 2</span>
+        </div>
+        <div>
+          <div class="tag c-azul">Informática • 2 Aulas</div>
+          <h3>Plataformas y Servicios de la Tecnología de la Informática</h3>
+          <p>Computadoras, soporte técnico, ofimática y redes. Aprendes haciendo.</p>
+          <div class="botones-aula">
+            <button id="btn1" class="activo" onclick="verAula(1)">Aula 1</button>
+            <button id="btn2" onclick="verAula(2)">Aula 2</button>
+          </div>
+          <a class="btn-prog" href="/curso/plataformas">Ver programa →</a>
+        </div>
+      </div>
+      <div class="g-item">
+        <img src="/static/foto10.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Taller de Peluquería">
+        <div><div class="tag c-rosa">Peluquería</div><h3>Peluquería y Barbería</h3><p>Cortes, peinados, color y barbería con clientes reales.</p><a class="btn-prog" href="/curso/peluqueria">Ver programa →</a></div>
+      </div>
+      <div class="g-item">
+        <div class="foto-wrap" onclick="cambiarPanaderia()">
+          <img id="fotoPanaderia" src="/static/foto17.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Panadería Foto 1">
+          <span class="etiqueta-aula" id="textoPanaderia">Foto 1 de 2</span>
+        </div>
+        <div>
+          <div class="tag c-amarillo">Panadería • 2 Fotos</div>
+          <h3>Panadería y Pastelería</h3>
+          <p>Panes, tortas y postres que se venden en Nauta.</p>
+          <div class="botones-aula">
+            <button id="btnPan1" class="activo" onclick="verPanaderia(1)">Foto 1</button>
+            <button id="btnPan2" onclick="verPanaderia(2)">Foto 2</button>
+          </div>
+          <a class="btn-prog" href="/curso/panaderia">Ver programa →</a>
+        </div>
+      </div>
+      <div class="g-item">
+        <img src="/static/foto7.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Taller de Corte y Ensamblaje">
+        <div><div class="tag c-morado">Corte</div><h3>Corte y Ensamblaje</h3><p>Cortar, coser y confeccionar prendas de vestir.</p><a class="btn-prog" href="/curso/corte">Ver programa →</a></div>
+      </div>
+      <div class="g-item">
+        <div class="foto-wrap" onclick="cambiarEstampado()">
+          <img id="fotoEstampado" src="/static/foto21.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Estampado Foto 1">
+          <span class="etiqueta-aula" id="textoEstampado">Foto 1 de 3</span>
+        </div>
+        <div>
+          <div class="tag c-verde">Estampado • 3 Fotos</div>
+          <h3>Estampado de Prendas de Vestir</h3>
+          <p>Diseños y estampado de polos, uniformes y ropa.</p>
+          <div class="botones-aula">
+            <button id="btnEst1" class="activo" onclick="verEstampado(1)">Foto 1</button>
+            <button id="btnEst2" onclick="verEstampado(2)">Foto 2</button>
+            <button id="btnEst3" onclick="verEstampado(3)">Foto 3</button>
+          </div>
+          <a class="btn-prog" href="/curso/estampado">Ver programa →</a>
+        </div>
+      </div>
+      <div class="g-item">
+        <img src="/static/foto5.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Taller de Mantenimiento">
+        <div><div class="tag c-rojo">Mantenimiento</div><h3>Mantenimiento Básico de Casas y Edificios</h3><p>Electricidad, gasfitería y pintura. Oficios con trabajo siempre.</p><a class="btn-prog" href="/curso/mantenimiento">Ver programa →</a></div>
+      </div>
+      <div class="g-item">
+        <div class="foto-wrap" onclick="cambiarMecanica()">
+          <img id="fotoMecanica" src="/static/foto15.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Mecánica Foto 1">
+          <span class="etiqueta-aula" id="textoMecanica">Foto 1 de 2</span>
+        </div>
+        <div>
+          <div class="tag c-celeste">Mecánica • 2 Fotos</div>
+          <h3>Mecánica de Motos y Vehículos Afines</h3>
+          <p>Diagnosticar, reparar y mantener motos con práctica real.</p>
+          <div class="botones-aula">
+            <button id="btnMec1" class="activo" onclick="verMecanica(1)">Foto 1</button>
+            <button id="btnMec2" onclick="verMecanica(2)">Foto 2</button>
+          </div>
+          <a class="btn-prog" href="/curso/mecanica">Ver programa →</a>
+        </div>
+      </div>
+      <div class="g-item">
+        <img src="/static/aula-apoyo.jpg" onerror="this.onerror=null;this.src='/static/cetpro-fachada.jpg'" alt="Taller de Apoyo Administrativo">
+        <div><div class="tag c-naranja">Administrativo</div><h3>Apoyo Administrativo</h3><p>Oficina, documentos, atención al cliente y computación.</p><a class="btn-prog" href="/curso/apoyo">Ver programa →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>¿Por qué estudiar <span>aquí?</span></h2>
+    <p class="sub">Tres razones por las que las familias de Nauta eligen al CETPRO.</p>
+    <div class="info3">
+      <div class="info-box"><b>🎓</b><span><b>Sin examen de admisión</b><br>Ingreso directo, solo con tus documentos.</span></div>
+      <div class="info-box"><b>🛠️</b><span><b>Aprendes haciendo</b><br>80% práctica en taller, 20% teoría.</span></div>
+      <div class="info-box"><b>💼</b><span><b>Sales listo para trabajar</b><br>Certificado oficial del MINEDU.</span></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>¿Quieres conocerlo en persona?</h2>
+    <p>Visítanos en Calle Manuel Pacaya N.° 626, Nauta. Lunes a Viernes 8:00 a.m. a 1:00 p.m. O escríbenos por WhatsApp.</p>
+    <a class="btn" href="/inscripcion">Matricularme Ahora</a>
+    <a class="btn-wsp" href="https://wa.me/51931077268?text=Buenas%20tardes,%20quiero%20conocer%20el%20CETPRO%20Nauta.">Consultar por WhatsApp</a>
+  </div>
+
+</div>
+
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+
+<script>
+let aulaActual = 1;
+function verAula(n){
+  aulaActual = n;
+  document.getElementById('fotoPlataformas').src = '/static/aula-plataformas-' + n + '.jpg';
+  document.getElementById('textoAula').textContent = 'Aula ' + n + ' de 2';
+  document.getElementById('btn1').className = n==1 ? 'activo' : '';
+  document.getElementById('btn2').className = n==2 ? 'activo' : '';
+}
+function cambiarAula(){
+  verAula(aulaActual == 1 ? 2 : 1);
+}
+let panActual = 1;
+function verPanaderia(n){
+  panActual = n;
+  document.getElementById('fotoPanaderia').src = n==1 ? '/static/foto17.jpg' : '/static/foto19.jpg';
+  document.getElementById('textoPanaderia').textContent = 'Foto ' + n + ' de 2';
+  document.getElementById('btnPan1').className = n==1 ? 'activo' : '';
+  document.getElementById('btnPan2').className = n==2 ? 'activo' : '';
+}
+function cambiarPanaderia(){
+  verPanaderia(panActual == 1 ? 2 : 1);
+}
+let estActual = 1;
+let fotosEst = ['/static/foto21.jpg','/static/foto20.jpg','/static/foto18.jpg'];
+function verEstampado(n){
+  estActual = n;
+  document.getElementById('fotoEstampado').src = fotosEst[n-1];
+  document.getElementById('textoEstampado').textContent = 'Foto ' + n + ' de 3';
+  document.getElementById('btnEst1').className = n==1 ? 'activo' : '';
+  document.getElementById('btnEst2').className = n==2 ? 'activo' : '';
+  document.getElementById('btnEst3').className = n==3 ? 'activo' : '';
+}
+function cambiarEstampado(){
+  verEstampado(estActual == 3 ? 1 : estActual + 1);
+}
+let mecActual = 1;
+function verMecanica(n){
+  mecActual = n;
+  document.getElementById('fotoMecanica').src = n==1 ? '/static/foto15.jpg' : '/static/foto16.jpg';
+  document.getElementById('textoMecanica').textContent = 'Foto ' + n + ' de 2';
+  document.getElementById('btnMec1').className = n==1 ? 'activo' : '';
+  document.getElementById('btnMec2').className = n==2 ? 'activo' : '';
+}
+function cambiarMecanica(){
+  verMecanica(mecActual == 1 ? 2 : 1);
+}
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

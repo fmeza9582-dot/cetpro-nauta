@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Loco 🚗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(145deg, #101827, #253b55, #152638);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 520px;
+    background: #f4f7fb;
+    color: #1c2938;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px #0008;
+    position: relative;
+}
+
+.header {
+    background: linear-gradient(135deg, #ff8c27, #ed542c);
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+}
+
+.header h1 {
+    font-size: clamp(27px, 7vw, 36px);
+    font-weight: 900;
+    text-shadow: 2px 3px 0 #a93b1e;
+}
+
+.header p {
+    margin-top: 5px;
+    font-size: 13px;
+    opacity: .95;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    padding: 12px;
+    background: #e8edf4;
+}
+
+.stat {
+    text-align: center;
+    padding: 9px 3px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px #0000000c;
+}
+
+.stat span {
+    display: block;
+    font-size: 10px;
+    color: #758397;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.stat strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 3px;
+    color: #26364a;
+}
+
+.stat.lives strong {
+    color: #ed4d4d;
+}
+
+.level-box {
+    padding: 10px 16px 13px;
+    background: white;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.level-name {
+    color: #ed682b;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #e7eaf0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffad37, #f05b2d);
+    border-radius: 20px;
+    transition: width .25s;
+}
+
+.game-area {
+    margin: 12px;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 390px;
+    position: relative;
+    background: #dce7ed;
+    border: 3px solid #c8d5df;
+}
+
+.workshop-sign {
+    height: 65px;
+    background: linear-gradient(90deg, #344b5d, #526b7d, #344b5d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 17px;
+    border-bottom: 5px solid #ffad35;
+    text-shadow: 1px 2px 3px #0008;
+}
+
+.workshop-sign span {
+    margin-right: 8px;
+    font-size: 25px;
+}
+
+.workshop-floor {
+    min-height: 322px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, transparent 48%, #ffffff22 49%, #ffffff22 51%, transparent 52%),
+        repeating-linear-gradient(0deg, #bdcbd1 0px, #bdcbd1 45px, #b2c1c8 46px, #b2c1c8 48px);
+}
+
+.floor-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 11px;
+    color: #526675;
+    font-weight: bold;
+    background: #ffffffa8;
+    border-radius: 8px;
+    padding: 5px 8px;
+    z-index: 1;
+}
+
+.car-lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 70px;
+    bottom: 35px;
+    border-top: 3px dashed #ffffffa8;
+    border-bottom: 3px dashed #ffffffa8;
+}
+
+.exit-zone {
+    position: absolute;
+    right: 0;
+    top: 70px;
+    bottom: 35px;
+    width: 17px;
+    background: repeating-linear-gradient(
+        45deg,
+        #ed4b3d,
+        #ed4b3d 8px,
+        #ffd34e 8px,
+        #ffd34e 16px
+    );
+    opacity: .8;
+}
+
+.car {
+    position: absolute;
+    width: 105px;
+    height: 67px;
+    border-radius: 16px 22px 12px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    cursor: pointer;
+    user-select: none;
+    filter: drop-shadow(0 5px 3px #0003);
+    transition: transform .12s;
+    z-index: 3;
+    border: 3px solid #ffffffa8;
+    touch-action: manipulation;
+}
+
+.car:active {
+    transform: scale(.9);
+}
+
+.car::before,
+.car::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    width: 21px;
+    height: 17px;
+    background: #26313b;
+    border: 3px solid #687783;
+    border-radius: 6px;
+}
+
+.car::before {
+    left: 12px;
+}
+
+.car::after {
+    right: 12px;
+}
+
+.car .car-name {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #26394c;
+    color: white;
+    border-radius: 7px;
+    font-size: 10px;
+    padding: 4px 7px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.car .car-status {
+    position: absolute;
+    bottom: -28px;
+    background: #ffffffd9;
+    color: #273746;
+    border-radius: 7px;
+    font-size: 10px;
+    padding: 3px 6px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.car.danger {
+    animation: shake .25s infinite;
+    outline: 3px solid #f03c32;
+    filter: drop-shadow(0 0 7px #ed352c);
+}
+
+.car.danger .car-status {
+    background: #e94336;
+    color: white;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-3px) rotate(-2deg); }
+    75% { transform: translateX(3px) rotate(2deg); }
+}
+
+.floating {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    color: #159b55;
+    font-size: 25px;
+    font-weight: 900;
+    text-shadow: 0 2px 3px white;
+    animation: floatUp .8s forwards;
+}
+
+@keyframes floatUp {
+    from { opacity: 1; transform: translateY(0) scale(.7); }
+    to { opacity: 0; transform: translateY(-55px) scale(1.3); }
+}
+
+.combo-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffb52e;
+    color: #472d0a;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 12px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0004;
+    z-index: 20;
+    pointer-events: none;
+    animation: pop .45s ease;
+}
+
+@keyframes pop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.level-alert {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ff9c2c, #ed4c2c);
+    color: white;
+    border: 3px solid white;
+    padding: 15px 20px;
+    border-radius: 17px;
+    font-size: 20px;
+    font-weight: 900;
+    z-index: 25;
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+    box-shadow: 0 5px 20px #0005;
+    animation: pop .4s ease;
+    pointer-events: none;
+}
+
+.instructions {
+    text-align: center;
+    padding: 0 15px 13px;
+    font-size: 13px;
+    color: #586a7b;
+    line-height: 1.5;
+}
+
+.instructions strong {
+    color: #e65b2d;
+}
+
+.controls {
+    display: flex;
+    gap: 9px;
+    padding: 0 13px 14px;
+}
+
+.btn {
+    flex: 1;
+    border-radius: 12px;
+    padding: 13px 8px;
+    color: white;
+    font-weight: 900;
+    font-size: 13px;
+    box-shadow: 0 4px 0 #0002;
+    transition: transform .1s;
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #25b66a, #119454);
+}
+
+.back-btn {
+    background: linear-gradient(135deg, #64798d, #42566b);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: #142334eF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.overlay-card {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    background: white;
+    color: #253548;
+    padding: 25px 20px;
+    border-radius: 23px;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.overlay-icon {
+    font-size: 58px;
+    margin-bottom: 8px;
+}
+
+.overlay-card h2 {
+    font-size: 27px;
+    color: #e65d2b;
+    margin-bottom: 8px;
+}
+
+.overlay-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #667587;
+    margin-bottom: 17px;
+}
+
+.overlay-card button {
+    width: 100%;
+    background: linear-gradient(135deg, #ff9b30, #ed552e);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+.overlay-card .secondary {
+    background: #607589;
+}
+
+.loading-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    background: linear-gradient(145deg, #172b40, #344d63);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.loading-content {
+    width: 100%;
+    max-width: 300px;
+}
+
+.loading-snake {
+    font-size: 65px;
+    display: inline-block;
+    animation: snakeLoad 1.1s infinite ease-in-out;
+}
+
+@keyframes snakeLoad {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(.45); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.loading-content h2 {
+    font-size: 25px;
+    margin: 12px 0 7px;
+}
+
+.loading-content p {
+    font-size: 13px;
+    color: #d5e2ef;
+    margin-bottom: 18px;
+}
+
+.loading-track {
+    height: 13px;
+    border-radius: 20px;
+    background: #ffffff2b;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #ffd35b, #ff8738);
+    transition: width .08s linear;
+}
+
+.loading-percent {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 9px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 390px) {
+    body { padding: 7px; }
+    .game-area { margin: 8px; }
+    .workshop-floor { min-height: 300px; }
+    .car { width: 91px; }
+    .stat strong { font-size: 17px; }
+    .btn { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+    <header class="header">
+        <h1>🚗 TALLER LOCO 🔧</h1>
+        <p>¡Repara los carros antes de que se escapen!</p>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <span>⭐ Puntos</span>
+            <strong id="score">0</strong>
+        </div>
+        <div class="stat lives">
+            <span>❤️ Vidas</span>
+            <strong id="lives">❤️❤️❤️</strong>
+        </div>
+        <div class="stat">
+            <span>🏆 Récord</span>
+            <strong id="record">0</strong>
+        </div>
+        <div class="stat">
+            <span>🔥 Combo</span>
+            <strong id="combo">x0</strong>
+        </div>
+    </section>
+
+    <section class="level-box">
+        <div class="level-info">
+            <span id="level">NIVEL 1</span>
+            <span class="level-name" id="difficulty">NORMAL</span>
+            <span id="nextLevel">0 / 10</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="levelProgress"></div>
+        </div>
+    </section>
+
+    <main class="game-area" id="gameArea">
+
+        <div class="workshop-sign">
+            <span>🛠️</span> TALLER MECÁNICO
+        </div>
+
+        <div class="workshop-floor" id="workshopFloor">
+            <div class="floor-label">🚘 ZONA DE REPARACIÓN</div>
+            <div class="car-lane"></div>
+            <div class="exit-zone"></div>
+        </div>
+
+        <div class="overlay" id="startScreen">
+            <div class="overlay-card">
+                <div class="overlay-icon">🚗🔧</div>
+                <h2>¡Taller Loco!</h2>
+                <p>
+                    Los carros están llegando al taller.
+                    ¡Toca cada uno para colocarle sus llantas
+                    antes de que se escape!
+                </p>
+                <button onclick="startGame()">🔧 ¡ABRIR EL TALLER!</button>
+            </div>
+        </div>
+
+        <div class="overlay hidden" id="gameOverScreen">
+            <div class="overlay-card">
+                <div class="overlay-icon">🛞💥</div>
+                <h2>¡Taller cerrado!</h2>
+                <p id="finalMessage">Algunos carros lograron escapar.</p>
+                <p><strong>Puntuación: <span id="finalScore">0</span></strong></p>
+                <p><strong>Récord: <span id="finalRecord">0</span></strong></p>
+                <button onclick="startGame()">🔄 JUGAR DE NUEVO</button>
+                <button class="secondary" onclick="goBack()">🏠 VOLVER AL CURSO</button>
+            </div>
+        </div>
+
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="loading-snake">🐍</div>
+                <h2>Preparando el taller...</h2>
+                <p>Revisando herramientas y llantas</p>
+                <div class="loading-track">
+                    <div class="loading-progress" id="loadingProgress"></div>
+                </div>
+                <div class="loading-percent" id="loadingPercent">0%</div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="instructions">
+        👆 <strong>Toca los carros</strong> para repararlos y ganar puntos.<br>
+        ⚠️ ¡No dejes que lleguen a la salida!
+    </div>
+
+    <div class="controls">
+        <button class="btn start-btn" onclick="startGame()">▶ JUGAR</button>
+        <button class="btn back-btn" onclick="goBack()">🏠 VOLVER AL CURSO</button>
+    </div>
+
+</div>
+
+<script>
+const scoreElement = document.getElementById("score");
+const livesElement = document.getElementById("lives");
+const recordElement = document.getElementById("record");
+const comboElement = document.getElementById("combo");
+const levelElement = document.getElementById("level");
+const difficultyElement = document.getElementById("difficulty");
+const nextLevelElement = document.getElementById("nextLevel");
+const levelProgress = document.getElementById("levelProgress");
+const workshopFloor = document.getElementById("workshopFloor");
+
+const startScreen = document.getElementById("startScreen");
+const gameOverScreen = document.getElementById("gameOverScreen");
+
+const recordKey = "tallerLocoRecord";
+
+let score = 0;
+let lives = 3;
+let combo = 0;
+let level = 1;
+let record = Number(localStorage.getItem(recordKey)) || 0;
+
+let running = false;
+let spawnTimer = null;
+let animationFrame = null;
+let lastTime = 0;
+let spawnElapsed = 0;
+let cars = [];
+let carId = 0;
+let soundEnabled = true;
+
+const carNames = [
+    "Tito", "Rayo", "Turbo", "Chispa", "Max",
+    "Relámpago", "Pistón", "Frenito", "Bolt", "Trueno"
+];
+
+const carColors = [
+    "#ef5350", "#42a5f5", "#66bb6a",
+    "#ab65d6", "#ffad32", "#26a69a",
+    "#ec6b9b", "#718096"
+];
+
+recordElement.textContent = record;
+
+function updateStats() {
+    scoreElement.textContent = score;
+    livesElement.textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+    comboElement.textContent = "x" + combo;
+    recordElement.textContent = record;
+
+    level = Math.floor(score / 10) + 1;
+
+    const progress = score % 10;
+    levelElement.textContent = "NIVEL " + level;
+    nextLevelElement.textContent = progress + " / 10";
+    levelProgress.style.width = (progress * 10) + "%";
+
+    if (level === 1) {
+        difficultyElement.textContent = "NORMAL";
+    } else if (level === 2) {
+        difficultyElement.textContent = "RÁPIDO";
+    } else if (level === 3) {
+        difficultyElement.textContent = "MUY RÁPIDO";
+    } else {
+        difficultyElement.textContent = "¡LOQUÍSIMO!";
+    }
+}
+
+function getSpawnInterval() {
+    return Math.max(550, 1550 - (level - 1) * 180);
+}
+
+function getCarDuration() {
+    return Math.max(2200, 5400 - (level - 1) * 450);
+}
+
+function showLevelAlert() {
+    const alert = document.createElement("div");
+    alert.className = "level-alert";
+    alert.textContent = "🎉 ¡NIVEL NUEVO! 🎉";
+    document.getElementById("gameArea").appendChild(alert);
+
+    setTimeout(() => alert.remove(), 1400);
+}
+
+function showCombo() {
+    if (combo < 3) return;
+
+    const message = document.createElement("div");
+    message.className = "combo-message";
+
+    if (combo >= 10) {
+        message.textContent = "🔥 ¡COMBO INCREÍBLE! x" + combo;
+    } else if (combo >= 5) {
+        message.textContent = "⚡ ¡SÚPER COMBO! x" + combo;
+    } else {
+        message.textContent = "🔥 ¡COMBO x" + combo + "!";
+    }
+
+    document.getElementById("gameArea").appendChild(message);
+    setTimeout(() => message.remove(), 750);
+}
+
+function createCar() {
+    if (!running) return;
+
+    const floorWidth = workshopFloor.clientWidth;
+    const floorHeight = workshopFloor.clientHeight;
+
+    const car = document.createElement("div");
+    car.className = "car";
+
+    const id = ++carId;
+    const name = carNames[Math.floor(Math.random() * carNames.length)];
+    const color = carColors[Math.floor(Math.random() * carColors.length)];
+
+    const maxTop = Math.max(90, floorHeight - 115);
+    const top = 75 + Math.random() * (maxTop - 75);
+
+    car.style.background = color;
+    car.style.left = "-115px";
+    car.style.top = top + "px";
+
+    car.innerHTML = `
+        <span class="car-name">${name}</span>
+        <span>🚗</span>
+        <span class="car-status">¡SIN LLANTAS!</span>
+    `;
+
+    const carData = {
+        id,
+        element: car,
+        name,
+        progress: 0,
+        duration: getCarDuration(),
+        top,
+        width: 105,
+        repaired: false
+    };
+
+    car.addEventListener("pointerdown", function(event) {
+        event.preventDefault();
+        repairCar(carData);
+    });
+
+    workshopFloor.appendChild(car);
+    cars.push(carData);
+}
+
+function repairCar(carData) {
+    if (!running || carData.repaired) return;
+
+    carData.repaired = true;
+    combo++;
+
+    const bonus = combo >= 5 ? 2 : 1;
+    score += bonus;
+
+    const rect = carData.element.getBoundingClientRect();
+    const floorRect = workshopFloor.getBoundingClientRect();
+
+    showFloatingText(
+        rect.left - floorRect.left + rect.width / 2,
+        rect.top - floorRect.top,
+        "+" + bonus + " 🛞"
+    );
+
+    carData.element.innerHTML = `
+        <span class="car-name">${carData.name}</span>
+        <span>🚙</span>
+        <span class="car-status">¡REPARADO!</span>
+    `;
+
+    carData.element.style.background = "#29b66c";
+    carData.element.style.borderColor = "#d8ffe7";
+    carData.element.style.transform = "scale(1.12)";
+
+    const oldLevel = level;
+    updateStats();
+
+    if (level > oldLevel) {
+        showLevelAlert();
+    }
+
+    showCombo();
+
+    if (score > record) {
+        record = score;
+        localStorage.setItem(recordKey, record);
+        recordElement.textContent = record;
+    }
+
+    playSound(650, .07);
+
+    setTimeout(() => {
+        carData.element.remove();
+        cars = cars.filter(car => car.id !== carData.id);
+    }, 250);
+}
+
+function showFloatingText(x, y, text) {
+    const floating = document.createElement("div");
+    floating.className = "floating";
+    floating.textContent = text;
+    floating.style.left = x + "px";
+    floating.style.top = y + "px";
+
+    workshopFloor.appendChild(floating);
+    setTimeout(() => floating.remove(), 850);
+}
+
+function loseLife(carData) {
+    if (carData.repaired) return;
+
+    carData.repaired = true;
+    carData.element.remove();
+
+    cars = cars.filter(car => car.id !== carData.id);
+
+    lives--;
+    combo = 0;
+    updateStats();
+
+    playSound(170, .18);
+
+    if (lives <= 0) {
+        endGame();
+    }
+}
+
+function updateCars(delta) {
+    const floorWidth = workshopFloor.clientWidth;
+
+    cars.forEach(car => {
+        if (car.repaired) return;
+
+        car.progress += delta;
+
+        const ratio = car.progress / car.duration;
+        const carPosition = -115 + (floorWidth + 115) * ratio;
+
+        car.element.style.left = carPosition + "px";
+
+        if (ratio > .72) {
+            car.element.classList.add("danger");
+            car.element.querySelector(".car-status").textContent = "⚠️ ¡SE ESCAPA!";
+        }
+
+        if (ratio >= 1) {
+            loseLife(car);
+        }
+    });
+}
+
+function gameLoop(timestamp) {
+    if (!running) return;
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
+
+    spawnElapsed += delta;
+
+    if (spawnElapsed >= getSpawnInterval()) {
+        spawnElapsed = 0;
+        createCar();
+    }
+
+    updateCars(delta);
+
+    if (running) {
+        animationFrame = requestAnimationFrame(gameLoop);
+    }
+}
+
+function startGame() {
+    clearGame();
+
+    score = 0;
+    lives = 3;
+    combo = 0;
+    level = 1;
+    carId = 0;
+    spawnElapsed = 0;
+    lastTime = 0;
+    running = true;
+
+    updateStats();
+
+    startScreen.classList.add("hidden");
+    gameOverScreen.classList.add("hidden");
+
+    createCar();
+
+    animationFrame = requestAnimationFrame(gameLoop);
+}
+
+function clearGame() {
+    running = false;
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+    }
+
+    if (spawnTimer) {
+        clearInterval(spawnTimer);
+    }
+
+    cars.forEach(car => car.element.remove());
+    cars = [];
+
+    workshopFloor.querySelectorAll(".floating, .combo-message, .level-alert")
+        .forEach(element => element.remove());
+}
+
+function endGame() {
+    running = false;
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+    }
+
+    if (score > record) {
+        record = score;
+        localStorage.setItem(recordKey, record);
+    }
+
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalRecord").textContent = record;
+    document.getElementById("finalMessage").textContent =
+        score >= 50
+        ? "¡Eres el mejor mecánico del taller! 🏆"
+        : "¡Se escaparon demasiados carros! Inténtalo otra vez.";
+
+    gameOverScreen.classList.remove("hidden");
+}
+
+function goBack() {
+    window.location.href = "/";
+}
+
+function playSound(frequency, duration) {
+    if (!soundEnabled) return;
+
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        const context = new AudioContext();
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.value = .06;
+
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        oscillator.start();
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            context.currentTime + duration
+        );
+
+        oscillator.stop(context.currentTime + duration);
+        oscillator.onended = () => context.close();
+    } catch (error) {
+        // El juego continúa aunque el sonido no esté disponible.
+    }
+}
+
+// Pantalla de carga con progreso.
+const loadingScreen = document.getElementById("loadingScreen");
+const loadingProgress = document.getElementById("loadingProgress");
+const loadingPercent = document.getElementById("loadingPercent");
+
+let loadingValue = 0;
+
+const loadingInterval = setInterval(() => {
+    loadingValue += Math.floor(Math.random() * 5) + 2;
+
+    if (loadingValue >= 100) {
+        loadingValue = 100;
+        clearInterval(loadingInterval);
+
+        setTimeout(() => {
+            loadingScreen.classList.add("hidden");
+        }, 350);
+    }
+
+    loadingProgress.style.width = loadingValue + "%";
+    loadingPercent.textContent = loadingValue + "%";
+}, 65);
+
+updateStats();
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

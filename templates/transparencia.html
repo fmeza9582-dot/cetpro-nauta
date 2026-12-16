@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transparencia - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#EEF3F8;color:#1F2937}
+  h1,h2{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:12px}
+  .header-main .logo img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+  .btn-admision{background:#0A4DA3;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:#0A2A5E;color:white;padding:40px}
+  .hero-inner{max-width:1000px;margin:0 auto}
+  .hero .ruta{font-size:12px;opacity:.7;letter-spacing:1px}
+  .hero h1{color:white;font-size:32px;margin-top:10px}
+  .hero p{margin-top:10px;opacity:.9;line-height:1.6;max-width:600px;font-size:14px}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+  .libro{ background:#FEF3C7; border:1px solid #FDE68A; border-radius:16px; padding:20px; display:flex; gap:16px; align-items:center; margin-bottom:24px }
+  .libro .icono{ width:56px; height:56px; background:#F59E0B; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0 }
+  .libro h2{ font-size:18px; color:#92400E }
+  .libro p{ font-size:13px; color:#78350F; margin-top:4px; line-height:1.5 }
+  .btn-libro{ background:#0A2A5E; color:white; padding:12px 20px; border-radius:20px; text-decoration:none; font-weight:700; font-size:13px; white-space:nowrap }
+  .seccion{background:white;border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .seccion h2{font-size:18px;display:flex;gap:10px;align-items:center;margin-bottom:4px}
+  .seccion .sub{font-size:13px;color:#6B7280;margin-bottom:16px}
+  .doc{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #EEF2F7;gap:12px}
+  .doc:first-of-type{border-top:none}
+  .doc-info{display:flex;gap:12px;align-items:center}
+  .doc-info .file{width:40px;height:40px;background:#FEF3C7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .doc-info b{font-size:14px;display:block}
+  .doc-info span{font-size:12px;color:#6B7280}
+  .btn-ver{background:#EEF2F7;color:#1E3A8A;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+  .btn-ver:hover{background:#1E3A8A;color:white}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .info-card{background:#F8FAFF;border:1px solid #DBEAFE;border-radius:12px;padding:18px}
+  .info-card p{font-size:13px;color:#475569;line-height:1.6;margin-top:6px}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr} .topbar,.header-main,.hero{padding-left:16px;padding-right:16px} .menu{display:none} .libro{flex-direction:column;text-align:center} .doc{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. | informes@cetpronauta.edu.pe</div><div>Facebook Instagram YouTube</div></div>
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:10px;color:#6B7280;letter-spacing:1px">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:20px;font-weight:800;color:#0A2A5E">CETPRO NAUTA</div></div></div>
+  <a class="btn-admision" href="/matricula">🎓 Admisión</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia" class="activo">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<section class="hero"><div class="hero-inner"><div class="ruta">🏠 / TRANSPARENCIA</div><h1>Transparencia Institucional</h1><p>Documentos oficiales, normas y servicios del CETPRO Nauta para toda la comunidad educativa.</p></div></section>
+
+<div class="wrap">
+  <div class="libro">
+    <div class="icono">📖</div>
+    <div style="flex:1"><h2>Libro de Reclamaciones</h2><p>¿Tienes una queja o reclamo? Regístralo aquí. Te atenderemos en un máximo de 15 días hábiles según Ley N° 29571.</p></div>
+    <a class="btn-libro" href="/libro-reclamaciones">Ir al Libro →</a>
+  </div>
+
+  <div class="seccion">
+    <h2>📁 Documentos de Gestión</h2><p class="sub">Documentos que rigen el funcionamiento del CETPRO Nauta.</p>
+    <div class="doc"><div class="doc-info"><div class="file">📄</div><div><b>Proyecto Educativo Institucional (PEI)</b><span>Actualizado 2025 - 2026 | PDF</span></div></div><a class="btn-ver" href="/documentos-gestion">Ver →</a></div>
+    <div class="doc"><div class="doc-info"><div class="file">📄</div><div><b>Plan Anual de Trabajo (PAT) 2026</b><span>Actividades y metas del año | PDF</span></div></div><a class="btn-ver" href="/documentos-gestion">Ver →</a></div>
+    <div class="doc"><div class="doc-info"><div class="file">📄</div><div><b>Reglamento Interno (RI)</b><span>Derechos y deberes | PDF</span></div></div><a class="btn-ver" href="/documentos-gestion">Ver →</a></div>
+  </div>
+
+  <div class="seccion">
+    <h2>📜 Resoluciones y Autorización</h2><p class="sub">Respaldo legal de nuestra institución.</p>
+    <div class="doc"><div class="doc-info"><div class="file">📜</div><div><b>Resolución Directoral N° 07265 - Creación CETPRO</b><span>13 de agosto de 2007 | PDF</span></div></div><a class="btn-ver" href="/licenciamiento">Ver →</a></div>
+    <div class="doc"><div class="doc-info"><div class="file">📜</div><div><b>Resolución Directoral N° 003048-2016 - Reconversión</b><span>Cambio a Mecánica Automotriz | PDF</span></div></div><a class="btn-ver" href="/licenciamiento">Ver →</a></div>
+  </div>
+
+  <div class="grid2">
+    <div class="seccion" style="margin-bottom:0">
+      <h2>💰 TUPA y Costos</h2><p class="sub">Trámites y pagos.</p>
+      <div class="doc"><div class="doc-info"><div class="file">💰</div><div><b>TUPA Institucional</b><span>Costos de trámites</span></div></div><a class="btn-ver" href="/tupa">Ver</a></div>
+      <div class="doc"><div class="doc-info"><div class="file">📊</div><div><b>Estadísticas</b><span>Matriculados 2026</span></div></div><a class="btn-ver" href="/estadisticas">Ver</a></div>
+      <div class="doc"><div class="doc-info"><div class="file">🏗️</div><div><b>Inversión y Recursos</b><span>Presupuesto y talleres</span></div></div><a class="btn-ver" href="/inversion-recursos">Ver</a></div>
+    </div>
+    <div class="seccion" style="margin-bottom:0">
+      <h2>📊 Datos Institucionales</h2><p class="sub">Información oficial.</p>
+      <div class="info-card" style="border:none;padding:0;background:white">
+        <p><b>RUC:</b> 20493799275<br><b>Dirección:</b> Calle Manuel Pacaya N.° 626, Nauta, Loreto<br><b>Directora:</b> Lic. Judith Valencia Flores<br><b>Horario:</b> Lunes a Viernes 8:00 a.m. - 1:00 p.m.<br><b>WhatsApp:</b> 931077268</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

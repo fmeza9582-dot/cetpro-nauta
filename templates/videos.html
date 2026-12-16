@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería de Videos - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#1F2937}
+h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+.topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+.header-main .logo{display:flex;align-items:center;gap:15px}
+.header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+.menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+.menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+.dropdown{position:relative}
+.dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 4px 20px rgba(0,0,0,.12);border-radius:8px;min-width:280px;z-index:100;padding:8px 0}
+.dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;color:#333;white-space:normal}
+.dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+.dropdown:hover .dropdown-contenido{display:block}
+.hero{background:#0A2A5E;color:white;padding:55px 40px}
+.hero-inner{max-width:1200px;margin:0 auto}
+.hero small{color:#93C5FD;font-weight:700;font-size:12px;letter-spacing:1px}
+.hero h1{color:white;font-size:38px;margin:10px 0 10px}
+.hero p{max-width:650px;font-size:15px;line-height:1.6;opacity:.9}
+.wrap{max-width:1200px;margin:0 auto;padding:35px 20px 70px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filtros button{background:white;border:1px solid #E5E7EB;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.filtros button.activo{background:#0A2A5E;color:white;border-color:#0A2A5E}
+.filtros button:hover{border-color:#0A2A5E}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.06);border:1px solid #F1F5F9}
+.video-box{padding:12px 12px 0}
+.video-box iframe{width:100%;height:400px;border:0;border-radius:16px;background:#0F172A;display:block}
+.video-box video{width:100%;height:400px;border:0;border-radius:16px;background:#0F172A;display:block;object-fit:cover}
+.badge{display:inline-block;margin:14px 22px 0;background:#0A2A5E;color:white;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.badge.amarillo{background:#F59E0B;color:#1F2937}
+.badge.verde{background:#16A34A}
+.badge.morado{background:#7C3AED}
+.badge.celeste{background:#0284C7}
+.info{padding:10px 22px 22px}
+.info h3{font-size:16px;line-height:1.4;color:#111827;font-weight:700}
+.info p{font-size:13px;color:#6B7280;line-height:1.5;margin-top:7px}
+.info .ver{color:#0A4DA3;font-weight:700;font-size:13px;margin-top:10px;display:block;text-decoration:none}
+#sin-resultados{display:none;text-align:center;padding:40px 20px;color:#6B7280;font-size:14px}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+footer b{color:white}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.menu{display:none}.hero,.topbar,.header-main{padding-left:16px;padding-right:16px}.hero h1{font-size:28px}.video-box iframe,.video-box video{height:460px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main"><div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div><a href="/matricula" class="btn-matricula">Matrícula</a></div>
+<div class="menu"><a href="/">INICIO</a><a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a><div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div><div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div><a href="/noticias">NOTICIAS</a><a href="/nuestro-cetpro">NUESTRO CETPRO</a><div class="dropdown"><a href="/galeria/videos" class="activo">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div><div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div><div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div><a href="/contacto">CONTACTO</a></div>
+
+<section class="hero"><div class="hero-inner"><small>🏠 / GALERÍA / VIDEOS</small><h1>Galería de Videos</h1><p>Revive los momentos más importantes del CETPRO Nauta: aniversario, programas de estudio, prácticas y nuevos programas.</p></div></section>
+
+<div class="wrap">
+  <div class="filtros">
+    <button class="activo" data-filtro="todos">Todos los videos (3)</button>
+    <button data-filtro="aniversario">🎉 Aniversario</button>
+    <button data-filtro="programas">🔧 Programas de Estudio</button>
+    <button data-filtro="nuevos">💻 Nuevos Programas</button>
+  </div>
+  <div class="grid" id="gridVideos">
+
+    <div class="card" data-cat="aniversario">
+      <div class="video-box"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2007595923382636&show_text=false&width=560" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="18° Aniversario CETPRO Nauta"></iframe></div>
+      <span class="badge amarillo">18° ANIVERSARIO</span>
+      <div class="info"><h3>18° Aniversario CETPRO Nauta - Invitación Oficial</h3><p>Celebramos un año formando profesionales técnicos. Elección de Miss y Míster CETPRO Nauta.</p><a class="ver" href="https://www.facebook.com/reel/2007595923382636" target="_blank">▶ Ver en Facebook</a></div>
+    </div>
+
+    <div class="card" data-cat="nuevos programas">
+      <div class="video-box"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1199422942288767&show_text=false&width=560" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="Nuevo Laboratorio CETPRO Nauta"></iframe></div>
+      <span class="badge celeste">NUEVO PROGRAMA</span>
+      <div class="info"><h3>Preparando el Nuevo Laboratorio - Nuevo Programa de Estudio</h3><p>Armando computadoras y preparándonos para la inauguración del nuevo programa de estudio. Seguimos avanzando.</p><a class="ver" href="https://www.facebook.com/reel/1199422942288767" target="_blank">▶ Ver en Facebook</a></div>
+    </div>
+
+    <div class="card" data-cat="aniversario programas">
+      <div class="video-box"><video controls preload="metadata" playsinline src="/static/miss-cetpro.mp4"></video></div>
+      <span class="badge morado">MISS CETPRO</span>
+      <div class="info"><h3>Elección de Miss CETPRO Nauta - Desfile de Aniversario</h3><p>Representantes de todos los programas de estudio desfilando en la celebración de aniversario.</p><a class="ver" href="https://www.facebook.com/reel/2007595923382636" target="_blank">▶ Ver en Facebook</a></div>
+    </div>
+
+  </div>
+  <div id="sin-resultados">No hay videos en esta categoría todavía.</div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<script>
+document.querySelectorAll('.filtros button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filtros button').forEach(function(b){ b.classList.remove('activo'); });
+    btn.classList.add('activo');
+    var f = btn.getAttribute('data-filtro');
+    var visibles = 0;
+    document.querySelectorAll('#gridVideos .card').forEach(function(card){
+      var cats = card.getAttribute('data-cat') || '';
+      var mostrar = (f === 'todos' || cats.indexOf(f) !== -1);
+      card.style.display = mostrar ? '' : 'none';
+      if(mostrar) visibles++;
+    });
+    document.getElementById('sin-resultados').style.display = visibles ? 'none' : 'block';
+  });
+});
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

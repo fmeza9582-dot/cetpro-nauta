@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Dirección - CETPRO Nauta</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:'Segoe UI',sans-serif;background:#eef2f7;margin:0;color:#1e293b}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px}
+  .header{background:linear-gradient(135deg,#0A2A5E,#123a7d);color:white;padding:18px 22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 20px rgba(10,42,94,.25)}
+  .header-left{display:flex;align-items:center;gap:14px}
+  .logo-img{width:64px;height:64px;border-radius:50%;background:white;object-fit:cover;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-shrink:0}
+  .header h1{margin:0;font-size:22px;letter-spacing:.3px}
+  .header p{margin:6px 0 0;opacity:.85;font-size:13px}
+  .header-badge{display:inline-block;background:#F59E0B;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;margin-top:8px}
+  .header-right{display:flex;gap:8px;flex-wrap:wrap}
+  .btn-top{padding:10px 15px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px;color:white;display:inline-flex;align-items:center;gap:5px}
+  .btn-salir{background:white;color:#0A2A5E;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .card .num{font-size:28px;font-weight:900;color:#0A2A5E;line-height:1}
+  .card small{font-size:11px;color:#64748b;font-weight:700;letter-spacing:.5px}
+  .box{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  .buscador{display:flex;gap:8px;flex-wrap:wrap}
+  .buscador input{padding:12px;flex:1;min-width:220px;border-radius:10px;border:1px solid #cbd5e1;outline:none}
+  .buscador input:focus{border-color:#0A2A5E}
+  .buscador select{padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:white}
+  .btn-buscar{padding:12px 18px;background:#0A2A5E;color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+  .btn-excel{padding:12px 16px;background:#16A34A;color:white;border-radius:10px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;min-width:860px}
+  th{padding:12px;text-align:left;background:#0A2A5E;color:white;font-size:12px;letter-spacing:.5px}
+  th:first-child{border-radius:10px 0 0 0}
+  th:last-child{border-radius:0 10px 0 0;text-align:center}
+  td{padding:12px;border-bottom:1px solid #eef2f7;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .badge{color:white;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+  .badge-Pendiente{background:#F59E0B}
+  .badge-Aprobado{background:#16A34A}
+  .badge-Rechazado{background:#DC2626}
+  .btn{padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;display:inline-block;margin:2px}
+  .btn-aprobar{background:#dcfce7;color:#166534}
+  .btn-rechazar{background:#fee2e2;color:#991b1b}
+  .btn-ficha{background:#0A2A5E;color:white}
+  .btn-eliminar{background:#f1f5f9;color:#475569}
+  .footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .footer img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+  @media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)} .header h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="header-left">
+      <img class="logo-img" src="/static/logo.jpg" alt="Insignia CETPRO Nauta">
+      <div>
+        <h1>CETPRO NAUTA</h1>
+        <p>Panel Dirección • Gestión de Matrículas 2026</p>
+        <span class="header-badge">🔒 SOLO DIRECTORA / SECRETARÍA</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="btn-top" style="background:#F59E0B" href="/admin">🔄 Actualizar</a>
+      <a class="btn-top" style="background:#DC2626" href="/admin/limpiar-todo" onclick="return confirm('¿Seguro que quieres BORRAR TODOS los alumnos? Esto no se puede deshacer.')">🧹 Limpiar Todo</a>
+      <a class="btn-salir" href="/admin/salir">Salir 🚪</a>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="num">{{ total }}</div><br><small>TOTAL MATRICULADOS</small></div>
+    <div class="card"><div class="num" style="color:#d97706">{{ pend }}</div><br><small>⏳ PENDIENTES</small></div>
+    <div class="card"><div class="num" style="color:#15803d">{{ aprob }}</div><br><small>✅ APROBADOS</small></div>
+    <div class="card"><div class="num" style="color:#dc2626">{{ rech }}</div><br><small>❌ RECHAZADOS</small></div>
+  </div>
+
+  <div class="box">
+    <form class="buscador" method="GET" action="/admin">
+      <input type="text" name="q" value="{{ q }}" placeholder="🔍 Buscar por nombre, DNI o curso...">
+      <select name="estado">
+        <option value="">Todos los estados</option>
+        <option value="Pendiente" {{ 'selected' if filtro == 'Pendiente' else '' }}>Pendiente</option>
+        <option value="Aprobado" {{ 'selected' if filtro == 'Aprobado' else '' }}>Aprobado</option>
+        <option value="Rechazado" {{ 'selected' if filtro == 'Rechazado' else '' }}>Rechazado</option>
+      </select>
+      <button class="btn-buscar" type="submit">Buscar</button>
+      <a class="btn-excel" href="/admin/exportar">📊 Exportar Excel</a>
+    </form>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th>ALUMNO</th><th>PROGRAMA / TURNO</th><th>DOCUMENTOS</th><th>ESTADO</th><th>ACCIÓN</th></tr>
+      {% for a in alumnos %}
+      <tr>
+        <td><b>{{ a.nombre }}</b><br><small style="color:#64748b">DNI {{ a.dni }} • {{ a.celular }}<br>{{ a.correo }}<br>Ficha {{ a.ficha }}</small></td>
+        <td><b>{{ a.curso }}</b><br><small style="color:#64748b">{{ a.turno_final }}<br>{{ a.fecha_registro }}</small></td>
+        <td style="line-height:2">{% if a.foto %}<a href="/uploads/{{ a.foto }}" target="_blank">📷 Foto</a>{% else %}—{% endif %} {% if a.dni_archivo %}<a href="/uploads/{{ a.dni_archivo }}" target="_blank">🪪 DNI</a>{% else %}—{% endif %} {% if a.certificado %}<a href="/uploads/{{ a.certificado }}" target="_blank">📄 Cert.</a>{% else %}—{% endif %}<br>{% if a.apoderado %}<a href="/uploads/{{ a.apoderado }}" target="_blank">👨‍👩‍👧 Apod.</a>{% else %}—{% endif %}</td>
+        <td style="text-align:center"><span class="badge badge-{{ a.estado }}">{{ a.estado }}</span></td>
+        <td style="text-align:center"><a class="btn btn-aprobar" href="/admin/aprobar/{{ a.dni }}">✓ Aprobar</a><a class="btn btn-rechazar" href="/admin/rechazar/{{ a.dni }}">✕ Rechazar</a><br><a class="btn btn-ficha" href="/ficha/{{ a.dni }}" target="_blank">👁 Ver Ficha</a><a class="btn btn-eliminar" href="/admin/eliminar/{{ a.dni }}" onclick="return confirm('¿Eliminar este alumno?')">🗑 Eliminar</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center;padding:30px;color:#94a3b8">Sin alumnos aún. Cuando alguien se matricule, aparecerá aquí.</td></tr>
+      {% endfor %}
+    </table>
+    </div>
+  </div>
+
+  <p class="footer"><img src="/static/logo.jpg" alt="logo"> CETPRO Nauta © 2026 • Nauta, Loreto - Perú • Panel interno, no compartir clave</p>
+</div>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

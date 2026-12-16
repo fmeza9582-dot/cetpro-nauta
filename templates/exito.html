@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha {{ ficha }} - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#E8ECF1;padding:20px 12px;color:#1A2332}
+.topbar{max-width:830px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:150px;padding:12px 16px;border-radius:8px;font-weight:600;font-size:13px;border:none;cursor:pointer;text-decoration:none;text-align:center;letter-spacing:.2px}
+.btn-p{background:#0A2A5E;color:white}
+.btn-w{background:white;color:#0A2A5E;border:1px solid #D9DEE6}
+.btn-g{background:#14532D;color:white}
+.hoja{max-width:830px;margin:0 auto;background:white;box-shadow:0 12px 40px rgba(15,23,42,.14);border:1px solid #D9DEE6;position:relative;overflow:hidden}
+.hoja:before{content:"CETPRO NAUTA";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:78px;font-weight:800;letter-spacing:8px;color:rgba(10,42,94,.04);white-space:nowrap;pointer-events:none;z-index:0}
+.header{padding:20px 32px 18px;display:flex;align-items:center;gap:18px;border-bottom:3px double #0A2A5E;position:relative;z-index:1}
+.header img{width:70px;height:70px;object-fit:contain}
+.header .inst{flex:1}
+.header .inst small{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#64748B;font-weight:700}
+.header .inst h2{font-family:'Libre Baskerville',serif;font-size:21px;line-height:1.15;color:#0A2A5E;margin-top:3px}
+.header .inst p{font-size:12px;color:#475569;margin-top:4px;line-height:1.5}
+.exp{text-align:right;flex-shrink:0;border-left:1px solid #E2E8F0;padding-left:18px}
+.exp small{font-size:10px;letter-spacing:1.5px;color:#64748B;font-weight:700}
+.exp b{font-family:monospace;font-size:17px;color:#0A2A5E;display:block;margin-top:4px}
+.exp span{display:inline-block;margin-top:8px;background:#0A2A5E;color:white;font-size:10px;font-weight:700;letter-spacing:1px;padding:5px 9px;border-radius:4px}
+.cont{padding:26px 32px 22px;position:relative;z-index:1}
+.titulo{text-align:center;padding-bottom:16px;border-bottom:1px solid #E2E8F0}
+.titulo h1{font-family:'Source Serif 4',serif;font-size:26px;color:#0A2A5E;letter-spacing:.2px}
+.titulo p{font-size:12px;color:#64748B;margin-top:5px}
+.estado{display:inline-flex;align-items:center;gap:8px;margin-top:12px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}
+.estado i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.estado-pendiente{background:#FEF3C7;border:1px solid #FDE68A;color:#92400E}
+.estado-pendiente i{background:#D97706}
+.estado-aprobado{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534}
+.estado-aprobado i{background:#16A34A}
+.estado-rechazado{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+.estado-rechazado i{background:#DC2626}
+.perfil{display:flex;gap:22px;margin-top:20px}
+.foto-box{width:128px;flex-shrink:0;text-align:center}
+.foto{width:128px;height:152px;border:1px solid #CBD5E1;background:#F8FAFC;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:11px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto-box small{font-size:10px;letter-spacing:.8px;color:#94A3B8;display:block;margin-top:6px;text-transform:uppercase}
+.datos{flex:1}
+.datos h3{font-family:'Source Serif 4',serif;font-size:22px;line-height:1.2;text-transform:uppercase}
+.datos .sub{font-size:13px;color:#475569;margin-top:5px}
+.grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #E2E8F0}
+.celda{padding:11px 13px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0}
+.celda:nth-child(2n){border-right:none}.celda:nth-last-child(-n+2){border-bottom:none}
+.celda label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#94A3B8;font-weight:700}
+.celda b{font-size:14px;display:block;margin-top:3px;font-weight:600}
+.celda.full{grid-column:1 / -1;border-right:none}
+.sec{margin-top:20px}
+.sec h4{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#0A2A5E;padding-bottom:7px;border-bottom:1px solid #0A2A5E;margin-bottom:10px}
+.texto{font-size:14px;line-height:1.75;color:#334155;text-align:justify}
+.texto b{color:#0A2A5E}
+.docs{border:1px solid #E2E8F0}
+.doc{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid #E2E8F0}
+.doc:last-child{border-bottom:none}
+.doc .num{width:28px;height:28px;border:1px solid #CBD5E1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0A2A5E;flex-shrink:0}
+.doc b{font-size:13.5px}.doc small{font-size:12px;color:#64748B;display:block}
+.doc .ck{margin-left:auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.ck.ok{background:#ECFDF5;color:#047857}.ck.no{background:#F1F5F9;color:#64748B}
+.obs{margin-top:10px;border:1px solid #E2E8F0;padding:12px 14px;font-size:13px;color:#475569;min-height:44px}
+.obs b{color:#0A2A5E}
+.fecha{text-align:center;margin-top:22px;font-weight:600;font-size:13px;letter-spacing:.3px}
+.firmas{display:flex;gap:20px;align-items:flex-end;margin-top:28px}
+.firma{flex:1;text-align:center;padding-top:46px;border-top:1.2px solid #1A2332}
+.firma b{font-size:12px;display:block;text-transform:uppercase;letter-spacing:.4px}.firma small{font-size:11px;color:#64748B;display:block;margin-top:4px;line-height:1.5}
+.sello-box{text-align:center;flex:0 0 110px}
+.sello{width:88px;height:88px;border:2px solid #0A2A5E;border-radius:50%;margin:0 auto 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#0A2A5E;transform:rotate(-10deg);line-height:1.2}
+.sello img{width:30px;height:30px;border-radius:50%;object-fit:cover;margin-bottom:2px}
+.huella{width:74px;height:92px;border:1px solid #CBD5E1;margin:0 auto;text-align:center;font-size:9px;padding-top:8px;line-height:1.3;color:#64748B}
+.talon{margin-top:22px;border:1px dashed #94A3B8;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;background:#F8FAFC}
+.talon b{font-size:12px;letter-spacing:.6px}.talon span{font-size:12px;color:#64748B}.talon .f{font-family:monospace;font-weight:800;color:#0A2A5E;font-size:14px}
+.pie-final{display:flex;gap:18px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid #E2E8F0}
+.pie-final .txt{flex:1;font-size:11.5px;color:#64748B;line-height:1.65}
+.qr-card{width:148px;flex-shrink:0;border:1px solid #E2E8F0;padding:12px;text-align:center}
+.qr-card img{width:84px;height:84px}
+.qr-card b{font-size:10px;display:block;margin-top:7px;letter-spacing:.8px;color:#0A2A5E}.qr-card small{font-size:11px;color:#64748B;line-height:1.4;display:block;margin-top:3px}
+.pie{padding:12px 32px;background:#F8FAFC;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#64748B}
+@media print{body{background:white;padding:0}.topbar{display:none!important}.hoja{box-shadow:none;border:none}.header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:640px){.perfil{flex-direction:column}.foto-box{margin:0 auto}.grid{grid-template-columns:1fr}.celda{border-right:none}.firmas{flex-wrap:wrap}.qr-card{width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="btn btn-p" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  <a class="btn btn-w" href="/consultar-estado">🔍 Consultar estado</a>
+  <a class="btn btn-g" href="https://wa.me/51931077268?text=Hola%2C%20mi%20ficha%20es%20{{ ficha }}%20y%20mi%20DNI%20es%20{{ dni }}.">💬 WhatsApp Secretaría</a>
+</div>
+<div class="hoja">
+  <div class="header">
+    <img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta">
+    <div class="inst"><small>Ministerio de Educación • UGEL Loreto - Nauta</small><h2>Centro de Educación<br>Técnico Productiva - Nauta</h2><p>Calle Manuel Pacaya N.° 626 — Nauta, Loreto, Perú<br>informes@cetpronauta.edu.pe • 931 077 268</p></div>
+    <div class="exp"><small>N° EXPEDIENTE</small><b>{{ ficha }}</b><span>FUT • 2026</span></div>
+  </div>
+  <div class="cont">
+    <div class="titulo"><h1>Formulario Único de Trámite</h1><p>Ficha de Matrícula 2026 • R.M. N° 026-86-ED • Documento válido con sello y firma de Secretaría</p>
+    {% if estado == 'Aprobado' %}
+      <div class="estado estado-aprobado"><i></i> ✅ MATRÍCULA APROBADA — Verificada por Secretaría</div>
+    {% elif estado == 'Rechazado' %}
+      <div class="estado estado-rechazado"><i></i> ❌ SOLICITUD RECHAZADA — Consultar en Secretaría</div>
+    {% else %}
+      <div class="estado estado-pendiente"><i></i> ⏳ EXPEDIENTE REGISTRADO — Pendiente de verificación por Secretaría</div>
+    {% endif %}
+    </div>
+    <div class="perfil">
+      <div class="foto-box"><div class="foto">{% if foto %}<img src="/uploads/{{ foto }}">{% else %}Sin foto{% endif %}</div><small>Fotografía 3 × 4</small></div>
+      <div class="datos">
+        <h3>{{ nombre }}</h3><div class="sub">DNI {{ dni }} &nbsp;•&nbsp; {{ correo or 'Sin correo' }} &nbsp;•&nbsp; {{ celular or 'Sin celular' }}</div>
+        <div class="grid">
+          <div class="celda full"><label>Programa de Estudio</label><b>{{ curso }}</b></div>
+          <div class="celda"><label>Turno Solicitado</label><b>{{ turno_final or turno or 'Tarde - Noche (2:30 - 7:30 p.m.)' }}</b></div>
+          <div class="celda"><label>Fecha de Registro</label><b>{{ fecha_registro }}</b></div>
+          <div class="celda"><label>Distrito / Provincia</label><b>Nauta / Loreto</b></div>
+          <div class="celda"><label>Modalidad</label><b>Presencial</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec"><h4>01 &nbsp;•&nbsp; Sumilla</h4><div class="texto">Solicita matrícula en el Programa de Estudio de <b>{{ curso }}</b>, turno <b>{{ turno_final or turno or 'Tarde - Noche (2:30 - 7:30 p.m.)' }}</b>, correspondiente al año lectivo 2026.</div></div>
+    <div class="sec"><h4>02 &nbsp;•&nbsp; Fundamento del Pedido</h4><div class="texto">Que, teniendo la necesidad de formarme técnicamente para insertarme en el mundo laboral, fortalecer mis competencias y mejorar mi calidad de vida, solicito a usted, señor Director, se sirva disponer mi matrícula en el Programa de Estudio de <b>{{ curso }}</b>, en el turno de <b>{{ turno_final or turno or 'Tarde - Noche (2:30 - 7:30 p.m.)' }}</b>, correspondiente al año lectivo 2026.<br><br><b>POR LO EXPUESTO:</b><br>Ruego a usted acceder a mi petición por ser de justicia.</div></div>
+    <div class="sec"><h4>03 &nbsp;•&nbsp; Documentos Anexos</h4><div class="docs">
+      <div class="doc"><div class="num">01</div><div><b>Copia del Documento Nacional de Identidad (DNI)</b><small>Anverso y reverso</small></div><span class="ck {% if dni_archivo %}ok{% else %}no{% endif %}">{% if dni_archivo %}✓ RECIBIDO{% else %}○ PENDIENTE{% endif %}</span></div>
+      <div class="doc"><div class="num">02</div><div><b>Fotografía tamaño carnet</b><small>Actual, de frente, fondo claro</small></div><span class="ck {% if foto %}ok{% else %}no{% endif %}">{% if foto %}✓ RECIBIDO{% else %}○ PENDIENTE{% endif %}</span></div>
+      <div class="doc"><div class="num">03</div><div><b>Constancia / Certificado de Estudios</b><small>Secundaria o primaria, según corresponda</small></div><span class="ck {% if certificado %}ok{% else %}no{% endif %}">{% if certificado %}✓ RECIBIDO{% else %}○ PENDIENTE{% endif %}</span></div>
+      <div class="doc"><div class="num">04</div><div><b>DNI del Apoderado</b><small>Obligatorio solo para menores de 18 años</small></div><span class="ck {% if dni_apoderado %}ok{% else %}no{% endif %}">{% if dni_apoderado %}✓ RECIBIDO{% else %}○ NO APLICA{% endif %}</span></div>
+    </div><div class="obs"><b>Observación de Secretaría:</b> &nbsp; _________________________________________________________________________________________________</div></div>
+    <p class="fecha">Nauta, ____ de ____________________ del 2026</p>
+    <div class="firmas">
+      <div class="firma"><b>{{ nombre }}</b><small>DNI: {{ dni }}<br>FIRMA DEL SOLICITANTE</small></div>
+      <div class="sello-box"><div class="sello"><img src="/static/logo.jpg" onerror="this.style.display='none'">CETPRO NAUTA<br>SECRETARÍA</div><small style="font-size:10px;color:#64748B">SELLO OFICIAL</small></div>
+      <div class="firma"><b>Director</b><small>CETPRO Nauta<br>SELLO Y FIRMA</small></div>
+      <div style="flex:0 0 78px"><div class="huella">HUELLA<br>DIGITAL<br><br>Índice<br>Derecho</div></div>
+    </div>
+    <div class="talon"><div><b>✂ &nbsp; TALÓN PARA EL USUARIO — No separar hasta ser sellado</b><br><span>{{ nombre }} • DNI {{ dni }} • {{ curso }}</span></div><div style="text-align:right"><div class="f">{{ ficha }}</div><span>{{ fecha_registro }}</span></div></div>
+    <div class="pie-final">
+      <div class="txt">El presente documento acredita el registro de su expediente. Su validez está sujeta a la verificación documentaria por parte de Secretaría y al sello y firma correspondientes.<br><b>Conserve este documento para la formalización de su matrícula.</b><br>Calle Manuel Pacaya N.° 626, Nauta • 931 077 268 • informes@cetpronauta.edu.pe</div>
+      <div class="qr-card"><img id="qr-ficha" src="" alt="QR"><b>VERIFICAR EN LÍNEA</b><small>Ficha {{ ficha }}<br>Escanee con su celular</small></div>
+    </div>
+  </div>
+  <div class="pie"><span>CETPRO Nauta • UGEL Loreto - Nauta</span><span>FUT 2026 • {{ ficha }}</span></div>
+</div>
+<script>
+  var datosQR = "CETPRO NAUTA | Ficha: {{ ficha }} | DNI: {{ dni }} | {{ nombre }} | {{ curso }} | Verificar: " + window.location.origin + "/consultar-estado";
+  document.getElementById('qr-ficha').src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(datosQR);
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

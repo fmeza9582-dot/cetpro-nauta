@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defiende la PC | Juego</title>
+
+<style>
+:root {
+    --bg: #080d1c;
+    --panel: #111b32;
+    --panel2: #192744;
+    --primary: #48d9ff;
+    --secondary: #8b6cff;
+    --danger: #ff5578;
+    --success: #4ce0a0;
+    --text: #f3f6ff;
+    --muted: #9ba9c7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 10%, #172a51 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #25194c 0, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-x: hidden;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    transition: transform .15s, filter .15s;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.app {
+    width: 100%;
+    max-width: 510px;
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 10px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, #32d7ff, #7560ff);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    box-shadow: 0 8px 30px #35caff35;
+}
+
+.header h1 {
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 950;
+    letter-spacing: -1px;
+}
+
+.header h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    background: #121e36e8;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.stat small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .6px;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font-size: 19px;
+    font-weight: 950;
+}
+
+#score {
+    color: var(--primary);
+}
+
+#level {
+    color: #c1a3ff;
+}
+
+#record {
+    color: #ffd66e;
+}
+
+#lives {
+    color: #ff7794;
+    letter-spacing: 1px;
+    font-size: 15px;
+}
+
+.game-panel {
+    background: linear-gradient(160deg, #14213c, #0d172d);
+    border: 1px solid #ffffff18;
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 20px 55px #0007;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+#levelName {
+    color: var(--primary);
+}
+
+.progress-track {
+    height: 7px;
+    background: #263553;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #36dfff, #9271ff);
+    transition: width .25s;
+}
+
+.arena {
+    position: relative;
+    height: min(59vh, 510px);
+    min-height: 350px;
+    background:
+        linear-gradient(#122444a0 1px, transparent 1px),
+        linear-gradient(90deg, #122444a0 1px, transparent 1px),
+        radial-gradient(ellipse at center, #172b4e, #091326 80%);
+    background-size: 32px 32px, 32px 32px, auto;
+    border: 1px solid #3d5b83;
+    border-radius: 17px;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.arena::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, #36dfff08, transparent 70%, #ff557812);
+}
+
+.arena-top {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    pointer-events: none;
+    font-size: 10px;
+    font-weight: 900;
+    color: #8ca6ca;
+    letter-spacing: 1px;
+}
+
+.computer {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    filter: drop-shadow(0 0 15px #4bdcff70);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.floor-danger {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, #ff5578, transparent);
+    box-shadow: 0 0 18px #ff5578;
+    opacity: .8;
+}
+
+.virus {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #30214f, #191d3b);
+    border: 2px solid #a36dff;
+    box-shadow: 0 0 18px #9c63ff45;
+    cursor: pointer;
+    user-select: none;
+    z-index: 4;
+    animation: virusAppear .2s ease-out;
+    touch-action: manipulation;
+}
+
+.virus .emoji {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.virus .name {
+    font-size: 8px;
+    font-weight: 950;
+    color: #e6d5ff;
+    margin-top: 4px;
+    letter-spacing: .3px;
+}
+
+.virus.warning {
+    border-color: #ff5578;
+    background: linear-gradient(145deg, #55213c, #30172e);
+    box-shadow: 0 0 22px #ff557866;
+    animation: shake .3s infinite;
+}
+
+.virus.boss {
+    width: 76px;
+    height: 76px;
+    border-color: #ffbf52;
+    box-shadow: 0 0 22px #ffbf5270;
+}
+
+.virus.boss .emoji {
+    font-size: 36px;
+}
+
+.virus.boss .name {
+    color: #ffe09a;
+}
+
+@keyframes virusAppear {
+    from { transform: scale(.3) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-3deg); }
+    75% { transform: translateX(3px) rotate(3deg); }
+}
+
+.floating {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    font-weight: 950;
+    font-size: 23px;
+    color: #5effbd;
+    text-shadow: 0 2px 10px #000;
+    animation: floatUp .8s forwards;
+}
+
+.floating.bad {
+    color: #ff6687;
+}
+
+@keyframes floatUp {
+    from { opacity: 1; transform: translateY(0) scale(.8); }
+    to { opacity: 0; transform: translateY(-55px) scale(1.3); }
+}
+
+.combo {
+    text-align: center;
+    height: 25px;
+    margin-top: 8px;
+    color: #ffd66e;
+    font-weight: 950;
+    font-size: 14px;
+    text-shadow: 0 0 12px #ffd66e50;
+}
+
+.message {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 17px;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.main-btn {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 13px;
+    color: #071222;
+    background: linear-gradient(135deg, #45e0ff, #8c7aff);
+    font-size: 14px;
+    box-shadow: 0 7px 18px #4bdcff25;
+}
+
+.secondary-btn {
+    padding: 14px 15px;
+    border-radius: 13px;
+    background: #243451;
+    color: #e8efff;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 13px;
+    color: #7384a5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PANTALLAS */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border-radius: 24px;
+    background: #080d1cf0;
+    backdrop-filter: blur(9px);
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.modal {
+    width: 100%;
+    max-width: 370px;
+    text-align: center;
+    padding: 25px 19px;
+    border-radius: 23px;
+    border: 1px solid #ffffff20;
+    background: linear-gradient(150deg, #1b2b4c, #101a31);
+    box-shadow: 0 20px 55px #0008;
+}
+
+.modal-icon {
+    font-size: 58px;
+    margin-bottom: 10px;
+}
+
+.modal h2 {
+    font-size: 27px;
+    font-weight: 950;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #aab8d3;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.modal .main-btn {
+    width: 100%;
+    margin-top: 7px;
+}
+
+.tips {
+    background: #ffffff09;
+    border: 1px solid #ffffff10;
+    border-radius: 13px;
+    padding: 12px;
+    text-align: left;
+    margin: 14px 0;
+    font-size: 12px;
+    color: #d4def1;
+    line-height: 1.8;
+}
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080d1c;
+    transition: opacity .5s;
+}
+
+.loading-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    width: min(330px, 85%);
+    text-align: center;
+}
+
+.loading-snake {
+    font-size: 55px;
+    display: inline-block;
+    animation: snakeSpin 1.2s linear infinite, snakeShrink 1.2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 16px #42dfff);
+}
+
+@keyframes snakeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes snakeShrink {
+    from { scale: 1; }
+    to { scale: .65; }
+}
+
+.loading-content h2 {
+    margin: 15px 0 7px;
+    font-size: 23px;
+}
+
+.loading-content p {
+    color: #8fa1c2;
+    font-size: 12px;
+}
+
+.loading-track {
+    width: 100%;
+    height: 9px;
+    background: #1e2b46;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 23px;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #35dfff, #8b6cff);
+    border-radius: 20px;
+    transition: width .12s;
+}
+
+.loading-percent {
+    margin-top: 9px;
+    color: #54dfff;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.level-toast {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    top: 43%;
+    transform: translate(-50%, -50%) scale(.7);
+    padding: 15px 23px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #4cddff, #8a6cff);
+    color: #071222;
+    font-size: 20px;
+    font-weight: 950;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.level-toast.show {
+    animation: toastShow 1.5s ease forwards;
+}
+
+@keyframes toastShow {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+}
+
+@media (max-width: 390px) {
+    body { padding: 10px; }
+    .arena { min-height: 330px; }
+    .stat { padding: 8px 3px; }
+    .stat strong { font-size: 16px; }
+    .virus { width: 60px; height: 60px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-snake">🐍</div>
+        <h2>Preparando la defensa...</h2>
+        <p>Activando antivirus y protegiendo tu PC</p>
+        <div class="loading-track">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+        <div class="loading-percent" id="loadingPercent">0%</div>
+    </div>
+</div>
+
+<div class="app">
+
+    <header class="header">
+        <div class="logo">🛡️</div>
+        <h1>DEFIENDE <span>LA PC</span></h1>
+        <p class="subtitle">¡Elimina los virus antes de que infecten tu computadora!</p>
+    </header>
+
+    <div class="stats">
+        <div class="stat">
+            <small>Puntos</small>
+            <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+            <small>Nivel</small>
+            <strong id="level">1</strong>
+        </div>
+        <div class="stat">
+            <small>Vidas</small>
+            <strong id="lives">❤️❤️❤️</strong>
+        </div>
+        <div class="stat">
+            <small>Récord</small>
+            <strong id="record">0</strong>
+        </div>
+    </div>
+
+    <main class="game-panel">
+
+        <div class="level-info">
+            <span id="levelName">🟢 NORMAL</span>
+            <span id="nextLevel">Próximo nivel: 10 pts</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="levelProgress"></div>
+        </div>
+
+        <div class="arena" id="arena">
+            <div class="arena-top">
+                <span>⚠️ ZONA INFECTADA</span>
+                <span id="virusCount">VIRUS: 0</span>
+            </div>
+
+            <div class="computer">💻</div>
+            <div class="floor-danger"></div>
+
+            <div class="level-toast" id="levelToast">
+                ¡NIVEL NUEVO!
+            </div>
+
+            <div class="overlay" id="startOverlay">
+                <div class="modal">
+                    <div class="modal-icon">🛡️</div>
+                    <h2>¡Defiende tu PC!</h2>
+                    <p>Los virus están invadiendo tu computadora. ¡No dejes que lleguen al fondo!</p>
+
+                    <div class="tips">
+                        🦠 Toca los virus para eliminarlos.<br>
+                        ⭐ Cada virus eliminado suma puntos.<br>
+                        🔥 Consigue combos para ganar más.<br>
+                        ❤️ Tienes 3 vidas.<br>
+                        ⚡ Cada 10 puntos subes de nivel.
+                    </div>
+
+                    <button class="main-btn" id="startBtn">¡COMENZAR!</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="gameOverOverlay">
+                <div class="modal">
+                    <div class="modal-icon">💻</div>
+                    <h2>¡PC INFECTADA!</h2>
+                    <p>Los virus lograron superar tu defensa.</p>
+
+                    <div class="tips">
+                        🏆 Puntuación: <strong id="finalScore">0</strong><br>
+                        🚀 Nivel alcanzado: <strong id="finalLevel">1</strong><br>
+                        ⭐ Mejor récord: <strong id="finalRecord">0</strong>
+                    </div>
+
+                    <button class="main-btn" id="restartBtn">🔄 JUGAR DE NUEVO</button>
+                    <button class="secondary-btn" style="width:100%;margin-top:9px" id="courseBtn">← VOLVER AL CURSO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="combo" id="combo"></div>
+        <div class="message" id="message">Prepárate para defender tu computadora.</div>
+
+        <div class="actions">
+            <button class="main-btn" id="pauseBtn">⏸ PAUSAR</button>
+            <button class="secondary-btn" id="exitBtn">← SALIR</button>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Protege tu computadora y demuestra tus reflejos.<br>
+        ¡Cada virus cuenta!
+    </footer>
+
+</div>
+
+<script>
+/* ================================
+   CONFIGURACIÓN DEL JUEGO
+================================ */
+
+const arena = document.getElementById("arena");
+
+const scoreEl = document.getElementById("score");
+const levelEl = document.getElementById("level");
+const livesEl = document.getElementById("lives");
+const recordEl = document.getElementById("record");
+const levelNameEl = document.getElementById("levelName");
+const nextLevelEl = document.getElementById("nextLevel");
+const levelProgressEl = document.getElementById("levelProgress");
+const virusCountEl = document.getElementById("virusCount");
+const comboEl = document.getElementById("combo");
+const messageEl = document.getElementById("message");
+
+const startOverlay = document.getElementById("startOverlay");
+const gameOverOverlay = document.getElementById("gameOverOverlay");
+const levelToast = document.getElementById("levelToast");
+
+let score = 0;
+let level = 1;
+let lives = 3;
+let record = Number(localStorage.getItem("defiendePcRecord")) || 0;
+
+let combo = 0;
+let activeViruses = [];
+let gameRunning = false;
+let paused = false;
+let gameEnded = false;
+
+let spawnTimer = null;
+let animationFrame = null;
+let lastTime = 0;
+let spawnElapsed = 0;
+let virusId = 0;
+
+let elapsedTime = 0;
+
+const virusTypes = [
+    { emoji: "🦠", name: "VIRUS", points: 1 },
+    { emoji: "👾", name: "MALWARE", points: 1 },
+    { emoji: "🐛", name: "GUSANO", points: 1 },
+    { emoji: "💀", name: "TROYANO", points: 2 },
+    { emoji: "👹", name: "PELIGRO", points: 2 },
+    { emoji: "☠️", name: "BICHO", points: 2 }
+];
+
+recordEl.textContent = record;
+
+/* ================================
+   CARGA INICIAL
+================================ */
+
+let load = 0;
+
+const loadingInterval = setInterval(() => {
+    load += Math.floor(Math.random() * 7) + 3;
+
+    if (load >= 100) {
+        load = 100;
+        clearInterval(loadingInterval);
+
+        setTimeout(() => {
+            document.getElementById("loadingScreen").classList.add("hide");
+        }, 350);
+    }
+
+    document.getElementById("loadingProgress").style.width = load + "%";
+    document.getElementById("loadingPercent").textContent = load + "%";
+}, 90);
+
+/* ================================
+   DIFICULTAD
+================================ */
+
+function getLevelName() {
+    if (level <= 2) return "🟢 NORMAL";
+    if (level <= 4) return "🟡 RÁPIDO";
+    if (level <= 6) return "🟠 MUY RÁPIDO";
+    return "🔴 ¡LOQUÍSIMO!";
+}
+
+function getSpawnDelay() {
+    return Math.max(350, 1250 - (level - 1) * 105);
+}
+
+function getVirusSpeed() {
+    return 48 + (level - 1) * 11;
+}
+
+function getVirusDuration() {
+    return Math.max(2400, 6000 - (level - 1) * 320);
+}
+
+function updateLevelDisplay() {
+    levelEl.textContent = level;
+    levelNameEl.textContent = getLevelName();
+
+    const pointsInLevel = score % 10;
+    const progress = pointsInLevel * 10;
+
+    levelProgressEl.style.width = progress + "%";
+
+    const remaining = 10 - pointsInLevel;
+    nextLevelEl.textContent = "Próximo nivel: " + remaining + " pts";
+}
+
+/* ================================
+   INTERFAZ
+================================ */
+
+function updateStats() {
+    scoreEl.textContent = score;
+    livesEl.textContent = "❤️".repeat(Math.max(0, lives)) +
+        "🖤".repeat(Math.max(0, 3 - lives));
+
+    recordEl.textContent = record;
+    virusCountEl.textContent = "VIRUS: " + activeViruses.length;
+
+    updateLevelDisplay();
+}
+
+function setMessage(text) {
+    messageEl.textContent = text;
+}
+
+function showFloating(x, y, text, bad = false) {
+    const item = document.createElement("div");
+    item.className = "floating" + (bad ? " bad" : "");
+    item.textContent = text;
+
+    item.style.left = x + "px";
+    item.style.top = y + "px";
+
+    arena.appendChild(item);
+
+    setTimeout(() => item.remove(), 850);
+}
+
+/* ================================
+   APARICIÓN DE VIRUS
+================================ */
+
+function spawnVirus() {
+    if (!gameRunning || paused || gameEnded) return;
+
+    const type = virusTypes[Math.floor(Math.random() * virusTypes.length)];
+
+    const virus = document.createElement("div");
+    const id = ++virusId;
+
+    const isBoss = level >= 5 && Math.random() < 0.13;
+
+    virus.className = "virus" + (isBoss ? " boss" : "");
+    virus.dataset.id = id;
+
+    const emoji = isBoss ? "👿" : type.emoji;
+    const name = isBoss ? "JEFE" : type.name;
+    const points = isBoss ? 4 : type.points;
+
+    virus.innerHTML = `
+        <span class="emoji">${emoji}</span>
+        <span class="name">${name}</span>
+    `;
+
+    const arenaWidth = arena.clientWidth;
+    const virusWidth = isBoss ? 76 : 66;
+
+    const maxX = Math.max(5, arenaWidth - virusWidth - 8);
+    const x = 5 + Math.random() * (maxX - 5);
+
+    const startY = 35;
+
+    virus.style.left = x + "px";
+    virus.style.top = startY + "px";
+
+    const duration = getVirusDuration() * (isBoss ? 1.15 : 1);
+
+    const virusData = {
+        id,
+        element: virus,
+        x,
+        y: startY,
+        speed: getVirusSpeed() * (isBoss ? 0.78 : 1),
+        points,
+        duration,
+        age: 0,
+        warning: false,
+        dead: false,
+        isBoss
+    };
+
+    activeViruses.push(virusData);
+    arena.appendChild(virus);
+
+    virus.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        destroyVirus(virusData);
+    });
+
+    updateStats();
+}
+
+/* ================================
+   ELIMINAR VIRUS
+================================ */
+
+function destroyVirus(virus) {
+    if (!gameRunning || paused || gameEnded || virus.dead) return;
+
+    virus.dead = true;
+
+    const rect = virus.element.getBoundingClientRect();
+    const arenaRect = arena.getBoundingClientRect();
+
+    const x = rect.left - arenaRect.left + rect.width / 2;
+    const y = rect.top - arenaRect.top;
+
+    virus.element.remove();
+
+    activeViruses = activeViruses.filter(v => v.id !== virus.id);
+
+    combo++;
+
+    let bonus = virus.points;
+
+    if (combo >= 3) bonus += 1;
+    if (combo >= 6) bonus += 2;
+    if (combo >= 10) bonus += 3;
+
+    score += bonus;
+
+    showFloating(x, y, "+" + bonus);
+
+    if (combo >= 3) {
+        comboEl.textContent = "🔥 COMBO x" + combo + "!";
+    } else {
+        comboEl.textContent = "";
+    }
+
+    if (virus.isBoss) {
+        setMessage("¡Excelente! Eliminaste al virus jefe.");
+    } else {
+        const messages = [
+            "¡Virus eliminado!",
+            "¡Buena defensa!",
+            "¡Tu PC está protegida!",
+            "¡Sigue así!",
+            "¡Excelente reflejo!"
+        ];
+
+        setMessage(messages[Math.floor(Math.random() * messages.length)]);
+    }
+
+    checkRecord();
+    checkLevel();
+    updateStats();
+}
+
+/* ================================
+   NIVEL NUEVO
+================================ */
+
+function checkLevel() {
+    const newLevel = Math.floor(score / 10) + 1;
+
+    if (newLevel > level) {
+        level = newLevel;
+
+        levelToast.textContent = "⚡ ¡NIVEL " + level + "!";
+        levelToast.classList.remove("show");
+
+        void levelToast.offsetWidth;
+        levelToast.classList.add("show");
+
+        setMessage("¡La invasión está aumentando!");
+
+        // Pequeña pausa de aparición para anunciar el nivel.
+        spawnElapsed = 0;
+    }
+}
+
+/* ================================
+   RÉCORD
+================================ */
+
+function checkRecord() {
+    if (score > record) {
+        record = score;
+        localStorage.setItem("defiendePcRecord", record);
+        recordEl.textContent = record;
+    }
+}
+
+/* ================================
+   VIRUS QUE LLEGAN AL FONDO
+================================ */
+
+function missVirus(virus) {
+    if (virus.dead) return;
+
+    virus.dead = true;
+    virus.element.remove();
+
+    activeViruses = activeViruses.filter(v => v.id !== virus.id);
+
+    lives--;
+    combo = 0;
+
+    comboEl.textContent = "";
+    livesEl.textContent = "❤️".repeat(Math.max(0, lives)) +
+        "🖤".repeat(Math.max(0, 3 - lives));
+
+    showFloating(virus.x, arena.clientHeight - 80, "¡INFECTADA!", true);
+
+    setMessage("¡Un virus llegó a tu computadora!");
+
+    arena.style.filter = "brightness(1.4)";
+    setTimeout(() => arena.style.filter = "", 140);
+
+    updateStats();
+
+    if (lives <= 0) {
+        endGame();
+    }
+}
+
+/* ================================
+   MOVIMIENTO
+================================ */
+
+function gameLoop(timestamp) {
+    if (!gameRunning || paused || gameEnded) return;
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
+
+    const seconds = delta / 1000;
+
+    elapsedTime += delta;
+    spawnElapsed += delta;
+
+    const spawnDelay = getSpawnDelay();
+
+    if (spawnElapsed >= spawnDelay) {
+        spawnElapsed = 0;
+        spawnVirus();
+
+        // En niveles altos pueden aparecer varios virus.
+        if (level >= 4 && Math.random() < 0.22) {
+            setTimeout(() => {
+                if (gameRunning && !paused && !gameEnded) {
+                    spawnVirus();
+                }
+            }, 180);
+        }
+    }
+
+    const floor = arena.clientHeight - 92;
+
+    [...activeViruses].forEach(virus => {
+        if (virus.dead) return;
+
+        virus.age += delta;
+        virus.y += virus.speed * seconds;
+
+        virus.element.style.top = virus.y + "px";
+
+        const remaining = virus.duration - virus.age;
+
+        if (remaining <= 1200 && !virus.warning) {
+            virus.warning = true;
+            virus.element.classList.add("warning");
+        }
+
+        if (virus.y >= floor) {
+            missVirus(virus);
+        }
+    });
+
+    updateStats();
+
+    if (gameRunning && !paused && !gameEnded) {
+        animationFrame = requestAnimationFrame(gameLoop);
+    }
+}
+
+/* ================================
+   INICIAR JUEGO
+================================ */
+
+function startGame() {
+    score = 0;
+    level = 1;
+    lives = 3;
+    combo = 0;
+    virusId = 0;
+    spawnElapsed = 0;
+    elapsedTime = 0;
+
+    activeViruses.forEach(v => v.element.remove());
+    activeViruses = [];
+
+    gameEnded = false;
+    paused = false;
+    gameRunning = true;
+    lastTime = 0;
+
+    startOverlay.classList.add("hidden");
+    gameOverOverlay.classList.add("hidden");
+
+    document.getElementById("pauseBtn").textContent = "⏸ PAUSAR";
+
+    comboEl.textContent = "";
+    setMessage("¡La defensa ha comenzado!");
+
+    updateStats();
+
+    cancelAnimationFrame(animationFrame);
+    animationFrame = requestAnimationFrame(gameLoop);
+}
+
+/* ================================
+   PAUSAR Y REANUDAR
+================================ */
+
+function togglePause() {
+    if (!gameRunning || gameEnded) return;
+
+    paused = !paused;
+
+    if (paused) {
+        cancelAnimationFrame(animationFrame);
+        document.getElementById("pauseBtn").textContent = "▶ CONTINUAR";
+        setMessage("Juego pausado. Respira y prepárate.");
+    } else {
+        lastTime = 0;
+        document.getElementById("pauseBtn").textContent = "⏸ PAUSAR";
+        setMessage("¡Continúa defendiendo tu PC!");
+        animationFrame = requestAnimationFrame(gameLoop);
+    }
+}
+
+/* ================================
+   FINALIZAR PARTIDA
+================================ */
+
+function endGame() {
+    gameRunning = false;
+    gameEnded = true;
+    paused = false;
+
+    cancelAnimationFrame(animationFrame);
+
+    activeViruses.forEach(v => v.element.remove());
+    activeViruses = [];
+
+    checkRecord();
+    updateStats();
+
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLevel").textContent = level;
+    document.getElementById("finalRecord").textContent = record;
+
+    document.getElementById("pauseBtn").textContent = "⏸ PAUSAR";
+
+    gameOverOverlay.classList.remove("hidden");
+}
+
+/* ================================
+   SALIR
+================================ */
+
+function exitGame() {
+    if (gameRunning && !gameEnded) {
+        const confirmExit = confirm("¿Seguro que deseas salir de la partida?");
+        if (!confirmExit) return;
+    }
+
+    gameRunning = false;
+    paused = false;
+    gameEnded = true;
+
+    cancelAnimationFrame(animationFrame);
+
+    window.location.href = "/";
+}
+
+/* ================================
+   BOTONES
+================================ */
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("restartBtn").addEventListener("click", startGame);
+document.getElementById("pauseBtn").addEventListener("click", togglePause);
+document.getElementById("exitBtn").addEventListener("click", exitGame);
+document.getElementById("courseBtn").addEventListener("click", () => {
+    window.location.href = "/";
+});
+
+/* ================================
+   EVITAR MENÚ CONTEXTUAL
+================================ */
+
+arena.addEventListener("contextmenu", event => {
+    event.preventDefault();
+});
+
+/* ================================
+   ESTADO INICIAL
+================================ */
+
+updateStats();
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Vocacional - Descubre tu Carrera - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#FFF7ED;color:#1F2937}
+  h1,h2{font-family:'Montserrat',sans-serif}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .wrap{padding:24px 20px 40px}
+  .caja{max-width:650px;margin:0 auto;background:white;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .caja h1{text-align:center;color:#7C2D12;margin:0 0 5px;font-size:28px} .sub{text-align:center;color:#666;margin-bottom:20px;font-size:14px}
+  .barra{height:12px;background:#FDE68A;border-radius:20px;overflow:hidden;margin-bottom:20px}
+  #progreso{height:100%;width:10%;background:#F97316;transition:.3s}
+  #contador{text-align:center;color:#888;font-size:13px;margin-bottom:14px}
+  .pregunta{font-size:21px;font-weight:bold;color:#111;margin-bottom:18px;line-height:1.4}
+  .opcion{display:block;width:100%;text-align:left;background:#FFF7ED;border:2px solid #FDBA74;border-radius:12px;padding:14px;margin-bottom:10px;font-size:17px;cursor:pointer;font-family:inherit}
+  .opcion:hover{background:#F97316;color:white;border-color:#F97316}
+  #resultado{display:none;text-align:center}
+  #resultado h2{font-size:28px;color:#7C2D12;line-height:1.3}
+  #emoji{font-size:70px}
+  #descResultado{font-size:18px;color:#444;line-height:1.6;margin-top:10px}
+  .btn{display:inline-block;background:#F97316;color:white;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:bold;margin:8px 4px;font-size:14px}
+  .btn2{background:#1E293B}
+  .volver{ display:block;text-align:center;margin-top:18px;color:#666;text-decoration:none;font-size:14px}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px 20px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:700px){.topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .caja{padding:22px 18px} .pregunta{font-size:19px} .opcion{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a class="btn-matricula" href="/matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800" class="activo">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="wrap">
+<div class="caja">
+  <div id="juego">
+    <h1>🎯 Test Vocacional</h1>
+    <p class="sub">Responde 10 preguntas y descubre tu carrera ideal</p>
+    <div class="barra"><div id="progreso"></div></div>
+    <p id="contador">Pregunta 1 de 10</p>
+    <div class="pregunta" id="textoPregunta"></div>
+    <div id="opciones"></div>
+  </div>
+
+  <div id="resultado">
+    <div id="emoji">🎓</div>
+    <h2 id="tituloResultado"></h2>
+    <p id="descResultado"></p>
+    <a id="btnJuego" class="btn" href="#">🎮 Jugar el juego de esta carrera</a><br>
+    <a id="btnCurso" class="btn btn2" href="#">📚 Ver información de la carrera</a><br>
+    <a class="btn" href="/juego" style="background:#059669">🔄 Hacer el test otra vez</a>
+    <a class="volver" href="/">← Volver al inicio</a>
+  </div>
+</div>
+</div>
+
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe</footer>
+
+<script>
+const carreras = {
+  peluqueria:{nombre:"PELUQUERÍA Y BARBERÍA",emoji:"💇‍♀️",desc:"Te gusta la belleza, el estilo y hacer sentir bien a las personas. ¡Eres creativa y con mucho estilo!",curso:"peluqueria",juego:"peluqueria"},
+  plataformas:{nombre:"PLATAFORMAS Y SERVICIOS DE LA TECNOLOGÍA DE LA INFORMÁTICA",emoji:"💻",desc:"Te gusta la tecnología, las computadoras y crear cosas digitales. ¡Tu futuro es digital!",curso:"plataformas",juego:"plataformas"},
+  panaderia:{nombre:"PANADERÍA Y PASTELERÍA",emoji:"🍞",desc:"Te gusta cocinar, crear sabores y hacer cosas con tus manos. ¡Tienes manos mágicas para lo dulce y salado!",curso:"panaderia",juego:"panaderia"},
+  corte:{nombre:"CORTE Y ENSAMBLAJE",emoji:"✂️",desc:"Te gusta la moda, coser y crear ropa única. ¡Tienes ojo para el diseño!",curso:"corte",juego:"corte"},
+  estampado:{nombre:"ESTAMPADO DE PRENDAS DE VESTIR",emoji:"🎨",desc:"Te gusta dibujar, los colores y personalizar cosas. ¡Eres súper artística!",curso:"estampado",juego:"estampado"},
+  mantenimiento:{nombre:"MANTENIMIENTO BÁSICO DE CASAS Y EDIFICIOS",emoji:"🔧",desc:"Te gusta arreglar, desarmar y hacer que todo funcione. ¡Eres muy práctica y habilidosa!",curso:"mantenimiento",juego:"mantenimiento"},
+  mecanica:{nombre:"MECÁNICA DE MOTOS Y VEHÍCULOS AFINES",emoji:"🏍️",desc:"Te gustan las motos, los motores y la velocidad. ¡Naciste para la mecánica!",curso:"mecanica",juego:"mecanica"},
+  apoyo:{nombre:"APOYO ADMINISTRATIVO",emoji:"🏢",desc:"Te gusta ayudar, organizar y trabajar en equipo en una oficina. ¡Eres ordenada y muy responsable!",curso:"apoyo",juego:"apoyo"}
+};
+
+const preguntas = [
+  {t:"1. ¿Qué te gusta más hacer en tu tiempo libre?", o:[
+    {txt:"💇‍♀️ Peinar, maquillar o arreglar a mis amigas", c:"peluqueria"},
+    {txt:"💻 Estar en la computadora o el celular", c:"plataformas"},
+    {txt:"🍞 Cocinar o hacer postres", c:"panaderia"},
+    {txt:"🏍️ Ver motos, carros o desarmar cosas", c:"mecanica"}]},
+  {t:"2. ¿Qué curso te gustaba más en el colegio?", o:[
+    {txt:"🎨 Arte", c:"estampado"},
+    {txt:"✂️ Manualidades / costura", c:"corte"},
+    {txt:"🔧 Educación para el trabajo", c:"mantenimiento"},
+    {txt:"🏢 Comunicación / ayudar a otros", c:"apoyo"}]},
+  {t:"3. ¿Cómo te ves trabajando en el futuro?", o:[
+    {txt:"💇‍♀️ En un salón de belleza, con clientes felices", c:"peluqueria"},
+    {txt:"💻 En una oficina con computadora, creando páginas", c:"plataformas"},
+    {txt:"🍞 En mi propia panadería, con olor a pan rico", c:"panaderia"},
+    {txt:"🏍️ En un taller, arreglando motos", c:"mecanica"}]},
+  {t:"4. Si te regalan S/ 100, ¿en qué lo gastarías?", o:[
+    {txt:"🎨 En pinturas, polos para estampar", c:"estampado"},
+    {txt:"✂️ En telas, hilos y una máquina de coser", c:"corte"},
+    {txt:"🔧 En herramientas para arreglar cosas", c:"mantenimiento"},
+    {txt:"🏢 En útiles para organizar una oficina", c:"apoyo"}]},
+  {t:"5. ¿Qué video te quedas viendo en TikTok?", o:[
+    {txt:"💇‍♀️ Cambios de look y peinados", c:"peluqueria"},
+    {txt:"💻 Trucos de computadoras y apps", c:"plataformas"},
+    {txt:"🍞 Recetas de tortas y panes", c:"panaderia"},
+    {txt:"🏍️ Motos tuneadas y motores", c:"mecanica"}]},
+  {t:"6. ¿Qué te dicen tus amigos que haces muy bien?", o:[
+    {txt:"🎨 Dibujar y combinar colores", c:"estampado"},
+    {txt:"✂️ Arreglar ropa o hacer cosas con tela", c:"corte"},
+    {txt:"🔧 Arreglar enchufes, puertas, todo", c:"mantenimiento"},
+    {txt:"🏢 Organizar, ayudar y explicar", c:"apoyo"}]},
+  {t:"7. ¿Qué te gustaría aprender YA?", o:[
+    {txt:"💇‍♀️ A hacer cortes modernos y tintes", c:"peluqueria"},
+    {txt:"💻 A hacer páginas web y usar programas", c:"plataformas"},
+    {txt:"🍞 A hacer panes y tortas para vender", c:"panaderia"},
+    {txt:"🏍️ A arreglar un motor", c:"mecanica"}]},
+  {t:"8. ¿En qué trabajo serías más feliz?", o:[
+    {txt:"🎨 Diseñando polos y estampados", c:"estampado"},
+    {txt:"✂️ Haciendo vestidos y ropa", c:"corte"},
+    {txt:"🔧 Haciendo mantenimiento en casas y locales", c:"mantenimiento"},
+    {txt:"🏢 Atendiendo en una oficina y ayudando gente", c:"apoyo"}]},
+  {t:"9. ¿Qué es lo que más te gusta de un trabajo?", o:[
+    {txt:"💇‍♀️ Que cada día sea diferente y creativo", c:"peluqueria"},
+    {txt:"💻 Que sea con tecnología y sin ensuciarme", c:"plataformas"},
+    {txt:"🍞 Que pueda hacer cosas ricas con mis manos", c:"panaderia"},
+    {txt:"🏍️ Que sea con máquinas y herramientas", c:"mecanica"}]},
+  {t:"10. Si mañana abres tu negocio, ¿qué sería?", o:[
+    {txt:"🎨 Mi tienda de polos personalizados", c:"estampado"},
+    {txt:"✂️ Mi taller de costura", c:"corte"},
+    {txt:"🔧 Mi servicio de mantenimiento", c:"mantenimiento"},
+    {txt:"🏢 Mi oficina de apoyo y servicios", c:"apoyo"}]}
+];
+
+let actual = 0;
+let puntos = {};
+for(let k in carreras) puntos[k]=0;
+
+function mostrar(){
+  const p = preguntas[actual];
+  document.getElementById('textoPregunta').innerText = p.t;
+  document.getElementById('contador').innerText = `Pregunta ${actual+1} de 10`;
+  document.getElementById('progreso').style.width = ((actual)/10*100)+'%';
+  const div = document.getElementById('opciones');
+  div.innerHTML = '';
+  p.o.forEach(op=>{
+    const b = document.createElement('button');
+    b.className='opcion'; b.innerText=op.txt;
+    b.onclick=()=>{ puntos[op.c]++; actual++; if(actual<preguntas.length) mostrar(); else terminar(); };
+    div.appendChild(b);
+  });
+}
+function terminar(){
+  let mejor='peluqueria', max=-1;
+  for(let k in puntos){ if(puntos[k]>max){max=puntos[k]; mejor=k;} }
+  const c = carreras[mejor];
+  document.getElementById('juego').style.display='none';
+  document.getElementById('resultado').style.display='block';
+  document.getElementById('emoji').innerText=c.emoji;
+  document.getElementById('tituloResultado').innerText='¡Tu carrera ideal es: '+c.nombre+'!';
+  document.getElementById('descResultado').innerText=c.desc;
+  document.getElementById('btnJuego').href='/juego/'+c.juego;
+  document.getElementById('btnCurso').href='/curso/'+c.curso;
+}
+mostrar();
+</script>
+</body>
+</html>

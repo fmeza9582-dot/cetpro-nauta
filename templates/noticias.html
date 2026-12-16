@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noticias - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .btn-matricula:hover{background:#0A4DA3}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;color:#333;text-align:left;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:linear-gradient(135deg,#0A2A5E 0%,#0A4DA3 100%);color:white;padding:60px 40px}
+  .hero-inner{max-width:1100px;margin:0 auto}
+  .hero-inner small{color:#93C5FD;font-size:12px;letter-spacing:1px;font-weight:700}
+  .hero h1{color:white;font-size:42px;margin:12px 0}
+  .hero p{max-width:520px;font-size:15px;line-height:1.6;color:#D6E2FF}
+  .barra{background:white;padding:18px 40px;border-bottom:1px solid #E5E7EB}
+  .barra-inner{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .barra-inner input{flex:1;min-width:220px;padding:11px 16px;border:1px solid #E5E7EB;border-radius:20px;font-size:14px;outline:none;background:#F8FAFC}
+  .barra-inner input:focus{border-color:#0A4DA3;background:white}
+  .btn-todas{background:#0A2A5E;color:white;border:none;padding:9px 18px;border-radius:20px;font-weight:700;font-size:13px;cursor:pointer}
+  .btn-general{background:#F1F5F9;color:#475569;border:none;padding:9px 18px;border-radius:20px;font-weight:600;font-size:13px;cursor:pointer}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  .conteo{color:#64748B;font-size:14px;margin-bottom:20px}
+  .conteo b{color:#0A2A5E}
+  .destacado{display:flex;background:#0A2A5E;color:white;border-radius:20px;overflow:hidden;margin-bottom:30px;text-decoration:none;box-shadow:0 10px 30px rgba(10,42,94,.25)}
+  .destacado img{width:48%;object-fit:cover;min-height:300px;background:#1E4A8A}
+  .destacado-texto{padding:32px;flex:1}
+  .badge{display:inline-block;background:#1E4A8A;color:white;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800}
+  .badge2{background:white;color:#0A2A5E}
+  .destacado-texto h2{color:white;font-size:26px;line-height:1.25;margin:16px 0 12px;text-transform:uppercase}
+  .destacado-texto p{font-size:14px;line-height:1.6;color:#D6E2FF}
+  .destacado-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:#D6E2FF}
+  .btn-blanco{background:white;color:#0A2A5E;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .grid.oculto{display:none}
+  .card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);text-decoration:none;display:block;transition:.2s;border:1px solid #F1F5F9}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.10)}
+  .card-img{position:relative;overflow:hidden;background:#EEF2FF}
+  .card-img img{width:100%;height:210px;object-fit:cover;display:block;transition:.3s}
+  .card:hover .card-img img{transform:scale(1.05)}
+  .badge-general{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:#1F2937;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+  .card-body{padding:16px 20px 18px}
+  .fecha{font-size:12px;color:#94A3B8}
+  .card-body h3{font-size:15px;line-height:1.4;color:#111827;margin:10px 0 8px;text-transform:uppercase}
+  .card-body p{font-size:13px;color:#6B7280;line-height:1.5}
+  .leer-noticia{color:#0A4DA3;font-weight:700;font-size:13px;margin-top:14px;border-top:1px solid #F1F5F9;padding-top:12px}
+  .sin-resultados{display:none;text-align:center;padding:40px 20px;color:#64748B;font-size:14px}
+  .paginacion{display:flex;justify-content:center;gap:10px;margin-top:35px;align-items:center}
+  .paginacion button{width:38px;height:38px;border-radius:50%;border:1px solid #E5E7EB;background:white;color:#475569;font-weight:700;cursor:pointer;font-size:14px}
+  .paginacion button.activo{background:#0A2A5E;color:white;border-color:#0A2A5E}
+  .paginacion button:disabled{opacity:.4;cursor:not-allowed}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr} .destacado{flex-direction:column} .destacado img{width:100%}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr} .topbar,.header-main,.hero,.barra{padding-left:16px;padding-right:16px} .hero h1{font-size:30px} .destacado-texto{padding:22px} .menu{gap:12px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. | informes@cetpronauta.edu.pe</div><div>Facebook Instagram YouTube</div></div>
+
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a href="/matricula" class="btn-matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias" class="activo">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="hero"><div class="hero-inner"><small>🏠 &nbsp;/&nbsp; NOTICIAS Y NOVEDADES</small><h1>Noticias Institucionales</h1><p>Mantente informado sobre los eventos, logros y actividades del CETPRO Nauta.</p></div></div>
+
+<div class="barra"><div class="barra-inner">
+  <input id="buscador" type="text" placeholder="🔍 Buscar noticias..." onkeyup="filtrar()">
+  <button class="btn-todas" id="btn-todas" onclick="filtrarCategoria('todas')">Todas</button>
+  <button class="btn-general" id="btn-general" onclick="filtrarCategoria('general')">General</button>
+</div></div>
+
+<div class="wrap">
+  <p class="conteo" id="conteo">Mostrando <b>6</b> noticias en esta página</p>
+
+  <a href="/matricula" class="destacado" id="destacado">
+    <img src="/static/noticia-destacada.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Inicio de Clases 2026">
+    <div class="destacado-texto">
+      <span class="badge">✦ DESTACADO</span> <span class="badge badge2">General</span>
+      <h2>Inicio de Clases 2026 - Inscríbete en CETPRO Nauta</h2>
+      <p>El CETPRO Nauta abre sus puertas para ti. Estudia Panadería, Peluquería, Informática, Corte y más. Cupos limitados para el 2026.</p>
+      <div class="destacado-foot"><span>17 Nov 2026 • CETPRO Nauta</span><span class="btn-blanco">Leer más</span></div>
+    </div>
+  </a>
+
+  <div class="grid" id="pagina-1">
+    <a class="card" href="/galeria/album/panaderia" data-titulo="Taller de Panadería Nuestros estudiantes preparan pan para Nauta" data-categoria="general">
+      <div class="card-img"><img src="/static/galeria2.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Taller de Panadería"><span class="badge-general">General</span></div>
+      <div class="card-body"><div class="fecha">📅 10 Nov 2026</div><h3>Taller de Panadería: Nuestros estudiantes preparan pan para Nauta</h3><p>Prácticas de bizcocho, repostería y Proyecto Innovador.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/graduacion" data-titulo="Entrega de Certificados a Egresados 2025" data-categoria="general">
+      <div class="card-img"><img src="/static/foto12.jpg" onerror="this.onerror=null;this.src='/static/noticia-certificados.jpg'" alt="Entrega de Certificados"><span class="badge-general">General</span></div>
+      <div class="card-body"><div class="fecha">📅 29 Dic 2025</div><h3>Entrega de Certificados a Egresados 2025</h3><p>Ceremonia de Graduación Promoción 2025 en el patio del CETPRO.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/graduacion" data-titulo="Chocolatada Navideña CETPRO Nauta celebra con sus estudiantes" data-categoria="general">
+      <div class="card-img"><img src="/static/foto13.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Chocolatada Navideña"><span class="badge-general">General</span></div>
+      <div class="card-body"><div class="fecha">📅 22 Dic 2025</div><h3>Chocolatada Navideña: CETPRO Nauta celebra con sus estudiantes</h3><p>Compartir navideño, alegría y unión de nuestra comunidad.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/concurso-regional" data-titulo="II Concurso Regional de Emprendimiento e Innovación Tecnológica" data-categoria="general">
+      <div class="card-img"><img src="/static/foto4.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Concurso Regional"><span class="badge-general">General</span></div>
+      <div class="card-body"><div class="fecha">📅 02 Sep 2025</div><h3>II Concurso Regional de Emprendimiento e Innovación Tecnológica</h3><p>Proyectos: Turcas con Harina de Papa Morada y Prendas Recicladas.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/peluqueria" data-titulo="Peluquería en el 195 Aniversario de Nauta" data-categoria="general">
+      <div class="card-img"><img src="/static/foto10.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Peluquería Aniversario"><span class="badge-general">General</span></div>
+      <div class="card-body"><div class="fecha">📅 15 Oct 2025</div><h3>Peluquería y Barbería en el 195° Aniversario de Nauta</h3><p>Corte de cabello en vivo en la plaza, junto a la UGEL.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/mecanica" data-titulo="Taller de Mecánica de Motos" data-categoria="general">
+      <div class="card-img"><img src="/static/foto11.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Mecánica de Motos"><span class="badge-general">General</span></div>
+      <div class="card-body"><div class="fecha">📅 20 Nov 2025</div><h3>Taller de Mecánica de Motos en práctica</h3><p>Diagnóstico, desmontaje y mantenimiento de motor.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+  </div>
+
+  <div class="grid oculto" id="pagina-2">
+    <a class="card" href="/galeria/album/direccion" data-titulo="Nueva Dirección asume el CETPRO Nauta 2026 Entrega de cargo" data-categoria="institucional">
+      <div class="card-img"><img src="/static/foto23.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Nueva Dirección"><span class="badge-general">Institucional</span></div>
+      <div class="card-body"><div class="fecha">📅 06 Ene 2026</div><h3>Nueva Dirección asume el CETPRO Nauta 2026</h3><p>Entrega de cargo de Dirección a la nueva maestra encargada. Agradecemos a la Directora Sandra del Rocío Pérez Cavaillier por su entrega 2024-2025.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/plan-international" data-titulo="Entrega de materiales y herramientas Plan International donación máquina de coser" data-categoria="donacion">
+      <div class="card-img"><img src="/static/foto24.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Plan International"><span class="badge-general">Donación</span></div>
+      <div class="card-body"><div class="fecha">📅 29 Dic 2025</div><h3>Entrega de materiales y herramientas - Plan International</h3><p>Donación de máquinas de coser y materiales para los programas de estudio del CETPRO Nauta.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+    <a class="card" href="/galeria/album/graduacion" data-titulo="Clausura y Graduación 2da Promoción CETPRO Nauta" data-categoria="graduacion">
+      <div class="card-img"><img src="/static/foto25.jpg" onerror="this.onerror=null;this.src='/static/logo.jpg'" alt="Graduación 2da Promoción"><span class="badge-general">Graduación</span></div>
+      <div class="card-body"><div class="fecha">📅 29 Dic 2025</div><h3>Clausura y Graduación 2da Promoción</h3><p>Entregando expertos profesionales al mundo laboral. Ceremonia de graduación de nuestra segunda promoción.</p><div class="leer-noticia">Leer noticia →</div></div>
+    </a>
+  </div>
+
+  <div class="sin-resultados" id="sin-resultados">😕 No se encontraron noticias con ese texto.<br>Intenta con otra palabra, por ejemplo: Panadería, Graduación o Concurso.</div>
+
+  <div class="paginacion" id="paginacion">
+    <button id="btn-ant" onclick="cambiarPagina(1)" disabled>‹</button>
+    <button class="activo" id="btn-p1" onclick="cambiarPagina(1)">1</button>
+    <button id="btn-p2" onclick="cambiarPagina(2)">2</button>
+    <button id="btn-sig" onclick="cambiarPagina(2)">›</button>
+  </div>
+</div>
+
+<script>
+let paginaActual = 1;
+let categoriaActual = 'todas';
+function cambiarPagina(num){
+  paginaActual = num;
+  document.getElementById('buscador').value = '';
+  document.getElementById('pagina-1').classList.toggle('oculto', num !== 1);
+  document.getElementById('pagina-2').classList.toggle('oculto', num !== 2);
+  document.getElementById('destacado').style.display = num === 1 ? 'flex' : 'none';
+  document.getElementById('btn-p1').classList.toggle('activo', num === 1);
+  document.getElementById('btn-p2').classList.toggle('activo', num === 2);
+  document.getElementById('btn-ant').disabled = num === 1;
+  document.getElementById('btn-sig').disabled = num === 2;
+  document.getElementById('sin-resultados').style.display = 'none';
+  document.querySelectorAll('.card').forEach(c => c.style.display = 'block');
+  document.getElementById('paginacion').style.display = 'flex';
+  actualizarConteo();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function filtrarCategoria(c){
+  categoriaActual = c;
+  document.getElementById('btn-todas').style.background = c==='todas' ? '#0A2A5E' : '#F1F5F9';
+  document.getElementById('btn-todas').style.color = c==='todas' ? 'white' : '#475569';
+  document.getElementById('btn-general').style.background = c==='general' ? '#0A2A5E' : '#F1F5F9';
+  document.getElementById('btn-general').style.color = c==='general' ? 'white' : '#475569';
+  filtrar();
+}
+function actualizarConteo(visibles, buscando){
+  let el = document.getElementById('conteo');
+  if(buscando){
+    el.innerHTML = '<b>' + visibles + '</b> noticias encontradas';
+  } else {
+    if(paginaActual === 1) el.innerHTML = 'Mostrando <b>6</b> noticias en esta página';
+    else el.innerHTML = 'Mostrando <b>3</b> noticias en esta página';
+  }
+}
+function filtrar(){
+  let texto = document.getElementById('buscador').value.toLowerCase().trim();
+  let buscando = texto !== '' || categoriaActual !== 'todas';
+  let visibles = 0;
+  // Si está buscando, mostrar las 2 páginas juntas
+  if(buscando){
+    document.getElementById('pagina-1').classList.remove('oculto');
+    document.getElementById('pagina-2').classList.remove('oculto');
+    document.getElementById('destacado').style.display = 'none';
+    document.getElementById('paginacion').style.display = 'none';
+  } else {
+    document.getElementById('pagina-1').classList.toggle('oculto', paginaActual !== 1);
+    document.getElementById('pagina-2').classList.toggle('oculto', paginaActual !== 2);
+    document.getElementById('destacado').style.display = paginaActual === 1 ? 'flex' : 'none';
+    document.getElementById('paginacion').style.display = 'flex';
+    document.getElementById('sin-resultados').style.display = 'none';
+    document.querySelectorAll('.card').forEach(c => c.style.display = 'block');
+    actualizarConteo(0, false);
+    return;
+  }
+  document.querySelectorAll('.card').forEach(card => {
+    let titulo = card.getAttribute('data-titulo').toLowerCase();
+    let cat = card.getAttribute('data-categoria');
+    let okTexto = titulo.includes(texto);
+    let okCat = categoriaActual === 'todas' || cat === 'general';
+    let ok = okTexto && okCat;
+    card.style.display = ok ? 'block' : 'none';
+    if(ok) visibles++;
+  });
+  document.getElementById('sin-resultados').style.display = visibles === 0 ? 'block' : 'none';
+  actualizarConteo(visibles, true);
+}
+</script>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programas de Estudio - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:#0A2A5E;color:white;text-align:center;padding:44px 20px}
+  .hero h1{font-size:32px;color:white}
+  .hero p{margin-top:12px;opacity:.9;max-width:650px;margin-left:auto;margin-right:auto;line-height:1.6;font-size:15px}
+  .wrap{max-width:1150px;margin:0 auto;padding:24px 20px}
+  .seccion-titulo{font-size:20px;margin:26px 0 16px;padding-bottom:10px;border-bottom:2px solid #0A2A5E}
+  .seccion-titulo span{color:#0A4DA3;font-size:14px;font-weight:600;display:block;margin-top:4px}
+  .grid-cursos{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .curso-card{background:white;border:1px solid #E5E7EB;border-radius:12px;padding:24px}
+  .curso-card:hover{border-color:#0A4DA3}
+  .etiqueta{font-size:11px;font-weight:700;letter-spacing:1px;color:#0A4DA3;background:#EEF2FF;padding:6px 10px;border-radius:6px;display:inline-block;margin-bottom:12px}
+  .curso-card h3{font-size:18px;line-height:1.3;margin-bottom:10px}
+  .curso-card p{font-size:14px;color:#4B5563;line-height:1.6}
+  .curso-card ul{list-style:none;margin-top:10px}
+  .curso-card ul li{font-size:14px;color:#374151;padding:6px 0 6px 18px;position:relative;line-height:1.5}
+  .curso-card ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:#0A4DA3;border-radius:50%}
+  .botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .botones a,.botones button{padding:11px 18px;border-radius:8px;font-size:14px;text-decoration:none;font-weight:600;text-align:center;flex:1;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+  .btn-primario{background:#0A2A5E;color:white}
+  .btn-info{background:white;border:1px solid #0A2A5E!important;color:#0A2A5E}
+  .btn-ver{background:#EEF2FF;color:#0A2A5E}
+  .info-oculto{display:none;margin-top:16px;background:#F9FAFB;border:1px solid #E5E7EB;padding:14px;border-radius:8px;font-size:14px;line-height:1.6}
+  .info-oculto.mostrar{display:block}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .tabs button{padding:7px 14px;border-radius:6px;border:1px solid #D1D5DB;background:white;cursor:pointer;font-weight:600;font-size:13px}
+  .tabs button.activo{background:#0A2A5E;color:white;border-color:#0A2A5E}
+  .modulo{display:none}
+  .modulo.activo{display:block}
+  .cta{background:#0A2A5E;color:white;text-align:center;padding:30px 20px;border-radius:12px;margin-top:30px}
+  .cta h2{font-size:22px;color:white}
+  .cta p{margin-top:8px;opacity:.9;font-size:14px}
+  .cta a{display:inline-block;margin-top:16px;background:white;color:#0A2A5E;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:28px 20px;font-size:13px;line-height:1.7;margin-top:24px}
+  footer b{color:white}
+  .vacantes{margin:12px 0 4px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5}
+  .vacantes b{color:#0A2A5E}
+  .barra{height:8px;background:#E5E7EB;border-radius:20px;overflow:hidden;margin-top:6px}
+  .barra div{height:100%;background:#16A34A;border-radius:20px}
+  .vacantes.agotado{border-color:#FECACA;background:#FEF2F2}
+  .vacantes.agotado .barra div{background:#DC2626}
+  .btn-agotado{background:#9CA3AF!important;pointer-events:none}
+  .sugerencias{margin-top:16px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.6}
+  .sugerencias b.titulo{color:#92400E;font-size:13px}
+  .sugerencias .lista{margin:10px 0 0 0;padding:0;list-style:none}
+  .sugerencias .lista li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:white;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+  .sugerencias .lista li a{color:#0A2A5E;text-decoration:none;font-weight:600;flex:1}
+  .sugerencias .lista li span{background:#DCFCE7;color:#166534;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .sugerencias .mas{display:none}
+  .sugerencias .mas.mostrar{display:block}
+  .btn-mas{width:100%;margin-top:6px;background:transparent;border:none;color:#0A4DA3;font-weight:700;font-size:13px;cursor:pointer;padding:6px}
+  .btn-inscribir{display:block;text-align:center;margin-top:10px;background:#16A34A;color:white;padding:10px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+  @media(max-width:800px){.grid-cursos{grid-template-columns:1fr} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a class="btn-matricula" href="/matricula">Matrícula</a>
+</div>
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos" class="activo">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+<section class="hero">
+  <h1>Programas de Estudio</h1>
+  <p>Formación técnica con práctica desde el primer día. Elige el programa que te llevará a trabajar o emprender tu propio negocio.</p>
+  <p style="margin-top:10px;font-weight:700">Inicio de clases: 06 de abril de 2026</p>
+</section>
+<div class="wrap">
+  <h2 class="seccion-titulo">Nivel Técnico - Duración: 2 años<span>Certificado a nombre de la Nación</span></h2>
+  <div class="grid-cursos">
+    <div class="curso-card">
+      <span class="etiqueta">INFORMÁTICA - TÉCNICO</span>
+      <h3>Plataformas y Servicio de la Tecnología de la Información</h3>
+      <div class="vacantes" data-curso="plataformas">🟢 <b>Quedan <span class="num">14</span> / 30 vacantes</b><div class="barra"><div style="width:47%"></div></div></div>
+      <p><b>¿Qué aprendes?</b></p>
+      <ul><li>Computación básica y Office</li><li>Mantenimiento de computadoras</li><li>Redes e internet</li></ul>
+      <div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/plataformas">Ver información</a><button class="btn-ver" onclick="toggleInfo(this)">Ver Módulos ▾</button></div>
+      <div class="info-oculto">
+        <p><b>Duración:</b> 2 años | <b>Certificado:</b> Técnico | <b>Turno:</b> Mañana / Tarde</p>
+        <div class="tabs"><button class="activo" onclick="verModulo(this,'plataformas-m1')">Módulo 1</button><button onclick="verModulo(this,'plataformas-m2')">Módulo 2</button><button onclick="verModulo(this,'plataformas-m3')">Módulo 3</button><button onclick="verModulo(this,'plataformas-m4')">Módulo 4</button></div>
+        <div id="plataformas-m1" class="modulo activo"><b>M1:</b> Mantenimiento y Reparación de Sistemas Informáticos y de Servicio Funcional</div>
+        <div id="plataformas-m2" class="modulo"><b>M2:</b> Control de Riesgo y Administración de Centro de Procesamiento de Datos (CPD)</div>
+        <div id="plataformas-m3" class="modulo"><b>M3:</b> Producción de Diseños Digitales</div>
+        <div id="plataformas-m4" class="modulo"><b>M4:</b> Implementación y Administración de Plataformas TI</div>
+      </div>
+    </div>
+    <div class="curso-card">
+      <span class="etiqueta">INFORMÁTICA - TÉCNICO</span>
+      <h3>¿Por qué estudiar Informática en CETPRO Nauta?</h3>
+      <p>La tecnología está en todas las empresas. Con este programa aprendes a dar soporte, mantener equipos y gestionar plataformas, con alta demanda laboral en Nauta y Loreto.</p>
+      <p style="margin-top:10px"><b>Al egresar podrás:</b> Trabajar en empresas, instituciones, cabinas, o emprender tu propio servicio técnico.</p>
+      <div class="botones"><a class="btn-primario" href="/matricula">Ver Proceso de Matrícula</a><a class="btn-info" href="/contacto">Consultar</a></div>
+    </div>
+  </div>
+  <h2 class="seccion-titulo">Nivel Auxiliar Técnico - Duración: 1 año<span>Certificado modular</span></h2>
+  <div class="grid-cursos">
+    <div class="curso-card"><span class="etiqueta">TEXTIL</span><h3>Estampado de Prendas de Vestir</h3><div class="vacantes" data-curso="estampado">🟢 <b>Quedan <span class="num">25</span> / 30 vacantes</b><div class="barra"><div style="width:83%"></div></div></div><ul><li>Técnicas de estampado y serigrafía</li><li>Diseño de prendas y colores</li><li>Emprendimiento textil</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/estampado">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">TEXTIL</span><h3>Corte y Ensamblaje</h3><div class="vacantes" data-curso="corte">🟢 <b>Quedan <span class="num">24</span> / 30 vacantes</b><div class="barra"><div style="width:80%"></div></div></div><ul><li>Corte y confección de prendas</li><li>Manejo de máquinas de coser</li><li>Diseño y emprendimiento textil</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/corte">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">GASTRONOMÍA</span><h3>Panadería y Pastelería</h3><div class="vacantes" data-curso="panaderia">🟢 <b>Quedan <span class="num">18</span> / 30 vacantes</b><div class="barra"><div style="width:60%"></div></div></div><ul><li>Elaboración de panes y pasteles</li><li>Repostería, tortas y postres</li><li>Higiene y emprendimiento</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/panaderia">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">MECÁNICA</span><h3>Mecánica de Motos y Vehículos Afines</h3><div class="vacantes" data-curso="mecanica">🟢 <b>Quedan <span class="num">20</span> / 30 vacantes</b><div class="barra"><div style="width:67%"></div></div></div><ul><li>Mantenimiento preventivo de motos</li><li>Reparación de motor, frenos y suspensión</li><li>Sistema eléctrico y diagnóstico de fallas</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/mecanica">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">BELLEZA</span><h3>Peluquería y Barbería</h3><div class="vacantes" data-curso="peluqueria">🟢 <b>Quedan <span class="num">15</span> / 30 vacantes</b><div class="barra"><div style="width:50%"></div></div></div><ul><li>Cortes de cabello y barbería</li><li>Tintes, peinados y tratamiento capilar</li><li>Maquillaje y cuidado de la piel</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/peluqueria">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">MANTENIMIENTO</span><h3>Mantenimiento Básico de Casa y Edificios</h3><div class="vacantes" data-curso="mantenimiento">🟢 <b>Quedan <span class="num">26</span> / 30 vacantes</b><div class="barra"><div style="width:87%"></div></div></div><ul><li>Reparaciones básicas del hogar</li><li>Instalaciones de agua y luz</li><li>Pintura y mantenimiento general</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/mantenimiento">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">ADMINISTRACIÓN</span><h3>Apoyo Administrativo</h3><div class="vacantes" data-curso="apoyo">🟢 <b>Quedan <span class="num">22</span> / 30 vacantes</b><div class="barra"><div style="width:73%"></div></div></div><ul><li>Computación y Office: Word, Excel y PowerPoint</li><li>Atención al cliente y recepción</li><li>Archivo y gestión de documentos</li></ul><div class="botones"><a class="btn-primario" href="/inscripcion">Inscribirme</a><a class="btn-info" href="/curso/apoyo">Ver información</a></div></div>
+    <div class="curso-card"><span class="etiqueta">ADMISIÓN 2026</span><h3>¿No sabes qué programa elegir?</h3><p>Visítanos en Secretaría. Te orientamos según tus habilidades y la demanda laboral en Nauta.</p><p style="margin-top:10px"><b>Requisitos:</b> Copia de DNI y 02 fotos tamaño carnet.</p><div class="botones"><a class="btn-primario" href="/contacto">Contactar</a><a class="btn-info" href="/matricula">Ver Matrícula</a></div></div>
+  </div>
+  <div class="cta"><h2>¿Desea iniciar su proceso de matrícula?</h2><p>Admisión sin examen. Vacantes por orden de inscripción. Inicio: 06 de abril de 2026</p><a href="/inscripcion">Completar Formulario de Inscripción</a></div>
+</div>
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  WhatsApp: 931077268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+<script>
+function toggleInfo(btn){ var info = btn.closest('.curso-card').querySelector('.info-oculto'); var abierto = info.classList.toggle('mostrar'); btn.textContent = abierto ? 'Ocultar Módulos ▴' : 'Ver Módulos ▾'; }
+function verModulo(boton, idModulo){ var card = boton.closest('.info-oculto'); card.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('activo')); card.querySelectorAll('.modulo').forEach(m=>m.classList.remove('activo')); boton.classList.add('activo'); document.getElementById(idModulo).classList.add('activo'); }
+function toggleMas(btn){ var mas = btn.closest('.sugerencias').querySelector('.mas'); var abierto = mas.classList.toggle('mostrar'); btn.textContent = abierto ? 'Ocultar programas ▴' : 'Ver los otros programas ▾'; }
+</script>
+<script>
+let vacantes = { plataformas:14, peluqueria:15, panaderia:18, mecanica:20, apoyo:22, corte:24, estampado:25, mantenimiento:26 };
+let nombres = { plataformas:'Plataformas y Servicios de la Tecnología de la Informática', peluqueria:'Peluquería y Barbería', panaderia:'Panadería y Pastelería', mecanica:'Mecánica de Motos y Vehículos Afines', apoyo:'Apoyo Administrativo', corte:'Corte y Ensamblaje', estampado:'Estampado de Prendas de Vestir', mantenimiento:'Mantenimiento Básico de Casas y Edificios' };
+let links = { plataformas:'/curso/plataformas', peluqueria:'/curso/peluqueria', panaderia:'/curso/panaderia', mecanica:'/curso/mecanica', apoyo:'/curso/apoyo', corte:'/curso/corte', estampado:'/curso/estampado', mantenimiento:'/curso/mantenimiento' };
+
+function pintarVacantes(){
+  document.querySelectorAll('.vacantes').forEach(el=>{
+    let curso = el.dataset.curso;
+    let quedan = vacantes[curso] ?? 30;
+    let porc = Math.round(quedan/30*100);
+    let numEl = el.querySelector('.num');
+    if(numEl) numEl.textContent = quedan;
+    let bar = el.querySelector('.barra div');
+    if(bar) bar.style.width = porc + '%';
+    if(quedan <= 5 && quedan > 0){
+      el.innerHTML = '🟡 <b>¡Quedan pocas! <span class="num">'+quedan+'</span> / 30 vacantes</b><div class="barra"><div style="width:'+porc+'%;background:#F59E0B"></div></div>';
+    }
+    if(quedan <= 0){
+      el.classList.add('agotado');
+      el.innerHTML = '🔴 <b>AGOTADO - 0 / 30 vacantes</b><div class="barra"><div style="width:0%"></div></div>';
+      let btn = el.closest('.curso-card').querySelector('.btn-primario');
+      if(btn){ btn.textContent = 'AGOTADO'; btn.classList.add('btn-agotado'); btn.href='javascript:void(0)'; }
+      let card = el.closest('.curso-card');
+      if(card && !card.querySelector('.sugerencias')){
+        let otros = Object.keys(vacantes).filter(k => k !== curso && vacantes[k] > 0).sort((a,b)=> vacantes[b]-vacantes[a]);
+        let primeros = otros.slice(0,3);
+        let resto = otros.slice(3);
+        let html = '<div class="sugerencias"><b class="titulo">💡 ¿No alcanzaste vacante en este programa?</b><br><span style="color:#92400E">Todavía tienes cupo en estos programas:</span><ul class="lista">';
+        primeros.forEach(k => { html += '<li><a href="'+links[k]+'">'+nombres[k]+'</a><span>'+vacantes[k]+' cupos</span></li>'; });
+        html += '</ul>';
+        if(resto.length > 0){
+          html += '<div class="mas"><ul class="lista" style="margin-top:6px">';
+          resto.forEach(k => { html += '<li><a href="'+links[k]+'">'+nombres[k]+'</a><span>'+vacantes[k]+' cupos</span></li>'; });
+          html += '</ul></div><button class="btn-mas" onclick="toggleMas(this)">Ver los otros '+resto.length+' programas ▾</button>';
+        }
+        html += '<a href="/inscripcion" class="btn-inscribir">Inscribirme en otra opción →</a></div>';
+        card.insertAdjacentHTML('beforeend', html);
+      }
+    }
+  });
+}
+pintarVacantes();
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

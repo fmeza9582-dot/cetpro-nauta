@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrícula 2026 - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F2F4F7;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:#0A2A5E;color:white;text-align:center;padding:42px 20px}
+  .hero h1{font-size:32px;color:white}
+  .hero p{margin-top:12px;opacity:.9;max-width:650px;margin-left:auto;margin-right:auto;line-height:1.6;font-size:15px}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 20px}
+  .card{background:white;border:1px solid #E5E7EB;border-radius:12px;padding:28px;margin-bottom:20px}
+  .card h2{font-size:22px;text-align:center;margin-bottom:6px}
+  .sub{color:#6B7280;font-size:14px;text-align:center;margin-bottom:22px;line-height:1.6}
+  .pasos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+  .paso{border:1px solid #E5E7EB;border-radius:12px;padding:16px;text-align:center;background:#F9FAFB;cursor:pointer;transition:.2s}
+  .paso:hover{border-color:#0A4DA3;transform:translateY(-2px);box-shadow:0 6px 16px rgba(10,42,94,.10)}
+  .paso b{display:block;color:#0A2A5E;font-size:14px;margin-bottom:4px}
+  .paso span{font-size:13px;color:#6B7280;line-height:1.5;display:block}
+  .paso.activo{border-color:#0A2A5E;background:#EFF6FF;box-shadow:0 0 0 2px rgba(10,42,94,.10)}
+  .paso .ver-mas{font-size:12px;color:#0A4DA3;font-weight:700;margin-top:8px;display:block}
+  .detalle-paso{display:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:18px 20px;margin-bottom:22px;font-size:14px;line-height:1.7;color:#1E3A5F}
+  .detalle-paso.activo{display:block}
+  .detalle-paso h3{font-size:15px;margin-bottom:6px}
+  .detalle-paso ul{margin:8px 0 0 18px}
+  .detalle-paso li{margin-bottom:4px}
+  .btn-detalle{display:inline-block;margin-top:12px;background:#0A2A5E;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:#1F2937}
+  label span{color:#DC2626}
+  input,select{width:100%;padding:12px;border:1px solid #D1D5DB;border-radius:8px;font-family:'Inter',sans-serif;font-size:15px;background:white}
+  input:focus,select:focus{outline:none;border-color:#0A4DA3;box-shadow:0 0 0 3px rgba(10,77,163,.12)}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ayuda{font-size:12px;color:#6B7280;margin-top:4px}
+  .info-turno{display:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;color:#1E40AF;margin-top:10px}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;line-height:1.5;color:#4B5563}
+  .check input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+  .btn-enviar{width:100%;background:#0A2A5E;color:white;padding:14px;border:none;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;margin-top:20px}
+  .btn-enviar:hover{background:#0A4DA3}
+  .btn-enviar:disabled{opacity:.6;cursor:not-allowed}
+  .aviso{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:14px;font-size:13px;line-height:1.6;color:#1E40AF;margin-top:16px}
+  .error-msg{background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:16px}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:28px 20px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:700px){.fila,.pasos{grid-template-columns:1fr} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main"><div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div><a class="btn-matricula" href="/matricula">Matrícula</a></div>
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a><a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula" class="activo">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a><a href="/consultar-estado">Consultar Estado de Matrícula</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+<section class="hero"><h1>Ficha de Matrícula 2026</h1><p>Consigne sus datos personales en el presente formulario. El registro constituye la primera etapa del proceso de matrícula. Posteriormente, el personal de Secretaría se comunicará con usted para la verificación documentaria correspondiente.</p></section>
+<div class="wrap">
+  <div class="pasos">
+    <div class="paso activo" id="paso-1" onclick="mostrarPaso(1)"><b>Paso 1 - Registro</b><span>Complete el formulario de matrícula</span><span class="ver-mas">Consulte el detalle</span></div>
+    <div class="paso" id="paso-2" onclick="mostrarPaso(2)"><b>Paso 2 - Verificación Documentaria</b><span>Suba sus documentos y Secretaría los revisa en línea</span><span class="ver-mas">Consulte los requisitos</span></div>
+    <div class="paso" id="paso-3" onclick="mostrarPaso(3)"><b>Paso 3 - Formalización de Matrícula</b><span>Descarga tu ficha PDF con QR</span><span class="ver-mas">Consulte el proceso de matrícula</span></div>
+  </div>
+  <div id="detalle-1" class="detalle-paso activo"><h3>Paso 1 - Registro de Matrícula - Usted se encuentra en esta etapa</h3>Consigne el presente formulario con sus datos personales, los cuales deberán ser veraces y estar debidamente actualizados. El registro no tiene costo alguno ni genera compromiso.</div>
+  <div id="detalle-2" class="detalle-paso"><h3>Paso 2 - Verificación Documentaria</h3>Concluido el registro, suba aquí mismo su documentación, ya no necesita venir con folder:<ul><li><b>Documento Nacional de Identidad (DNI)</b> foto por ambas caras</li><li><b>Constancia de estudios</b> o certificado correspondiente</li><li><b>Una (01) fotografía tamaño carné</b></li><li><b>DNI del apoderado</b> si es menor de edad</li></ul>Calle Manuel Pacaya N.° 626, Nauta - Lunes a Viernes de 8:00 a.m. a 1:00 p.m.</div>
+  <div id="detalle-3" class="detalle-paso"><h3>Paso 3 - Formalización de Matrícula e Inicio de Clases</h3>Verificada la documentación, se procederá a la formalización de su matrícula. Podrá descargar su Ficha en PDF con Código QR.<br><a href="/consultar-estado" class="btn-detalle">Consultar Estado de Matrícula →</a></div>
+  <div class="card" id="card-formulario">
+    <h2>Ficha de Matrícula</h2>
+    <p class="sub">Los campos señalados con <span style="color:#DC2626">*</span> son de carácter obligatorio. Se le solicita verificar que su DNI y número de celular sean correctos.</p>
+    {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
+    <form method="POST" action="/inscripcion" id="form-matricula">
+      <label for="nombre">Nombres y Apellidos <span>*</span></label>
+      <input id="nombre" name="nombre" required placeholder="Ej: María López Torres" autocomplete="name" value="{{ request.form.get('nombre','') }}">
+      <div class="fila">
+        <div><label for="dni">DNI <span>*</span></label><input id="dni" name="dni" required maxlength="8" pattern="[0-9]{8}" inputmode="numeric" autocomplete="off" placeholder="8 dígitos" value="{{ request.form.get('dni','') }}"><div class="ayuda">Consigne únicamente números, ocho (08) dígitos.</div></div>
+        <div><label for="celular">Celular / WhatsApp <span>*</span></label><input id="celular" name="celular" required maxlength="9" pattern="[0-9]{9}" inputmode="numeric" autocomplete="tel" placeholder="Ej: 931 077 268" value="{{ request.form.get('celular','') }}"></div>
+      </div>
+      <label for="correo">Correo Electrónico</label>
+      <input id="correo" name="correo" type="email" placeholder="Ej: ejemplo@gmail.com" autocomplete="email" value="{{ request.form.get('correo','') }}">
+      <label for="fecha_nac">Fecha de Nacimiento <span>*</span></label>
+      <input id="fecha_nac" name="fecha_nac" type="date" required value="{{ request.form.get('fecha_nac', request.form.get('fecha','')) }}">
+      <input type="hidden" id="fecha" name="fecha" value="">
+      <label for="curso">Programa de Estudio al que desea matricularse <span>*</span></label>
+      <select id="curso" name="curso" required onchange="cambiarTurno()">
+        <option value="">Seleccione un programa</option>
+        <option value="Plataformas y Servicios de la Tecnología de la Informática" {% if request.form.get('curso') == 'Plataformas y Servicios de la Tecnología de la Informática' %}selected{% endif %}>Plataformas y Servicios de la Tecnología de la Informática</option>
+        <option value="Peluquería y Barbería" {% if request.form.get('curso') == 'Peluquería y Barbería' %}selected{% endif %}>Peluquería y Barbería</option>
+        <option value="Panadería y Pastelería" {% if request.form.get('curso') == 'Panadería y Pastelería' %}selected{% endif %}>Panadería y Pastelería</option>
+        <option value="Corte y Ensamblaje" {% if request.form.get('curso') == 'Corte y Ensamblaje' %}selected{% endif %}>Corte y Ensamblaje</option>
+        <option value="Estampado de Prendas de Vestir" {% if request.form.get('curso') == 'Estampado de Prendas de Vestir' %}selected{% endif %}>Estampado de Prendas de Vestir</option>
+        <option value="Mecánica de Motos y Vehículos Afines" {% if request.form.get('curso') == 'Mecánica de Motos y Vehículos Afines' %}selected{% endif %}>Mecánica de Motos y Vehículos Afines</option>
+        <option value="Mantenimiento Básico de Casas y Edificios" {% if request.form.get('curso') == 'Mantenimiento Básico de Casas y Edificios' %}selected{% endif %}>Mantenimiento Básico de Casas y Edificios</option>
+        <option value="Apoyo Administrativo" {% if request.form.get('curso') == 'Apoyo Administrativo' %}selected{% endif %}>Apoyo Administrativo</option>
+      </select>
+      <div id="campo-turno" style="display:none">
+        <label for="turno">Turno de Preferencia <span>*</span></label>
+        <select id="turno" name="turno"><option value="">Seleccione turno</option><option value="Mañana" {% if request.form.get('turno') == 'Mañana' %}selected{% endif %}>Mañana</option><option value="Tarde" {% if request.form.get('turno') == 'Tarde' %}selected{% endif %}>Tarde</option><option value="Noche" {% if request.form.get('turno') == 'Noche' %}selected{% endif %}>Noche</option></select>
+        <div class="ayuda">El programa de Plataformas es el único que cuenta con tres turnos.</div>
+      </div>
+      <div id="texto-turno" class="info-turno">Turno: <b>Tarde - Noche (2:30 - 7:30 p.m.)</b> - Único turno disponible para el presente programa.</div>
+      <input type="hidden" id="turno_final" name="turno_final" value="{{ request.form.get('turno_final','') }}">
+      <label class="check"><input type="checkbox" required><span>Declaro bajo juramento que la información consignada es veraz y autorizo al CETPRO Nauta a contactarme con la finalidad de gestionar mi proceso de matrícula correspondiente al año 2026.</span></label>
+      <button class="btn-enviar" type="submit" id="btn-enviar">Continuar al Paso 2 → Subir Documentos</button>
+      <div class="aviso"><b>Paso 1 de 3:</b> Al continuar, pasarás al Paso 2 para subir tus documentos. Al final podrás descargar tu Ficha con QR. Dirección: Calle Manuel Pacaya N.° 626, Nauta.</div>
+    </form>
+  </div>
+</div>
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe<br>© 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.</footer>
+<script>
+function mostrarPaso(num){for(let i=1;i<=3;i++){document.getElementById('paso-'+i).classList.toggle('activo', i===num);document.getElementById('detalle-'+i).classList.toggle('activo', i===num);}var ficha=document.getElementById('card-formulario');if(ficha){ficha.style.display=(num===1)?'block':'none';}}
+function esPlataformas(){var v=document.getElementById('curso').value||'';return v.indexOf('Plataformas')!==-1;}
+function cambiarTurno(){var prog=document.getElementById('curso').value;var campo=document.getElementById('campo-turno');var texto=document.getElementById('texto-turno');var selectTurno=document.getElementById('turno');var turnoFinal=document.getElementById('turno_final');if(esPlataformas()){campo.style.display='block';texto.style.display='none';selectTurno.required=true;turnoFinal.value=selectTurno.value||'';}else if(prog===''){campo.style.display='none';texto.style.display='none';selectTurno.required=false;selectTurno.value='';turnoFinal.value='';}else{campo.style.display='none';texto.style.display='block';selectTurno.required=false;selectTurno.value='';turnoFinal.value='Tarde - Noche (2:30 - 7:30 p.m.)';}}
+document.getElementById('turno').addEventListener('change',function(){document.getElementById('turno_final').value=this.value;});
+document.getElementById('form-matricula').addEventListener('submit',function(){document.getElementById('fecha').value=document.getElementById('fecha_nac').value;if(esPlataformas()){document.getElementById('turno_final').value=document.getElementById('turno').value;}var btn=document.getElementById('btn-enviar');btn.disabled=true;btn.textContent='Enviando...';});
+cambiarTurno();
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

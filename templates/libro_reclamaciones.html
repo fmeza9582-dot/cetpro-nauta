@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libro de Reclamaciones - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#EEF3F8;color:#1F2937}
+  h1{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:12px}
+  .header-main .logo img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+  .btn-admision{background:#0A4DA3;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+  .card{background:white;border-radius:20px;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+  .card-header{display:flex;gap:14px;align-items:center;padding-bottom:20px;border-bottom:1px solid #EEF2F7;margin-bottom:24px}
+  .icono{width:44px;height:44px;background:#1E3A8A;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .card-header h1{font-size:20px}
+  .card-header p{font-size:13px;color:#6B7280;margin-top:2px}
+  .card-header p b{color:#DC2626}
+  label{font-size:13px;font-weight:600;display:block;margin:18px 0 8px}
+  label b{color:#DC2626}
+  label span{color:#9CA3AF;font-weight:400}
+  .tipos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tipo{border:2px solid #1E3A8A;border-radius:14px;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:#F8FAFF}
+  .tipo input{margin-top:3px;accent-color:#1E3A8A}
+  .tipo b{font-size:14px}
+  .tipo p{font-size:12px;color:#6B7280;margin-top:2px;line-height:1.4}
+  .tipo.inactivo{border-color:#D1D5DB;background:white}
+  input[type="text"],input[type="email"],input[type="tel"],select,textarea{width:100%;padding:12px 16px;border:1px solid #E5E7EB;border-radius:20px;font-size:14px;font-family:inherit;background:white;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#1E3A8A}
+  textarea{min-height:120px;resize:vertical;border-radius:14px;line-height:1.5}
+  textarea.pequeno{min-height:80px}
+  .fila2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .btn-wrap{text-align:right;margin-top:24px;padding-top:20px;border-top:1px solid #EEF2F7}
+  .btn-enviar{background:#1E3A8A;color:white;border:none;padding:12px 26px;border-radius:20px;font-weight:700;font-size:14px;cursor:pointer}
+  .btn-enviar:hover{background:#0A2A5E}
+  .nota{font-size:12px;color:#6B7280;text-align:center;margin-top:14px;line-height:1.6}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:700px){.tipos,.fila2,.fila3{grid-template-columns:1fr} .topbar,.header-main{padding-left:16px;padding-right:16px} .menu{display:none} .card{padding:22px 18px} .btn-enviar{width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.onerror=null;this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:10px;color:#6B7280;letter-spacing:1px">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:20px;font-weight:800;color:#0A2A5E">CETPRO NAUTA</div></div></div>
+  <a class="btn-admision" href="/matricula">🎓 Admisión</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia" class="activo">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="wrap">
+<form class="card" method="POST" action="/libro-reclamaciones">
+  <div class="card-header">
+    <div class="icono">📖</div>
+    <div><h1>Formulario de Registro</h1><p>Los campos marcados con <b>*</b> son obligatorios.</p></div>
+  </div>
+
+  <label>Tipo de registro <b>*</b></label>
+  <div class="tipos">
+    <label class="tipo"><input type="radio" name="tipo" value="Reclamo" checked required onchange="actualizarTipo(this)"><div><b>Reclamo</b><p>Disconformidad con un servicio prestado.</p></div></label>
+    <label class="tipo inactivo"><input type="radio" name="tipo" value="Queja" required onchange="actualizarTipo(this)"><div><b>Queja</b><p>Malestar o descontento sin afectación económica.</p></div></label>
+  </div>
+
+  <div class="fila2">
+    <div><label>Nombres <b>*</b></label><input type="text" name="nombres" required placeholder="Ej: Juan Carlos"></div>
+    <div><label>Apellidos <b>*</b></label><input type="text" name="apellidos" required placeholder="Ej: Pérez García"></div>
+  </div>
+
+  <div class="fila3">
+    <div><label>DNI <b>*</b></label><input type="text" name="dni" required placeholder="12345678" maxlength="8" pattern="[0-9]{8}" inputmode="numeric"></div>
+    <div><label>Correo electrónico <b>*</b></label><input type="email" name="correo" required placeholder="correo@ejemplo.com"></div>
+    <div><label>Teléfono <span>(opcional)</span></label><input type="tel" name="telefono" placeholder="931 077 268" maxlength="9" inputmode="numeric"></div>
+  </div>
+
+  <label>Programa de estudios <span>(si aplica)</span></label>
+  <select name="programa">
+    <option value="">-- Selecciona un programa --</option>
+    <option>Plataformas y Servicio de la Tecnología de la Información</option>
+    <option>Estampado de Prendas de Vestir</option>
+    <option>Corte y Ensamblaje</option>
+    <option>Panadería y Pastelería</option>
+    <option>Mecánica de Motos y Vehículos Afines</option>
+    <option>Peluquería y Barbería</option>
+    <option>Mantenimiento Básico de Casa y Edificios</option>
+    <option>Apoyo Administrativo</option>
+    <option>Matrícula / Trámite Administrativo</option>
+    <option>Otro</option>
+  </select>
+
+  <label>Descripción del reclamo o queja <b>*</b></label>
+  <textarea name="descripcion" required placeholder="Describe detalladamente el motivo de tu reclamo o queja..."></textarea>
+
+  <label>Pedido o solución esperada <span>(opcional)</span></label>
+  <textarea class="pequeno" name="pedido" placeholder="¿Qué solución o respuesta esperas de nuestra institución?"></textarea>
+
+  <div class="btn-wrap"><button class="btn-enviar" type="submit">➤ Enviar Registro</button></div>
+  <p class="nota">CETPRO NAUTA - Calle Manuel Pacaya N.° 626, Nauta, Loreto - RUC: 20493799275<br>Su reclamo será atendido en un plazo máximo de 15 días hábiles según Ley N° 29571.</p>
+</form>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta,%20tengo%20una%20consulta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+
+<footer><b>CETPRO NAUTA</b><br>Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>WhatsApp: 931077268 | informes@cetpronauta.edu.pe</footer>
+
+<script>
+function actualizarTipo(radio){
+  document.querySelectorAll('.tipo').forEach(function(el){
+    el.classList.add('inactivo');
+  });
+  radio.closest('.tipo').classList.remove('inactivo');
+}
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

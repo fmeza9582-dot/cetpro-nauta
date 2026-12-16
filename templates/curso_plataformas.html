@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataformas y Servicios de TI - CETPRO Nauta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#1F2937}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;color:#0A2A5E}
+  .topbar{background:#0A2A5E;color:white;padding:8px 40px;display:flex;justify-content:space-between;font-size:13px}
+  .header-main{display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:white}
+  .header-main .logo{display:flex;align-items:center;gap:15px}
+  .header-main .logo img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .btn-matricula{background:#0A2A5E;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+  .menu{display:flex;gap:18px;justify-content:center;padding:12px 20px;background:white;border-top:1px solid #E5E7EB;font-weight:600;font-size:13px;flex-wrap:wrap;align-items:center}
+  .menu a{color:#1F2937;text-decoration:none;white-space:nowrap}
+  .menu a.activo{color:#0A4DA3;border-bottom:2px solid #0A4DA3;padding-bottom:2px}
+  .dropdown{position:relative}
+  .dropdown-contenido{display:none;position:absolute;top:100%;left:0;background:white;box-shadow:0 10px 30px rgba(0,0,0,.15);border-radius:10px;min-width:290px;z-index:100;padding:8px 0}
+  .dropdown-contenido a{display:block;padding:12px 20px;font-weight:400;font-size:14px;white-space:normal}
+  .dropdown-contenido a:hover{background:#EEF2FF;color:#0A4DA3}
+  .dropdown:hover .dropdown-contenido{display:block}
+  .hero{background:linear-gradient(rgba(10,42,94,.85),rgba(10,42,94,.85)),url('/static/ti.jpg');background-size:cover;background-position:center;color:white;padding:70px 40px}
+  .hero-inner{max-width:1100px;margin:0 auto}
+  .hero small{color:#93C5FD;font-size:12px;letter-spacing:1px;font-weight:700}
+  .hero h1{color:white;font-size:38px;margin:12px 0;line-height:1.15;max-width:750px}
+  .hero p{max-width:560px;font-size:15px;line-height:1.6;color:#D6E2FF}
+  .tabs{max-width:1100px;margin:0 auto;display:flex;gap:30px;padding:18px 20px;font-weight:700;font-size:13px;color:#64748B;flex-wrap:wrap}
+  .tabs a{color:#64748B;text-decoration:none;padding-bottom:6px}
+  .tabs a.activo{color:#0A2A5E;border-bottom:3px solid #0A2A5E}
+  .wrap{max-width:1100px;margin:0 auto;padding:10px 20px 60px;display:flex;gap:30px;align-items:flex-start}
+  .contenido{flex:1;min-width:0}
+  .seccion{margin-bottom:36px}
+  .titulo-seccion{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .icono{width:38px;height:38px;background:#E8EEF7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .titulo-seccion h2{font-size:24px}
+  .contenido p{font-size:15px;line-height:1.7;color:#475569}
+  .aprende{background:white;border:1px solid #E5E7EB;border-radius:20px;padding:22px;margin-top:14px}
+  .aprende ul{list-style:none}
+  .aprende li{font-size:15px;color:#374151;padding:8px 0 8px 22px;position:relative;line-height:1.5;border-bottom:1px solid #F1F5F9}
+  .aprende li:last-child{border-bottom:none}
+  .aprende li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;background:#0A4DA3;border-radius:50%}
+  .campo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .campo-item{background:white;border:1px solid #E5E7EB;border-radius:20px;padding:14px 16px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .modulos-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .modulo-pill{background:white;border:1px solid #E5E7EB;border-radius:20px;padding:12px 14px;font-size:12px;font-weight:600;color:#334155;cursor:pointer;display:flex;gap:10px;align-items:center;max-width:250px;text-align:left}
+  .modulo-pill.activo{border-color:#0A2A5E;box-shadow:0 4px 14px rgba(10,42,94,.15);background:#EEF2FF}
+  .modulo-pill .m-tag{width:28px;height:28px;background:#E8EEF7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#0A2A5E;flex-shrink:0}
+  .detalle-modulo{background:white;border-radius:20px;padding:24px;margin-top:16px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:none}
+  .detalle-modulo.activo{display:block}
+  .detalle-modulo h3{font-size:20px;margin-bottom:6px}
+  .detalle-modulo .desc{font-size:14px;color:#475569;line-height:1.6;border-left:3px solid #0A4DA3;background:#F8FAFC;padding:14px;border-radius:0 12px 12px 0;margin:12px 0}
+  .tabla{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  .tabla th{font-size:11px;letter-spacing:1px;color:#94A3B8;text-align:left;padding:10px 8px;border-bottom:1px solid #E5E7EB}
+  .tabla th:nth-child(2),.tabla th:nth-child(3){text-align:center}
+  .tabla td{padding:14px 8px;border-bottom:1px solid #F1F5F9;color:#334155}
+  .tabla td:nth-child(2),.tabla td:nth-child(3){text-align:center}
+  .tabla tr.total td{border-top:2px solid #0A2A5E;border-bottom:none;font-weight:800;color:#0A2A5E;padding-top:16px}
+  .tabla tr.total td:first-child{text-align:right;font-size:11px;letter-spacing:1px}
+  .pill-mod{background:#EEF2FF;color:#0A4DA3;padding:4px 10px;border-radius:20px;font-weight:700;font-size:12px}
+  .pill-horas{background:#FFF7ED;color:#EA580C;padding:4px 10px;border-radius:20px;font-weight:700;font-size:12px}
+  .ficha{background:#0A2A5E;color:white;border-radius:24px;padding:28px;width:320px;flex-shrink:0;position:sticky;top:20px}
+  .ficha h3{color:white;font-size:22px;margin-bottom:8px}
+  .ficha-line{border-top:1px solid rgba(255,255,255,.2);padding:14px 0}
+  .ficha-line small{color:#93C5FD;font-size:11px;letter-spacing:1px;font-weight:700}
+  .ficha-line p{color:white;font-size:15px;font-weight:700;margin-top:4px;line-height:1.4}
+  .btn-ficha{display:block;background:#1E4A8A;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:18px}
+  .btn-ficha2{display:block;background:#22C55E;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}
+  .btn-juego{display:block;background:#0891B2;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}
+  .btn-volver{display:block;background:white;color:#0A2A5E;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:10px;border:1px solid #0A2A5E}
+  .whatsapp{position:fixed;right:20px;bottom:20px;background:#22C55E;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:99}
+  footer{background:#0A2A5E;color:#D6E2FF;text-align:center;padding:24px;font-size:13px;line-height:1.7}
+  footer b{color:white}
+  @media(max-width:900px){.wrap{flex-direction:column} .ficha{width:100%;position:static} .campo-grid{grid-template-columns:1fr} .hero h1{font-size:28px} .menu{display:none} .topbar,.header-main,.hero{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div>Lunes a Viernes 8:00 a.m. - 1:00 p.m. &nbsp;|&nbsp; informes@cetpronauta.edu.pe</div><div>Facebook &nbsp; Instagram &nbsp; YouTube</div></div>
+<div class="header-main">
+  <div class="logo"><img src="/static/logo.jpg" onerror="this.src='/static/img/logo.jpg'" alt="CETPRO Nauta"><div><div style="font-size:11px;color:#6B7280;letter-spacing:1px;">CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA</div><div style="font-size:24px;font-weight:800;color:#0A2A5E;">CETPRO NAUTA</div><div style="font-size:12px;color:#6B7280;">Nauta - Loreto - Perú</div></div></div>
+  <a class="btn-matricula" href="/matricula">Matrícula</a>
+</div>
+
+<div class="menu">
+  <a href="/">INICIO</a>
+  <a href="/juego" style="color:#B45309;font-weight:800">🎮 JUEGA Y DESCUBRE TU CARRERA</a>
+  <div class="dropdown"><a href="/institucional">NOSOTROS ▾</a><div class="dropdown-contenido"><a href="/bienvenida">Bienvenida</a><a href="/institucional">Institucional</a><a href="/organigrama">Organigrama</a><a href="/plana-jerarquica">Plana Jerárquica</a><a href="/plana-docente">Plana Docente</a></div></div>
+  <div class="dropdown"><a href="/cursos" class="activo">PROGRAMAS DE ESTUDIO ▾</a><div class="dropdown-contenido"><a href="/curso/plataformas">Plataformas y Servicios de la Tecnología de la Informática</a><a href="/curso/peluqueria">Peluquería y Barbería</a><a href="/curso/panaderia">Panadería y Pastelería</a><a href="/curso/corte">Corte y Ensamblaje</a><a href="/curso/estampado">Estampado de Prendas de Vestir</a><a href="/curso/mantenimiento">Mantenimiento Básico de Casas y Edificios</a><a href="/curso/mecanica">Mecánica de Motos y Vehículos Afines</a><a href="/curso/apoyo">Apoyo Administrativo</a></div></div>
+  <a href="/noticias">NOTICIAS</a>
+  <a href="/nuestro-cetpro">NUESTRO CETPRO</a>
+  <div class="dropdown"><a href="/galeria/fotos">GALERÍA ▾</a><div class="dropdown-contenido"><a href="/galeria/fotos">Fotos</a><a href="/galeria/videos">Videos</a></div></div>
+  <div class="dropdown"><a href="/transparencia">TRANSPARENCIA ▾</a><div class="dropdown-contenido"><a href="/documentos-gestion">Documentos de Gestión</a><a href="/estadisticas">Estadísticas</a><a href="/inversion-recursos">Inversión y Recursos</a><a href="/licenciamiento">Licenciamiento</a><a href="/tupa">Tupa</a><a href="/libro-reclamaciones">📖 Libro de Reclamaciones</a></div></div>
+  <div class="dropdown"><a href="/matricula">ADMISIÓN ▾</a><div class="dropdown-contenido"><a href="/matricula">Matrícula 2026</a><a href="/matricula">Proceso de Matrícula</a><a href="/inscripcion">Formulario de Inscripción</a><a href="/becas">Becas</a></div></div>
+  <a href="/contacto">CONTACTO</a>
+</div>
+
+<div class="hero"><div class="hero-inner"><small>🏠 / PROGRAMAS DE ESTUDIO / INFORMÁTICA</small><h1>Plataformas y Servicios de la Tecnología de la Informática</h1><p>Nivel Técnico | Duración: 2 años | Certificado a nombre de la Nación</p></div></div>
+
+<div class="tabs"><a href="#perfil" class="activo">PERFIL PROFESIONAL</a><a href="#campo">CAMPO LABORAL</a><a href="#modulos">MÓDULOS PROFESIONALES</a></div>
+
+<div class="wrap">
+  <div class="contenido">
+    <div class="seccion" id="perfil">
+      <div class="titulo-seccion"><div class="icono">👤</div><h2>Perfil Profesional</h2></div>
+      <p>El egresado de Plataformas y Servicios de Tecnología de la Informática del CETPRO Nauta es competente para atender requerimientos, incidentes y problemas de primer nivel, ejecutar acciones de monitoreo y mantenimiento de equipos de cómputo, instalar y configurar redes, dar soporte técnico y realizar mantenimiento preventivo y correctivo. Además, diseña y elabora soluciones digitales, gestiona plataformas TI y demuestra ética, innovación y emprendimiento en su entorno.</p>
+      <div class="aprende">
+        <h3 style="font-size:16px;margin-bottom:6px">¿Qué aprendes?</h3>
+        <ul>
+          <li>Computación básica y Office</li>
+          <li>Mantenimiento de computadoras</li>
+          <li>Redes e internet</li>
+          <li>Diseño digital y gestión de plataformas TI</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="seccion" id="campo">
+      <div class="titulo-seccion"><div class="icono">💼</div><h2>Campo Laboral</h2></div>
+      <div class="campo-grid">
+        <div class="campo-item">✔️ Área de <b>soporte y mantenimiento</b></div>
+        <div class="campo-item">✔️ Área de <b>instalación de redes</b></div>
+        <div class="campo-item">✔️ <b>Cabinas de internet</b> y centros de cómputo</div>
+        <div class="campo-item">✔️ <b>Negocio propio</b> de servicio técnico</div>
+        <div class="campo-item">✔️ Municipalidad, UGEL, <b>instituciones públicas</b></div>
+        <div class="campo-item">✔️ <b>Asistente informático</b> en empresas y colegios</div>
+      </div>
+    </div>
+
+    <div class="seccion" id="modulos">
+      <div class="titulo-seccion"><div class="icono">📚</div><h2>Módulos Profesionales</h2></div>
+      <p style="font-size:14px">Haz clic en cada módulo para ver sus Unidades Didácticas:</p>
+      <div class="modulos-pills">
+        <button class="modulo-pill activo" onclick="verModulo(1,this)"><span class="m-tag">M1</span><span>Mantenimiento y Reparación de Sistemas</span></button>
+        <button class="modulo-pill" onclick="verModulo(2,this)"><span class="m-tag">M2</span><span>Control de Riesgo y CPD</span></button>
+        <button class="modulo-pill" onclick="verModulo(3,this)"><span class="m-tag">M3</span><span>Producción de Diseños Digitales</span></button>
+        <button class="modulo-pill" onclick="verModulo(4,this)"><span class="m-tag">M4</span><span>Plataformas TI</span></button>
+      </div>
+
+      <div class="detalle-modulo activo" id="modulo-1">
+        <h3>Mantenimiento y Reparación de Sistemas Informáticos</h3>
+        <div class="desc">Ejecutar acciones de monitoreo y mantenimiento de equipos de cómputo, realizar diagnóstico, mantenimiento preventivo y correctivo, de acuerdo con el plan de mejoras y políticas de seguridad.</div>
+        <table class="tabla"><tr><th>UNIDAD DIDÁCTICA</th><th>MÓDULO</th><th>HORAS</th></tr>
+        <tr><td>Fundamentos de redes de comunicación</td><td><span class="pill-mod">M1</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Sistemas Operativos</td><td><span class="pill-mod">M1</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Administración de soporte técnico</td><td><span class="pill-mod">M1</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Mantenimiento preventivo y correctivo de equipos de cómputo</td><td><span class="pill-mod">M1</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr class="total"><td>TOTALES DEL MÓDULO</td><td></td><td>384 h</td></tr></table>
+      </div>
+
+      <div class="detalle-modulo" id="modulo-2">
+        <h3>Control de Riesgo y Administración de Centro de Procesamiento de Datos (CPD)</h3>
+        <div class="desc">Controlar riesgos, administrar centros de procesamiento de datos, configurar redes y aplicar técnicas de seguridad en redes de comunicación.</div>
+        <table class="tabla"><tr><th>UNIDAD DIDÁCTICA</th><th>MÓDULO</th><th>HORAS</th></tr>
+        <tr><td>Reparación de equipos de cómputo</td><td><span class="pill-mod">M2</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Configuración de redes de comunicación</td><td><span class="pill-mod">M2</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Técnicas de seguridad en redes de comunicación</td><td><span class="pill-mod">M2</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Mantenimiento de servidores de red</td><td><span class="pill-mod">M2</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr class="total"><td>TOTALES DEL MÓDULO</td><td></td><td>384 h</td></tr></table>
+      </div>
+
+      <div class="detalle-modulo" id="modulo-3">
+        <h3>Producción de Diseños Digitales</h3>
+        <div class="desc">Producir diseños digitales, aplicar herramientas de ofimática, comunicación e internet para crear soluciones visuales para negocios e instituciones.</div>
+        <table class="tabla"><tr><th>UNIDAD DIDÁCTICA</th><th>MÓDULO</th><th>HORAS</th></tr>
+        <tr><td>Comunicación oral</td><td><span class="pill-mod">M3</span></td><td><span class="pill-horas">48</span></td></tr>
+        <tr><td>Aplicaciones en internet</td><td><span class="pill-mod">M3</span></td><td><span class="pill-horas">48</span></td></tr>
+        <tr><td>Interpretación y producción de textos</td><td><span class="pill-mod">M3</span></td><td><span class="pill-horas">48</span></td></tr>
+        <tr><td>Ofimática</td><td><span class="pill-mod">M3</span></td><td><span class="pill-horas">48</span></td></tr>
+        <tr class="total"><td>TOTALES DEL MÓDULO</td><td></td><td>192 h</td></tr></table>
+      </div>
+
+      <div class="detalle-modulo" id="modulo-4">
+        <h3>Implementación y Administración de Plataformas TI</h3>
+        <div class="desc">Implementar y administrar plataformas TI, gestionar servicios digitales, soporte y atención de requerimientos de usuarios.</div>
+        <table class="tabla"><tr><th>UNIDAD DIDÁCTICA</th><th>MÓDULO</th><th>HORAS</th></tr>
+        <tr><td>Implementación de plataformas TI</td><td><span class="pill-mod">M4</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Administración de plataformas y servicios</td><td><span class="pill-mod">M4</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Gestión de incidentes y requerimientos</td><td><span class="pill-mod">M4</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr><td>Emprendimiento y proyecto productivo</td><td><span class="pill-mod">M4</span></td><td><span class="pill-horas">96</span></td></tr>
+        <tr class="total"><td>TOTALES DEL MÓDULO</td><td></td><td>384 h</td></tr></table>
+      </div>
+      <p style="font-size:13px;color:#64748B;margin-top:12px;text-align:right">Total del programa: <b style="color:#0A2A5E">1,344 horas</b></p>
+
+      <div style="margin-top:22px">
+        <h3 style="font-size:18px;margin-bottom:6px">Perfil del Egresado</h3>
+        <p>Al culminar, el egresado podrá brindar soporte técnico, mantener equipos informáticos, gestionar redes y plataformas, y emprender su propio servicio técnico en empresas e instituciones.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ficha">
+    <h3>Ficha Técnica</h3>
+    <div class="ficha-line"><small>🎓 TÍTULO OBTENIDO</small><p>Auxiliar Técnico en Plataformas y Servicios de Tecnología de la Informática</p></div>
+    <div class="ficha-line"><small>🕐 DURACIÓN</small><p>2 años - 4 Semestres</p></div>
+    <div class="ficha-line"><small>☀️ TURNO</small><p>Mañana: 7:00 a.m. - 12:30 p.m.<br>Tarde: 12:30 - 5:00 p.m.<br>Noche: 5:30 - 10:30 p.m.</p></div>
+    <div class="ficha-line"><small>📍 MODALIDAD</small><p>Presencial - Nauta</p></div>
+    <div class="ficha-line"><small>📚 TOTAL HORAS</small><p>1,344 Horas</p></div>
+    <div class="ficha-line"><small>👥 VACANTES 2026</small><p>30 vacantes</p></div>
+    <a href="/inscripcion" class="btn-ficha">Inscribirme en este Programa</a>
+    <a href="https://wa.me/51931077268?text=Hola,%20quiero%20información%20de%20Informática" class="btn-ficha2">💬 Consultar por WhatsApp</a>
+    <a href="/juego/ti" class="btn-juego">💻 Jugar - Juego de Informática</a>
+    <a href="/cursos" class="btn-volver">Volver a Programas</a>
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51931077268?text=Hola%20CETPRO%20Nauta" target="_blank">💬 ¿CONSULTAS? WHATSAPP</a>
+<footer>
+  <b>CETPRO NAUTA</b><br>
+  Calle Manuel Pacaya N.° 626, Nauta, Loreto, Perú<br>
+  WhatsApp: 931 077 268 | informes@cetpronauta.edu.pe<br>
+  © 2026 CETPRO Nauta. Matrícula conforme a los lineamientos del Ministerio de Educación - MINEDU.
+</footer>
+<script>
+function verModulo(num, btn){
+  document.querySelectorAll('.modulo-pill').forEach(b=>b.classList.remove('activo'));
+  btn.classList.add('activo');
+  document.querySelectorAll('.detalle-modulo').forEach(d=>d.classList.remove('activo'));
+  document.getElementById('modulo-'+num).classList.add('activo');
+}
+</script>
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>

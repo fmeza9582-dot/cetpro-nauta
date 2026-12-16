@@ -1,0 +1,1091 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17132d">
+<title>Salón Loco | Juego</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root {
+    --pink: #ff5da2;
+    --purple: #8b5cf6;
+    --dark: #17132d;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #17132d;
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #49317b, #17132d 65%);
+    transition: opacity .5s, visibility .5s;
+}
+
+#loading.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-icon {
+    font-size: 75px;
+    animation: snakeSpin 1.2s linear infinite, snakeShrink 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #ff5da2);
+}
+
+@keyframes snakeSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes snakeShrink {
+    from { scale: 1; }
+    to { scale: .65; }
+}
+
+.loading-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 25px;
+}
+
+.loading-subtitle {
+    color: #c9bde8;
+    margin: 8px 0 25px;
+}
+
+.loading-bar {
+    width: min(280px, 75%);
+    height: 12px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff5da2, #b38aff);
+    border-radius: 20px;
+    transition: width .12s linear;
+}
+
+.loading-percent {
+    margin-top: 12px;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+#game {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 10% 10%, #4b286e 0%, transparent 35%),
+        radial-gradient(circle at 90% 80%, #662a65 0%, transparent 35%),
+        #17132d;
+}
+
+.header {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ff5da2, #915cf7);
+    border-radius: 16px;
+    font-size: 25px;
+    box-shadow: 0 5px 20px #ff5da255;
+}
+
+.logo h1 {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: #c9bde8;
+}
+
+.sound-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background: #ffffff18;
+    color: white;
+    font-size: 20px;
+}
+
+.stats {
+    width: 100%;
+    max-width: 620px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.stat {
+    padding: 12px 5px;
+    text-align: center;
+    background: #ffffff12;
+    border: 1px solid #ffffff16;
+    border-radius: 17px;
+    backdrop-filter: blur(10px);
+}
+
+.stat span {
+    display: block;
+    font-size: 11px;
+    color: #c7b9e6;
+    font-weight: 800;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+#hearts {
+    color: #ff5d91;
+    letter-spacing: -2px;
+    font-size: 17px;
+}
+
+.level-panel {
+    width: 100%;
+    max-width: 620px;
+    margin: 14px 0;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.level-name {
+    color: #ffca80;
+}
+
+.level-bar {
+    height: 9px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.level-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffbf69, #ff5da2);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    flex: 1;
+    min-height: 390px;
+    max-height: 590px;
+    border: 1px solid #ffffff25;
+    border-radius: 28px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 20%, #54336f 0%, transparent 60%),
+        linear-gradient(160deg, #302044, #21182f);
+    box-shadow: 0 20px 60px #00000045;
+}
+
+.game-area::before {
+    content: "✦";
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-size: 22px;
+    color: #ffffff25;
+}
+
+.game-area::after {
+    content: "✧";
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-size: 35px;
+    color: #ffffff25;
+}
+
+.instruction {
+    position: absolute;
+    top: 19px;
+    width: 100%;
+    text-align: center;
+    color: #e2d4fa;
+    font-size: 13px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+.customer {
+    position: absolute;
+    width: 105px;
+    height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    border: 2px solid #ffffff30;
+    background: linear-gradient(145deg, #ffffff25, #ffffff08);
+    box-shadow: 0 10px 25px #00000035;
+    transition: transform .15s;
+    animation: customerAppear .3s ease-out;
+    touch-action: manipulation;
+    z-index: 3;
+}
+
+.customer:active {
+    transform: scale(.85);
+}
+
+.customer-face {
+    font-size: 51px;
+    line-height: 1.15;
+    pointer-events: none;
+}
+
+.customer-name {
+    font-size: 12px;
+    font-weight: 900;
+    margin-top: 4px;
+    color: white;
+    pointer-events: none;
+}
+
+.customer-angry {
+    border-color: #ff4545;
+    background: linear-gradient(145deg, #ff454555, #751d3955);
+    animation: angryShake .12s infinite;
+}
+
+.customer-angry .customer-face {
+    filter: drop-shadow(0 0 9px #ff2424);
+}
+
+@keyframes customerAppear {
+    from { opacity: 0; transform: scale(.3); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes angryShake {
+    0% { transform: translateX(-2px) rotate(-2deg); }
+    50% { transform: translateX(2px) rotate(2deg); }
+    100% { transform: translateX(-2px) rotate(-2deg); }
+}
+
+.customer-timer {
+    position: absolute;
+    bottom: -8px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    background: #ffffff30;
+    border-radius: 20px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.customer-timer-fill {
+    height: 100%;
+    width: 100%;
+    background: #5deda5;
+    border-radius: 20px;
+}
+
+.combo {
+    position: absolute;
+    top: 58px;
+    width: 100%;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 900;
+    color: #ffca80;
+    pointer-events: none;
+}
+
+.floating {
+    position: absolute;
+    z-index: 10;
+    font-size: 26px;
+    font-weight: 900;
+    color: #72ffbd;
+    text-shadow: 0 2px 10px #000;
+    pointer-events: none;
+    animation: floatUp .8s forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-65px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.level-notice {
+    position: absolute;
+    z-index: 20;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.5);
+    opacity: 0;
+    padding: 17px 28px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff5da2, #8657ef);
+    box-shadow: 0 10px 35px #0008;
+    font-size: 23px;
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.level-notice.show {
+    animation: notice .9s ease forwards;
+}
+
+@keyframes notice {
+    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+}
+
+.combo-message {
+    position: absolute;
+    z-index: 12;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    color: #ffe37d;
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 3px 15px #000;
+    animation: comboPop .7s forwards;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes comboPop {
+    0% { opacity: 0; transform: translate(-50%, 20px) scale(.5); }
+    30% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -30px) scale(1); }
+}
+
+.bottom-info {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4px 0;
+    color: #c9bde8;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bottom-info strong {
+    color: #ffca80;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #100d20d9;
+    backdrop-filter: blur(12px);
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 370px;
+    padding: 30px 24px;
+    border-radius: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #38234e, #21182f);
+    border: 1px solid #ffffff25;
+    box-shadow: 0 25px 70px #0008;
+    animation: modalIn .35s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.modal h2 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #d0c2e7;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.final-score {
+    margin: 20px 0;
+    padding: 17px;
+    border-radius: 20px;
+    background: #ffffff12;
+}
+
+.final-score strong {
+    display: block;
+    font-size: 38px;
+    color: #ffca80;
+}
+
+.final-score span {
+    font-size: 12px;
+    color: #c9bde8;
+    font-weight: 800;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    margin-top: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    background: linear-gradient(100deg, #ff5da2, #915cf7);
+    box-shadow: 0 7px 20px #a04ef755;
+    transition: transform .2s, filter .2s;
+}
+
+.main-btn:active {
+    transform: scale(.96);
+}
+
+.secondary-btn {
+    background: #ffffff15;
+    box-shadow: none;
+}
+
+@media(max-width: 420px) {
+    #game { padding: 13px; }
+    .logo h1 { font-size: 18px; }
+    .stat strong { font-size: 18px; }
+    .game-area { min-height: 380px; }
+    .customer { width: 94px; height: 115px; }
+    .customer-face { font-size: 45px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <div class="loader-icon">🐍</div>
+    <div class="loading-title">SALÓN LOCO</div>
+    <div class="loading-subtitle">Preparando tu salón...</div>
+    <div class="loading-bar">
+        <div class="loading-progress" id="loadingProgress"></div>
+    </div>
+    <div class="loading-percent" id="loadingPercent">0%</div>
+</div>
+
+<main id="game">
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">💇‍♀️</div>
+            <div>
+                <h1>SALÓN LOCO</h1>
+                <small>¡Atiende antes de que se enojen!</small>
+            </div>
+        </div>
+
+        <button class="sound-btn" id="soundBtn" aria-label="Activar o desactivar sonido">🔊</button>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <span>⭐ PUNTOS</span>
+            <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+            <span>❤️ VIDAS</span>
+            <strong id="hearts">❤️❤️❤️</strong>
+        </div>
+        <div class="stat">
+            <span>🏆 RÉCORD</span>
+            <strong id="record">0</strong>
+        </div>
+        <div class="stat">
+            <span>⚡ NIVEL</span>
+            <strong id="level">1</strong>
+        </div>
+    </section>
+
+    <section class="level-panel">
+        <div class="level-info">
+            <span id="levelName" class="level-name">NORMAL</span>
+            <span id="levelTarget">0 / 10 puntos</span>
+        </div>
+        <div class="level-bar">
+            <div class="level-progress" id="levelProgress"></div>
+        </div>
+    </section>
+
+    <section class="game-area" id="gameArea">
+        <div class="instruction">👆 ¡TOCA A LOS CLIENTES PARA ATENDERLOS!</div>
+        <div class="combo" id="combo">✨ ¡Prepárate!</div>
+        <div class="level-notice" id="levelNotice">¡NIVEL NUEVO!</div>
+    </section>
+
+    <div class="bottom-info">
+        <span>⚡ COMBO: <strong id="comboCount">x1</strong></span>
+        <span>¡No dejes que se marchen! 💗</span>
+    </div>
+
+</main>
+
+<div class="overlay" id="gameOver">
+    <div class="modal">
+        <div class="modal-icon">😵‍💫</div>
+        <h2>¡SALÓN CERRADO!</h2>
+        <p>¡Demasiados clientes se fueron! Tu salón necesita descansar.</p>
+
+        <div class="final-score">
+            <strong id="finalScore">0</strong>
+            <span>PUNTOS CONSEGUIDOS</span>
+        </div>
+
+        <p id="recordMessage">¡Inténtalo otra vez!</p>
+
+        <button class="main-btn" id="restartBtn">🔄 JUGAR DE NUEVO</button>
+        <button class="main-btn secondary-btn" id="courseBtn">← VOLVER AL CURSO</button>
+    </div>
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    // CONFIGURACIÓN GENERAL
+    const RECORD_KEY = "salonLocoRecord";
+
+    const customers = [
+        { name: "Sofía", face: "👩🏻‍🦰" },
+        { name: "Valentina", face: "👩🏼" },
+        { name: "Camila", face: "👩🏽‍🦱" },
+        { name: "Isabella", face: "👩🏻‍🦳" },
+        { name: "Lucía", face: "👩🏾" },
+        { name: "Emma", face: "👩🏼‍🦰" },
+        { name: "Mía", face: "👩🏻" },
+        { name: "Daniela", face: "👩🏽" },
+        { name: "Renata", face: "👩🏻‍🦱" },
+        { name: "Abril", face: "👩🏾‍🦱" }
+    ];
+
+    const levelNames = [
+        "NORMAL",
+        "RÁPIDO",
+        "MUY RÁPIDO",
+        "¡LOQUÍSIMO!"
+    ];
+
+    // ELEMENTOS
+    const $ = id => document.getElementById(id);
+
+    const gameArea = $("gameArea");
+    const scoreEl = $("score");
+    const heartsEl = $("hearts");
+    const recordEl = $("record");
+    const levelEl = $("level");
+    const levelNameEl = $("levelName");
+    const levelProgressEl = $("levelProgress");
+    const levelTargetEl = $("levelTarget");
+    const comboEl = $("combo");
+    const comboCountEl = $("comboCount");
+    const noticeEl = $("levelNotice");
+
+    // ESTADO
+    let score = 0;
+    let lives = 3;
+    let level = 1;
+    let combo = 1;
+    let record = Number(localStorage.getItem(RECORD_KEY)) || 0;
+
+    let activeCustomers = [];
+    let spawnInterval = null;
+    let gameRunning = false;
+    let soundEnabled = true;
+    let lastTouch = 0;
+    let spawnDelay = 1250;
+    let customerLifetime = 4300;
+    let audioContext = null;
+
+    recordEl.textContent = record;
+
+    // SONIDO
+    function playSound(frequency = 500, duration = 0.08) {
+        if (!soundEnabled) return;
+
+        try {
+            audioContext = audioContext || new (
+                window.AudioContext || window.webkitAudioContext
+            )();
+
+            if (audioContext.state === "suspended") {
+                audioContext.resume();
+            }
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.frequency.value = frequency;
+            oscillator.type = "sine";
+
+            gain.gain.setValueAtTime(0.07, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + duration
+            );
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + duration);
+        } catch (error) {
+            // El juego continúa aunque el sonido no esté disponible.
+        }
+    }
+
+    $("soundBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        $("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
+
+        if (soundEnabled) playSound(650);
+    });
+
+    // CARGA ANIMADA
+    function loadingScreen() {
+        let progress = 0;
+
+        const interval = setInterval(() => {
+            progress += Math.floor(Math.random() * 5) + 2;
+
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+
+                $("loadingProgress").style.width = "100%";
+                $("loadingPercent").textContent = "100%";
+
+                setTimeout(() => {
+                    $("loading").classList.add("hide");
+                    startGame();
+                }, 450);
+
+                return;
+            }
+
+            $("loadingProgress").style.width = progress + "%";
+            $("loadingPercent").textContent = progress + "%";
+        }, 65);
+    }
+
+    // DIFICULTAD
+    function getLevelName() {
+        return levelNames[Math.min(level - 1, 3)];
+    }
+
+    function updateDifficulty() {
+        const previousLevel = level;
+
+        level = Math.floor(score / 10) + 1;
+
+        if (level !== previousLevel) {
+            showLevelNotice();
+            playSound(850, 0.2);
+        }
+
+        spawnDelay = Math.max(380, 1250 - (level - 1) * 115);
+        customerLifetime = Math.max(1250, 4300 - (level - 1) * 240);
+
+        levelEl.textContent = level;
+        levelNameEl.textContent = getLevelName();
+
+        const progress = score % 10;
+
+        levelProgressEl.style.width = (progress * 10) + "%";
+        levelTargetEl.textContent = progress + " / 10 puntos";
+
+        if (spawnInterval) {
+            clearInterval(spawnInterval);
+            spawnInterval = setInterval(spawnCustomer, spawnDelay);
+        }
+    }
+
+    function showLevelNotice() {
+        noticeEl.textContent = "¡NIVEL NUEVO! ✨";
+        noticeEl.classList.remove("show");
+
+        void noticeEl.offsetWidth;
+
+        noticeEl.classList.add("show");
+
+        setTimeout(() => {
+            noticeEl.classList.remove("show");
+        }, 950);
+    }
+
+    // ACTUALIZAR ESTADÍSTICAS
+    function updateStats() {
+        scoreEl.textContent = score;
+        heartsEl.textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+
+        if (score > record) {
+            record = score;
+            localStorage.setItem(RECORD_KEY, record);
+        }
+
+        recordEl.textContent = record;
+        comboCountEl.textContent = "x" + combo;
+
+        updateDifficulty();
+    }
+
+    // COMBO
+    function registerCombo() {
+        const now = Date.now();
+
+        if (now - lastTouch < 1300) {
+            combo = Math.min(combo + 1, 15);
+        } else {
+            combo = 1;
+        }
+
+        lastTouch = now;
+
+        if (combo >= 3) {
+            comboEl.textContent = "🔥 ¡COMBO x" + combo + "!";
+        } else {
+            comboEl.textContent = "✨ ¡Buen trabajo!";
+        }
+
+        return combo;
+    }
+
+    // CLIENTES
+    function spawnCustomer() {
+        if (!gameRunning) return;
+
+        const available = customers[
+            Math.floor(Math.random() * customers.length)
+        ];
+
+        const customer = document.createElement("button");
+
+        customer.className = "customer";
+        customer.type = "button";
+        customer.setAttribute(
+            "aria-label",
+            "Atender a " + available.name
+        );
+
+        const width = gameArea.clientWidth;
+        const height = gameArea.clientHeight;
+
+        const customerWidth = window.innerWidth <= 420 ? 94 : 105;
+        const customerHeight = window.innerWidth <= 420 ? 115 : 125;
+
+        const maxX = Math.max(0, width - customerWidth - 20);
+        const maxY = Math.max(100, height - customerHeight - 25);
+
+        const x = 12 + Math.random() * Math.max(0, maxX - 12);
+        const y = 100 + Math.random() * Math.max(0, maxY - 100);
+
+        customer.style.left = x + "px";
+        customer.style.top = y + "px";
+
+        const face = document.createElement("div");
+        face.className = "customer-face";
+        face.textContent = available.face;
+
+        const name = document.createElement("div");
+        name.className = "customer-name";
+        name.textContent = available.name;
+
+        const timer = document.createElement("div");
+        timer.className = "customer-timer";
+
+        const timerFill = document.createElement("div");
+        timerFill.className = "customer-timer-fill";
+
+        timer.appendChild(timerFill);
+
+        customer.appendChild(face);
+        customer.appendChild(name);
+        customer.appendChild(timer);
+
+        const data = {
+            element: customer,
+            face,
+            timerFill,
+            start: Date.now(),
+            lifetime: customerLifetime,
+            angry: false,
+            removed: false,
+            interval: null
+        };
+
+        activeCustomers.push(data);
+        gameArea.appendChild(customer);
+
+        customer.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            attendCustomer(data);
+        });
+
+        data.interval = setInterval(() => {
+            if (!gameRunning || data.removed) return;
+
+            const elapsed = Date.now() - data.start;
+            const remaining = Math.max(0, 1 - elapsed / data.lifetime);
+
+            timerFill.style.width = (remaining * 100) + "%";
+
+            if (remaining < 0.35 && !data.angry) {
+                data.angry = true;
+                customer.classList.add("customer-angry");
+                face.textContent = "😡";
+                playSound(180, 0.08);
+            }
+
+            if (remaining <= 0) {
+                removeCustomer(data);
+
+                lives--;
+
+                playSound(140, 0.2);
+                updateStats();
+
+                if (lives <= 0) {
+                    endGame();
+                }
+            }
+        }, 50);
+    }
+
+    function removeCustomer(data) {
+        if (data.removed) return;
+
+        data.removed = true;
+
+        clearInterval(data.interval);
+
+        data.element.remove();
+
+        activeCustomers = activeCustomers.filter(
+            customer => customer !== data
+        );
+    }
+
+    // ATENDER CLIENTE
+    function attendCustomer(data) {
+        if (!gameRunning || data.removed) return;
+
+        const rect = data.element.getBoundingClientRect();
+        const areaRect = gameArea.getBoundingClientRect();
+
+        const x = rect.left - areaRect.left + rect.width / 2;
+        const y = rect.top - areaRect.top;
+
+        removeCustomer(data);
+
+        const currentCombo = registerCombo();
+        const points = Math.min(currentCombo, 5);
+
+        score += points;
+
+        showFloatingPoints(x, y, "+" + points);
+        playSound(550 + currentCombo * 55, 0.1);
+
+        if (currentCombo >= 3) {
+            showComboMessage("🔥 COMBO x" + currentCombo);
+        }
+
+        updateStats();
+    }
+
+    function showFloatingPoints(x, y, text) {
+        const floating = document.createElement("div");
+
+        floating.className = "floating";
+        floating.textContent = text;
+
+        floating.style.left = x + "px";
+        floating.style.top = y + "px";
+
+        gameArea.appendChild(floating);
+
+        setTimeout(() => floating.remove(), 850);
+    }
+
+    function showComboMessage(text) {
+        const message = document.createElement("div");
+
+        message.className = "combo-message";
+        message.textContent = text;
+
+        gameArea.appendChild(message);
+
+        setTimeout(() => message.remove(), 750);
+    }
+
+    // INICIAR
+    function startGame() {
+        score = 0;
+        lives = 3;
+        level = 1;
+        combo = 1;
+        lastTouch = 0;
+        spawnDelay = 1250;
+        customerLifetime = 4300;
+
+        activeCustomers.forEach(removeCustomer);
+        activeCustomers = [];
+
+        gameRunning = true;
+
+        $("gameOver").classList.remove("active");
+
+        updateStats();
+
+        // Los clientes aparecen progresivamente.
+        spawnInterval = setInterval(spawnCustomer, spawnDelay);
+
+        // Primer cliente.
+        setTimeout(() => {
+            if (gameRunning) spawnCustomer();
+        }, 400);
+    }
+
+    // FINALIZAR
+    function endGame() {
+        if (!gameRunning) return;
+
+        gameRunning = false;
+
+        clearInterval(spawnInterval);
+
+        activeCustomers.forEach(removeCustomer);
+        activeCustomers = [];
+
+        $("finalScore").textContent = score;
+
+        $("recordMessage").textContent =
+            score >= record
+                ? "🏆 ¡Has conseguido un nuevo récord!"
+                : "¡Puedes superar tu récord de " + record + " puntos!";
+
+        $("gameOver").classList.add("active");
+
+        playSound(180, 0.5);
+    }
+
+    $("restartBtn").addEventListener("click", () => {
+        startGame();
+    });
+
+    $("courseBtn").addEventListener("click", () => {
+        window.location.href = "/";
+    });
+
+    // PREVENIR SELECCIONES ACCIDENTALES
+    document.addEventListener("contextmenu", event => {
+        event.preventDefault();
+    });
+
+    // COMENZAR
+    loadingScreen();
+
+})();
+</script>
+
+
+<div id="cetprobot-nauta"></div>
+<script src="/static/CetproBot.js"></script>
+</body>
+</html>
